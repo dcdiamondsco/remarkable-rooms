@@ -538,4 +538,4 @@ img.range-art { display: block; width: 100%; height: auto; pointer-events: none;
 .facts strong { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
 
 /* avoid single-word last lines (orphans) */
-.lede, p, h1, h2, h3, h4 { text-wrap: pretty; }
+.lede, p, li, h1, h2, h3, h4, blockquote { text-wrap: pretty; }
