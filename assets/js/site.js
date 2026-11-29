@@ -59,7 +59,7 @@
               <img class="brand-mark" src="assets/img/mark-white.png" alt="">
               <span class="brand-word"><strong>REMARKABLE CARPENTRY</strong><span>Creating beautiful spaces</span></span>
             </a>
-            <p>Bespoke timber garden rooms and fitted joinery, designed and built by ${c.owner.split(" ")[0]} in ${c.baseVillage}, ${c.baseCounty}.</p>
+            <p>Bespoke garden rooms and fitted joinery, designed and built by ${c.owner.split(" ")[0]} in ${c.baseVillage}, ${c.baseCounty}.</p>
           </div>
           <div>
             <h5>Explore</h5>

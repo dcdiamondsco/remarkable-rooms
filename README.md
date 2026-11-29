@@ -1,6 +1,6 @@
 # Remarkable Rooms
 
-Website and "Design My Room" builder for Remarkable Carpentry: bespoke timber garden rooms and joinery by Paul Szulc, Wingrave, Buckinghamshire.
+Website and "Design My Room" builder for Remarkable Carpentry: bespoke garden rooms and joinery by Paul Szulc, Wingrave, Buckinghamshire.
 
 A plain static site: HTML, CSS and JavaScript, no build step.
 
