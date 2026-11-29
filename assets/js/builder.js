@@ -155,7 +155,7 @@
       body: () => `<div class="opts one">${Object.entries(STYLES).map(([k, o]) => card("style", k, o)).join("")}</div>` },
     { id: "size", nav: "Size", title: "Choose a size.", intro: "Our four standard footprints cover most gardens. Every room is still made to measure, and sizes can be adjusted at consultation.",
       body: () => `<div class="opts">${Object.entries(SIZES).map(([k, o]) => card("size", k, { name: o.name, note: o.note }, k === "bespoke" ? `<span class="dim">Your size</span>` : `<span class="dim">${o.w}m × ${o.d}m</span>`)).join("")}</div>
-        <p class="muted" style="font-size:14px;margin-top:18px">Rooms over 15m² or close to a boundary may need planning advice. Paul will check this with you at consultation.</p>` },
+        <p class="muted" style="font-size:14px;margin-top:18px">Rooms over 15m² or close to a boundary may need planning advice. We will check this with you at consultation.</p>` },
     { id: "use", nav: "Use", title: "What will you use it for?", intro: "We'll suggest fitted joinery and flooring to suit. Most rooms do more than one job, so tell Paul about anything else at the end.",
       body: () => `<div class="opts">${Object.entries(USES).map(([k, o]) => card("use", k, o)).join("")}</div>
         <div class="field" id="otherUse" style="margin-top:18px" ${S.use === "other" ? "" : "hidden"}>
