@@ -533,3 +533,6 @@ img.range-art { display: block; width: 100%; height: auto; pointer-events: none;
   .site-header .brand-word { display: none; }
 }
 @media (max-width: 900px) { .nav .nav-long { display: inline; } }
+
+/* lining figures so 1 reads as a 1 */
+.facts strong { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
