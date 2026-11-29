@@ -20,25 +20,33 @@ RC.contact = {
   baseLatLng: [51.866, -0.742],
   serviceRadiusMiles: 20,             // roughly a 30-minute drive
   serviceAreaText:
-    "Based in Wingrave, we cover Buckinghamshire, Oxfordshire, Bedfordshire, Hertfordshire and east Berkshire, including Aylesbury, Leighton Buzzard, Milton Keynes, Tring, Thame, Bicester, Oxford, Abingdon, High Wycombe, Beaconsfield, Gerrards Cross, Maidenhead and Slough.",
+    "Based in Wingrave, we cover Buckinghamshire, Oxfordshire and east Berkshire, including Aylesbury, Winslow, Wendover, Princes Risborough, Thame, Oxford, Kidlington, Witney, Abingdon, Didcot, High Wycombe, Beaconsfield, Amersham, Chesham, Marlow, Maidenhead, Slough and Windsor.",
   responseText: "Paul replies personally, usually within one working day.",
   hoursText: "Monday to Friday, 8am to 6pm",
   // label: which side of the dot the name sits on the map (left, right or below)
+  /* coverage areas shown on the Contact page map (radius in miles) */
+  areas: [
+    { name: "Wingrave", lat: 51.866, lng: -0.742, r: 10, base: true },
+    { name: "Oxford", lat: 51.752, lng: -1.258, r: 9 },
+    { name: "Beaconsfield", lat: 51.611, lng: -0.643, r: 10 }
+  ],
   towns: [
-    { name: "Aylesbury", lat: 51.816, lng: -0.812, label: "left" },
-    { name: "Leighton Buzzard", lat: 51.917, lng: -0.661 },
-    { name: "Tring", lat: 51.795, lng: -0.66, label: "left" },
-    { name: "Thame", lat: 51.746, lng: -0.975 },
-    { name: "Bicester", lat: 51.899, lng: -1.153 },
-    { name: "Milton Keynes", lat: 52.04, lng: -0.759 },
-    { name: "Buckingham", lat: 51.999, lng: -0.987 },
-    { name: "Berkhamsted", lat: 51.76, lng: -0.566, label: "below" },
-    { name: "Princes Risborough", lat: 51.724, lng: -0.834, label: "right" },
-    { name: "Wendover", lat: 51.763, lng: -0.743, label: "right" },
-    { name: "Dunstable", lat: 51.886, lng: -0.521 },
+    { name: "Aylesbury", lat: 51.816, lng: -0.812, label: "right" },
     { name: "Winslow", lat: 51.942, lng: -0.881 },
-    { name: "Hemel Hempstead", lat: 51.753, lng: -0.448 },
-    { name: "High Wycombe", lat: 51.628, lng: -0.748 }
+    { name: "Wendover", lat: 51.763, lng: -0.743, label: "right" },
+    { name: "Princes Risborough", lat: 51.724, lng: -0.834, label: "left" },
+    { name: "Thame", lat: 51.746, lng: -0.975, label: "left" },
+    { name: "Kidlington", lat: 51.823, lng: -1.29 },
+    { name: "Witney", lat: 51.784, lng: -1.485, label: "right" },
+    { name: "Abingdon", lat: 51.671, lng: -1.282 },
+    { name: "Didcot", lat: 51.608, lng: -1.241 },
+    { name: "High Wycombe", lat: 51.628, lng: -0.748, label: "left" },
+    { name: "Amersham", lat: 51.674, lng: -0.607 },
+    { name: "Chesham", lat: 51.705, lng: -0.611, label: "right" },
+    { name: "Marlow", lat: 51.571, lng: -0.776, label: "left" },
+    { name: "Maidenhead", lat: 51.522, lng: -0.719, label: "left" },
+    { name: "Slough", lat: 51.511, lng: -0.595 },
+    { name: "Windsor", lat: 51.483, lng: -0.604, label: "below" }
   ]
 };
 
