@@ -105,23 +105,23 @@ RC.hero = [
 
 /* Gallery: exterior shots only (cats kept for reference) */
 RC.gallery = [
-  { title: "Cedar studio on a stone terrace",      cats: ["Garden Rooms", "Offices"],             ...C("cedar-studio-on-a-stone-terrace") },
-  { title: "Forest-green garden gym",              cats: ["Gyms & Studios", "Exterior Finishes"], ...C("forest-green-garden-gym-studio-1") },
-  { title: "Guest pavilion at dusk",               cats: ["Garden Rooms", "Exterior Finishes"],   ...C("weathered-cedar-guest-garden-pavilion") },
-  { title: "Charred timber garden pavilion",       cats: ["Exterior Finishes", "Garden Rooms"],   ...C("black-charred-timber-garden-pavilion") },
-  { title: "Navy music studio",                    cats: ["Gyms & Studios", "Exterior Finishes"], ...C("navy-garden-music-studio-2") },
-  { title: "Cedar outdoor kitchen",                cats: ["Kitchens", "Bars & Entertaining"],     ...C("refined-cedar-garden-room-outdoor-kitchen-1") },
-  { title: "Terracotta pottery studio",            cats: ["Gyms & Studios", "Exterior Finishes"], ...C("terracotta-timber-garden-pottery-studio-1") },
-  { title: "Cedar studio in a mature garden",      cats: ["Garden Rooms", "Exterior Finishes"],   ...C("cedar-studio-in-a-mature-british-garden") },
-  { title: "Wellness studio with folding doors",   cats: ["Gyms & Studios", "Garden Rooms"],      ...C("cedar-clad-garden-wellness-studio-3") },
-  { title: "Garden office with corner glazing",    cats: ["Offices", "Exterior Finishes"],        ...C("pale-grey-blue-pentagonal-garden-office-3") },
-  { title: "Garden cinema den",                    cats: ["Bars & Entertaining", "Exterior Finishes"], ...C("walnut-cedar-garden-cinema-den-2") },
-  { title: "Sage-green studio in bloom",           cats: ["Exterior Finishes", "Garden Rooms"],   ...C("sage-green-garden-studio-in-bloom-1") },
-  { title: "Silvery larch workshop",               cats: ["Exterior Finishes", "Garden Rooms"],   ...C("silvery-larch-workshop-in-a-meadow-garden-2") },
-  { title: "Cobalt maker's workshop",              cats: ["Exterior Finishes", "Gyms & Studios"], ...C("cobalt-cedar-garden-makers-workshop-1") },
-  { title: "Artist's studio in woodland",          cats: ["Gyms & Studios", "Garden Rooms"],      ...C("timber-clad-artist-studio-in-woodland-garden-2") },
-  { title: "Sunlit clay-red pottery studio",       cats: ["Exterior Finishes", "Gyms & Studios"], ...C("sunlit-terracotta-pottery-studio-4") },
-  { title: "Woodland artist's studio",             cats: ["Garden Rooms", "Exterior Finishes"],   ...C("woodland-garden-artists-studio-3") }
+  { title: "Cedar studio",      cats: ["Garden Rooms", "Offices"],             ...C("cedar-studio-on-a-stone-terrace") },
+  { title: "Garden gym",              cats: ["Gyms & Studios", "Exterior Finishes"], ...C("forest-green-garden-gym-studio-1") },
+  { title: "Guest pavilion",               cats: ["Garden Rooms", "Exterior Finishes"],   ...C("weathered-cedar-guest-garden-pavilion") },
+  { title: "Charred timber pavilion",       cats: ["Exterior Finishes", "Garden Rooms"],   ...C("black-charred-timber-garden-pavilion") },
+  { title: "Music studio",                    cats: ["Gyms & Studios", "Exterior Finishes"], ...C("navy-garden-music-studio-2") },
+  { title: "Outdoor kitchen",                cats: ["Kitchens", "Bars & Entertaining"],     ...C("refined-cedar-garden-room-outdoor-kitchen-1") },
+  { title: "Pottery studio",            cats: ["Gyms & Studios", "Exterior Finishes"], ...C("terracotta-timber-garden-pottery-studio-1") },
+  { title: "Garden studio",      cats: ["Garden Rooms", "Exterior Finishes"],   ...C("cedar-studio-in-a-mature-british-garden") },
+  { title: "Wellness studio",   cats: ["Gyms & Studios", "Garden Rooms"],      ...C("cedar-clad-garden-wellness-studio-3") },
+  { title: "Garden office",    cats: ["Offices", "Exterior Finishes"],        ...C("pale-grey-blue-pentagonal-garden-office-3") },
+  { title: "Cinema room",                    cats: ["Bars & Entertaining", "Exterior Finishes"], ...C("walnut-cedar-garden-cinema-den-2") },
+  { title: "Sage-green studio",           cats: ["Exterior Finishes", "Garden Rooms"],   ...C("sage-green-garden-studio-in-bloom-1") },
+  { title: "Larch workshop",               cats: ["Exterior Finishes", "Garden Rooms"],   ...C("silvery-larch-workshop-in-a-meadow-garden-2") },
+  { title: "Workshop",              cats: ["Exterior Finishes", "Gyms & Studios"], ...C("cobalt-cedar-garden-makers-workshop-1") },
+  { title: "Artist's studio",          cats: ["Gyms & Studios", "Garden Rooms"],      ...C("timber-clad-artist-studio-in-woodland-garden-2") },
+  { title: "Clay-red studio",       cats: ["Exterior Finishes", "Gyms & Studios"], ...C("sunlit-terracotta-pottery-studio-4") },
+  { title: "Woodland studio",             cats: ["Garden Rooms", "Exterior Finishes"],   ...C("woodland-garden-artists-studio-3") }
 ];
 
 /* Room-use tiles on the home page (link into the builder with that use preselected) */

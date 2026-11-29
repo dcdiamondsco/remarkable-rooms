@@ -509,8 +509,8 @@ img.range-art { display: block; width: 100%; height: auto; pointer-events: none;
 .paul-art img.range-art { margin: auto 0; width: 100%; }
 
 /* booking */
-.cal-wrap { background: var(--white); border: 1px solid var(--line); min-height: 720px; }
-.cal-wrap iframe { width: 100%; height: 760px; border: 0; display: block; }
+.cal-wrap { background: #fbf9f5; border: 1px solid var(--line); min-height: 560px; overflow: auto; }
+.cal-wrap iframe { width: 100%; border: 0; display: block; }
 .pick-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .pick-chips button { background: var(--white); border: 1px solid var(--line); padding: 11px 18px; border-radius: 40px; cursor: pointer; font-size: 14.5px; transition: all .25s; }
 .pick-chips button:hover { border-color: var(--ink); }

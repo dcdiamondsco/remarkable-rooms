@@ -8,9 +8,39 @@
 
   if (RC.bookingUrl) {
     const wrap = document.getElementById("calWrap");
-    const sep = RC.bookingUrl.includes("?") ? "&" : "?";
-    wrap.innerHTML = `<iframe src="${RC.bookingUrl}${sep}embed=true&theme=light&layout=month_view" title="Book a consultation with Paul" loading="lazy"></iframe>`;
     wrap.hidden = false;
+    const link = RC.bookingUrl.replace(/^https?:\/\/(app\.)?cal\.com\//, "").replace(/\/$/, "");
+    /* Cal.com inline embed, styled to match the site */
+    (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+    Cal("init", "rc", { origin: "https://app.cal.com" });
+    Cal.ns.rc("inline", {
+      elementOrSelector: "#calWrap",
+      calLink: link,
+      config: { layout: "month_view", theme: "light", hideEventTypeDetails: "true" }
+    });
+    Cal.ns.rc("ui", {
+      theme: "light",
+      hideEventTypeDetails: true,
+      layout: "month_view",
+      cssVarsPerTheme: {
+        light: {
+          "cal-brand": "#a8714a",
+          "cal-brand-emphasis": "#8a5a39",
+          "cal-brand-text": "#ffffff",
+          "cal-bg": "#fbf9f5",
+          "cal-bg-muted": "#f5f2ec",
+          "cal-bg-subtle": "#ece7de",
+          "cal-bg-emphasis": "#e2dbcf",
+          "cal-border": "#e2dbcf",
+          "cal-border-subtle": "#ece7de",
+          "cal-border-booker": "#e2dbcf",
+          "cal-text": "#141516",
+          "cal-text-emphasis": "#141516",
+          "cal-text-subtle": "#6b6660",
+          "cal-text-muted": "#8c867e"
+        }
+      }
+    });
     return;
   }
 
