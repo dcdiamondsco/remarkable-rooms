@@ -66,7 +66,7 @@
             <a href="index.html">Home</a><a href="gallery.html">Gallery</a><a href="design.html">Design my room</a><a href="book.html">Book a consultation</a><a href="contact.html">Contact</a>
           </div>
           <div>
-            <h5>Talk to ${c.owner.split(" ")[0]}</h5>
+            <h5>Contact</h5>
             <a href="tel:${c.phoneTel}">${c.phoneDisplay}</a>
             <a href="${RC.waLink()}" target="_blank" rel="noopener">WhatsApp</a>
             <a href="mailto:${c.email}">${c.email}</a>
