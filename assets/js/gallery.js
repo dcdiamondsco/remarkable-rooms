@@ -11,7 +11,6 @@
       ${RC.frame(it, { small: true })}
       <span class="cap"><small>${it.cats[0]}</small><span>${it.title}</span></span>
     </button>`).join("");
-  if (items.some((it) => !it.own)) document.getElementById("galleryNote").hidden = false;
 
   let active = "All";
   const fromHash = decodeURIComponent(location.hash.slice(1));
@@ -45,7 +44,7 @@
     lbImg.src = it.src;
     lbImg.alt = it.title;
     document.getElementById("lbTitle").textContent = it.title;
-    document.getElementById("lbCat").textContent = it.cats.join(" · ") + (it.own ? "" : " · Design concept");
+    document.getElementById("lbCat").textContent = it.cats.join(" · ");
     document.getElementById("lbCount").textContent = `${vis.indexOf(cur) + 1} / ${vis.length}`;
   };
   const open = (i) => { cur = i; lastFocus = document.activeElement; render(); lb.classList.add("open"); document.body.style.overflow = "hidden"; document.getElementById("lbClose").focus(); };

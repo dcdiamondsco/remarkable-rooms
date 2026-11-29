@@ -56,7 +56,7 @@ RC.formEndpoint = "";
 /* --------------------------------------------------------------------------
    3. IMAGES
    These are design-concept images (not photographs of finished Remarkable
-   Carpentry projects), so the site labels each one "Design concept".
+   Carpentry projects). Replace them with Paul's own photos as projects complete.
    When Paul's own project photos are ready, drop them into assets/img/work/,
    point `src` at them and set `own: true` to remove the label.
    Each image has a full size (`src`) and a small version (`sm`) for grids.

@@ -77,7 +77,7 @@
         </div>
         <div class="foot-base">
           <span>© ${new Date().getFullYear()} Remarkable Carpentry</span>
-          <span>Images shown are design concepts unless stated otherwise.</span>
+          <span>Images illustrate design styles and finishes.</span>
         </div>
       </div>`;
     document.body.append(footer);
@@ -95,7 +95,7 @@
 
   /* --- image helper: fills .ph frames, adds concept badge --- */
   RC.frame = (img, opts = {}) => {
-    const badge = img.own ? "" : `<span class="badge-insp">Design concept</span>`;
+    const badge = "";
     const src = opts.small && img.sm ? img.sm : img.src;
     return `<div class="ph ${opts.cls || ""}">${opts.noBadge ? "" : badge}<img src="${src}" alt="${opts.alt || img.title || img.label || img.name || ""}" loading="${opts.eager ? "eager" : "lazy"}"></div>`;
   };
