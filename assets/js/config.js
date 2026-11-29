@@ -20,7 +20,7 @@ RC.contact = {
   baseLatLng: [51.866, -0.742],
   serviceRadiusMiles: 20,             // roughly a 30-minute drive
   serviceAreaText:
-    "Based in Wingrave, working within about 30 minutes, from Thame and Bicester to Milton Keynes and Tring.",
+    "Based in Wingrave, we cover Buckinghamshire, Oxfordshire, Bedfordshire, Hertfordshire and east Berkshire, including Aylesbury, Leighton Buzzard, Milton Keynes, Tring, Thame, Bicester, Oxford, Abingdon, High Wycombe, Beaconsfield, Gerrards Cross, Maidenhead and Slough.",
   responseText: "Paul replies personally, usually within one working day.",
   hoursText: "Monday to Friday, 8am to 6pm",
   // label: which side of the dot the name sits on the map (left, right or below)
