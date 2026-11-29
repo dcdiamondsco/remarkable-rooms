@@ -1,16 +1,30 @@
 /* Gallery: exterior shots + lightbox */
 (function () {
-  const items = RC.gallery;
+  const sets = { exteriors: RC.gallery, interiors: RC.galleryInteriors || [] };
   const grid = document.getElementById("grid");
+  const tabs = document.getElementById("filters");
   const ratios = ["4/5", "3/2", "1/1", "3/2", "4/5", "3/2"];
+  let active = location.hash === "#interiors" ? "interiors" : "exteriors";
+  let items = sets[active];
 
-  grid.innerHTML = items.map((it, i) => `
-    <button class="g-item reveal" data-i="${i}" style="--ar:${ratios[i % ratios.length]}" aria-label="Open ${it.title}">
-      ${RC.frame(it, { small: true })}
-      <span class="cap"><span>${it.title}</span></span>
-    </button>`).join("");
-
-  RC.observeReveals();
+  const draw = () => {
+    items = sets[active];
+    tabs.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b.dataset.f === active));
+    grid.innerHTML = items.map((it, i) => `
+      <button class="g-item reveal" data-i="${i}" style="--ar:${ratios[i % ratios.length]}" aria-label="Open ${it.title}">
+        ${RC.frame(it, { small: true })}
+        <span class="cap"><span>${it.title}</span></span>
+      </button>`).join("");
+    RC.observeReveals();
+  };
+  tabs.innerHTML = `<button data-f="exteriors">Exteriors</button><button data-f="interiors">Interiors</button>`;
+  tabs.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b || b.dataset.f === active) return;
+    active = b.dataset.f;
+    history.replaceState(null, "", active === "interiors" ? "#interiors" : location.pathname);
+    draw();
+  });
+  draw();
 
   /* lightbox */
   const lb = document.getElementById("lightbox");

@@ -77,7 +77,7 @@ RC.formEndpoint = "";
 RC.bookingUrl = "https://cal.com/remarkablerooms/consultation";
 RC.consultation = {
   length: "about an hour",
-  where: "at your home, so Paul can see the garden, access and services",
+  where: "at your home, so we can see the garden, access and services",
   cost: "free, with no obligation"
 };
 
@@ -122,6 +122,28 @@ RC.gallery = [
   { title: "Artist's studio",          cats: ["Gyms & Studios", "Garden Rooms"],      ...C("timber-clad-artist-studio-in-woodland-garden-2") },
   { title: "Pottery studio",       cats: ["Exterior Finishes", "Gyms & Studios"], ...C("sunlit-terracotta-pottery-studio-4") },
   { title: "Woodland studio",             cats: ["Garden Rooms", "Exterior Finishes"],   ...C("woodland-garden-artists-studio-3") }
+];
+
+/* Gallery: interior shots (Interiors tab) */
+RC.galleryInteriors = [
+  { title: "Garden bar", ...C("warm-walnut-bar-at-dusk") },
+  { title: "Home office", ...C("sunlit-cedar-garden-office-interior-1") },
+  { title: "Guest bedroom", ...C("serene-cedar-lined-garden-room-bedroom") },
+  { title: "Cocktail nook", ...C("cozy-garden-room-cocktail-nook-2") },
+  { title: "Kitchenette", ...C("deep-green-garden-room-kitchenette-3") },
+  { title: "Reading room", ...C("sunlit-cedar-garden-reading-room-2") },
+  { title: "Oak desk", ...C("pale-oak-desk-detail-by-cedar-window-5") },
+  { title: "Bar counter", ...C("dark-green-garden-bar-with-oak-counter-3") },
+  { title: "Breakfast bar", ...C("pale-oak-breakfast-bar-in-morning-light-2") },
+  { title: "Pottery corner", ...C("quiet-craft-in-the-cedar-studio") },
+  { title: "Family room", ...C("relaxed-family-garden-room-interior-1") },
+  { title: "Listening nook", ...C("walnut-turntable-nook-in-evening-light-4") },
+  { title: "Playroom", ...C("quiet-craft-in-the-cedar-studio-1") },
+  { title: "Hobby room", ...C("cosy-garden-room-model-making-bench-1") },
+  { title: "Listening room", ...C("warm-walnut-garden-listening-room-2") },
+  { title: "Fitted shelving", ...C("cedar-grain-oak-shelves-warm-light-3") },
+  { title: "Reading nook", ...C("warm-british-garden-room-reading-nook") },
+  { title: "Sewing room", ...C("warm-garden-room-sewing-nook-3") }
 ];
 
 /* Room-use tiles on the home page (link into the builder with that use preselected) */
