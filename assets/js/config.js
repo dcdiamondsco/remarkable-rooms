@@ -70,7 +70,7 @@ RC.hero = [
   { label: "Outdoor Kitchen", ...C("refined-cedar-garden-room-outdoor-kitchen-1"), own: false },
   { label: "Garden Office",   ...C("sunlit-cedar-garden-office-interior-1"),      own: false },
   { label: "Creative Studio", ...C("terracotta-timber-garden-pottery-studio-1"),  own: false },
-  { label: "Reading Room",    ...C("sunlit-cedar-garden-reading-room-2"),         own: false },
+  { label: "Guest Room",      ...C("serene-cedar-lined-garden-room-bedroom"),     own: false },
   { label: "Bespoke Joinery", ...C("cedar-grain-oak-shelves-warm-light-3"),       own: false },
   { label: "Exterior Finishes", ...C("black-charred-timber-garden-pavilion"),     own: false }
 ];
@@ -82,6 +82,7 @@ RC.gallery = [
   { title: "Warm walnut bar at dusk",              cats: ["Bars & Entertaining", "Joinery & Details"], ...C("warm-walnut-bar-at-dusk") },
   { title: "Forest-green garden gym",              cats: ["Gyms & Studios", "Exterior Finishes"], ...C("forest-green-garden-gym-studio-1") },
   { title: "Sunlit cedar office",                  cats: ["Offices", "Joinery & Details"],        ...C("sunlit-cedar-garden-office-interior-1") },
+  { title: "Cedar-lined guest bedroom",            cats: ["Garden Rooms", "Joinery & Details"],   ...C("serene-cedar-lined-garden-room-bedroom") },
   { title: "Charred timber garden pavilion",       cats: ["Exterior Finishes", "Garden Rooms"],   ...C("black-charred-timber-garden-pavilion") },
   { title: "Garden cocktail nook",                 cats: ["Bars & Entertaining"],                 ...C("cozy-garden-room-cocktail-nook-2") },
   { title: "Deep-green kitchenette",               cats: ["Kitchens", "Joinery & Details"],       ...C("deep-green-garden-room-kitchenette-3") },
@@ -120,7 +121,7 @@ RC.uses = [
   { name: "Bar & entertaining", use: "bar",    line: "Somewhere to host that isn't the living room.",       ...C("cozy-garden-room-cocktail-nook-2") },
   { name: "Kitchen",           use: "kitchen", line: "Cook and gather with the garden at your side.",       ...C("deep-green-garden-room-kitchenette-3") },
   { name: "Creative studio",   use: "studio",  line: "Pottery, painting or making, with room for mess.",    ...C("quiet-craft-in-the-cedar-studio") },
-  { name: "Music room",        use: "music",   line: "Acoustically treated, so you can play late.",         ...C("navy-garden-music-studio-2") },
+  { name: "Guest room",        use: "guest",   line: "A proper welcome for family and friends.",            ...C("serene-cedar-lined-garden-room-bedroom") },
   { name: "Cinema & games",    use: "cinema",  line: "Dark, cosy and properly soundproofed.",               ...C("walnut-cedar-garden-cinema-den-2") },
   { name: "Bespoke joinery",   use: null,      line: "Bookcases, desks and storage, made to fit.",          ...C("warm-british-garden-room-reading-nook") }
 ];
