@@ -539,3 +539,6 @@ img.range-art { display: block; width: 100%; height: auto; pointer-events: none;
 
 /* avoid single-word last lines (orphans) */
 .lede, p, li, h1, h2, h3, h4, blockquote { text-wrap: pretty; }
+
+/* Mobile: no mountain art behind the solution spec list */
+@media (max-width: 900px) { .solution img.range-art { display: none; } }
