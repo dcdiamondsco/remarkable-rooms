@@ -117,20 +117,24 @@
       slides[i].classList.remove("active");
       i = (n + slides.length) % slides.length;
       slides[i].classList.add("active");
-      nameEl.style.opacity = 0;
-      setTimeout(() => {
-        nameEl.textContent = RC.hero[i].label;
-        countEl.textContent = String(i + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
-        nameEl.style.opacity = 1;
-      }, 500);
+      if (nameEl && countEl) {
+        nameEl.style.opacity = 0;
+        setTimeout(() => {
+          nameEl.textContent = RC.hero[i].label;
+          countEl.textContent = String(i + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
+          nameEl.style.opacity = 1;
+        }, 500);
+      }
       if (bar) {
         bar.style.transition = "none";
         bar.style.width = "0";
         requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.transition = `width ${DUR}ms linear`; bar.style.width = "100%"; }));
       }
     };
-    nameEl.textContent = RC.hero[0].label;
-    countEl.textContent = "01 / " + String(slides.length).padStart(2, "0");
+    if (nameEl && countEl) {
+      nameEl.textContent = RC.hero[0].label;
+      countEl.textContent = "01 / " + String(slides.length).padStart(2, "0");
+    }
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!reduce) {
       show(0);
