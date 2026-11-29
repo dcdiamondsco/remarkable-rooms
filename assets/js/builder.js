@@ -33,7 +33,8 @@
     guest:    { name: "Guest bedroom", mods: ["wardrobes"] },
     workshop: { name: "Workshop",      mods: ["storage"] },
     playroom: { name: "Playroom",      mods: ["storage", "bookcase"] },
-    cinema:   { name: "Cinema & games", mods: ["acoustic"] }
+    cinema:   { name: "Cinema & games", mods: ["acoustic"] },
+    other:    { name: "Other", mods: [] }
   };
   const GLAZING = {
     double:  { name: "Double doors",  note: "Classic French doors with fixed side panels." },
@@ -75,11 +76,11 @@
   };
 
   /* ---------- state ---------- */
-  const DEFAULT = { style: "warm", size: "classic", use: "office", glazing: "double", exterior: "cedar", colour: "forest", flooring: "oak", modules: ["desk", "bookcase"], budget: null, touchedMods: false };
+  const DEFAULT = { style: "warm", size: "classic", use: "office", glazing: "double", exterior: "cedar", colour: "forest", flooring: "oak", modules: ["desk", "bookcase"], budget: null, useOther: "", touchedMods: false };
   let S = { ...DEFAULT };
   const KEY = "rc-design-v1";
   const encode = () => {
-    const q = new URLSearchParams({ st: S.style, sz: S.size, u: S.use, g: S.glazing, e: S.exterior, c: S.colour, f: S.flooring, m: S.modules.join("."), b: S.budget || "" });
+    const q = new URLSearchParams({ st: S.style, sz: S.size, u: S.use, g: S.glazing, e: S.exterior, c: S.colour, f: S.flooring, m: S.modules.join("."), b: S.budget || "", uo: S.useOther || "" });
     return q.toString();
   };
   const decode = (str) => {
@@ -91,6 +92,7 @@
       flooring: pick("f", FLOORING, S.flooring),
       modules: q.has("m") ? q.get("m").split(".").filter((m) => MODULES[m]) : S.modules,
       budget: pick("b", BUDGETS, S.budget),
+      useOther: (q.get("uo") || "").slice(0, 120),
       touchedMods: q.has("m")
     };
   };
@@ -131,7 +133,11 @@
       body: () => `<div class="opts">${Object.entries(SIZES).map(([k, o]) => card("size", k, { name: o.name, note: o.note }, k === "bespoke" ? `<span class="dim">Your size</span>` : `<span class="dim">${o.w}m × ${o.d}m</span>`)).join("")}</div>
         <p class="muted" style="font-size:14px;margin-top:18px">Rooms over 15m² or close to a boundary may need planning advice. Paul will check this with you at consultation.</p>` },
     { id: "use", nav: "Use", title: "What will you use it for?", intro: "We'll suggest fitted joinery and flooring to suit. Most rooms do more than one job, so tell Paul about anything else at the end.",
-      body: () => `<div class="opts">${Object.entries(USES).map(([k, o]) => card("use", k, o)).join("")}</div>` },
+      body: () => `<div class="opts">${Object.entries(USES).map(([k, o]) => card("use", k, o)).join("")}</div>
+        <div class="field" id="otherUse" style="margin-top:18px" ${S.use === "other" ? "" : "hidden"}>
+          <label for="useOther">What would you use it for?</label>
+          <input id="useOther" maxlength="120" placeholder="For example: a yoga studio, a home salon, a dog grooming room" value="${(S.useOther || "").replace(/"/g, "&quot;")}">
+        </div>` },
     { id: "glazing", nav: "Glazing", title: "How should it open to the garden?", intro: "Glazing shapes the whole room: the light, the view and how it connects to your garden.",
       body: () => `<div class="opts one">${Object.entries(GLAZING).map(([k, o]) => card("glazing", k, o)).join("")}</div>` },
     { id: "exterior", nav: "Exterior", title: "Choose the exterior.", intro: "All our cladding is real timber, detailed to shed water and age gracefully.",
@@ -158,7 +164,7 @@
     const rows = [
       ["Style", STYLES[S.style].name, 0],
       ["Size", S.size === "bespoke" ? "Bespoke, to be agreed" : `${SIZES[S.size].name}, ${SIZES[S.size].w}m × ${SIZES[S.size].d}m`, 1],
-      ["Use", USES[S.use].name, 2],
+      ["Use", S.use === "other" ? `Other${S.useOther ? ": " + S.useOther : ""}` : USES[S.use].name, 2],
       ["Glazing", GLAZING[S.glazing].name, 3],
       ["Exterior", EXTERIOR[S.exterior].name + (S.exterior === "painted" ? `, ${RC.PAINTS[S.colour].name}` : ""), 4],
       ["Flooring", FLOORING[S.flooring].name, 5],
@@ -279,6 +285,7 @@
       const scroll = window.scrollY;
       renderStep();
       window.scrollTo(0, scroll);
+      if (g === "use" && k === "other") { const i = document.getElementById("useOther"); if (i) i.focus({ preventScroll: true }); }
       update();
       return;
     }
@@ -290,6 +297,9 @@
       b.setAttribute("aria-pressed", S.modules.includes(m));
       update();
     }
+  });
+  stepsEl.addEventListener("input", (e) => {
+    if (e.target.id === "useOther") { S.useOther = e.target.value; save(); }
   });
   navEl.addEventListener("click", (e) => { const b = e.target.closest("button[data-goto]"); if (b && !b.disabled) go(+b.dataset.goto); });
 

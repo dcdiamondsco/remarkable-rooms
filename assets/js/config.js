@@ -155,7 +155,7 @@ RC.pricing = {
   uses: {          // electrics, ventilation or services typical of each use
     office: [0, 0], gym: [800, 1500], bar: [2500, 4500], kitchen: [4500, 8000],
     studio: [1200, 2500], music: [2500, 4500], guest: [2000, 4000],
-    workshop: [1200, 2500], playroom: [0, 500], cinema: [3000, 6000]
+    workshop: [1200, 2500], playroom: [0, 500], cinema: [3000, 6000], other: [0, 0]
   },
   glazing: {
     double: [0, 0], sliding: [2000, 3500], picture: [1200, 2200]
