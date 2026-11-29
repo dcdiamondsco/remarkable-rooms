@@ -1,4 +1,4 @@
-/* Remarkable Carpentry — shared site behaviour (header, footer, WhatsApp, hero, reveals) */
+/* Remarkable Carpentry - shared site behaviour (header, footer, WhatsApp, hero, reveals) */
 (function () {
   const RC = window.RC;
   const c = RC.contact;
