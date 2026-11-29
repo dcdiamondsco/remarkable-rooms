@@ -4,10 +4,11 @@
   document.querySelector(".i-wa").outerHTML = RC.icons.whatsapp;
   document.querySelector(".i-phone").outerHTML = RC.icons.phone;
   document.querySelector(".i-mail").outerHTML = RC.icons.mail;
-  document.querySelector(".phone-num").textContent = c.phoneDisplay;
-  document.querySelector(".email-addr").textContent = c.email;
   const hours = document.querySelector(".contact-side .hours");
   if (hours) hours.textContent = c.hoursText;
+
+  /* ---- budget bands from config ---- */
+  document.getElementById("budget").insertAdjacentHTML("beforeend", RC.budgets.map((b) => `<option>${b}</option>`).join(""));
 
   /* ---- service-area map (drawn from lat/lng, no external map service) ---- */
   const [lat0, lng0] = c.baseLatLng;

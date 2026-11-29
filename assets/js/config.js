@@ -42,6 +42,13 @@ RC.contact = {
   ]
 };
 
+/* Budget bands: used by both the Contact form and the builder's Budget step */
+RC.budgets = [
+  "Under £15,000", "£15,000 to £20,000", "£20,000 to £25,000", "£25,000 to £30,000",
+  "£30,000 to £40,000", "£40,000 to £50,000", "£50,000 to £60,000", "£60,000 to £80,000",
+  "£80,000 to £100,000", "£100,000 and above", "Not sure yet"
+];
+
 /* --------------------------------------------------------------------------
    2. FORM DELIVERY
    This is a static site, so enquiries need a form service to reach Paul's inbox.

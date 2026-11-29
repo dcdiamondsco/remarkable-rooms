@@ -60,14 +60,8 @@
     tile:       { name: "Tile",                note: "Hard-wearing for kitchens and studios.",     sw: "#cbc4b8" },
     rubber:     { name: "Rubber gym flooring", note: "Shock-absorbing, quiet and easy to clean.",  sw: "#2e2f30" }
   };
-  const BUDGETS = {
-    b1: { name: "Under £25,000" },
-    b2: { name: "£25,000 to £40,000" },
-    b3: { name: "£40,000 to £60,000" },
-    b4: { name: "£60,000 to £80,000" },
-    b5: { name: "£80,000 and above" },
-    unsure: { name: "Not sure yet", note: "Paul can talk you through what different budgets achieve." }
-  };
+  const BUDGETS = {};
+  RC.budgets.forEach((name, i) => { BUDGETS["k" + i] = { name }; });
   const MODULES = {
     desk:        { name: "Desk wall",           note: "Built-in desk with storage and cable management." },
     bookcase:    { name: "Bookcase",            note: "Floor-to-ceiling fitted shelving." },
@@ -105,6 +99,7 @@
   try { const saved = localStorage.getItem(KEY); if (saved) S = { ...S, ...JSON.parse(saved) }; } catch (e) {}
   if (params.has("sz")) { S = { ...S, ...decode(location.search) }; startStep = 9; }
   else if (params.get("use") && USES[params.get("use")]) { S.use = params.get("use"); S.modules = [...USES[S.use].mods]; S.touchedMods = false; }
+  if (S.budget && !BUDGETS[S.budget]) S.budget = null;
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
   /* ---------- pricing ---------- */
