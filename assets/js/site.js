@@ -78,7 +78,6 @@
         </div>
         <div class="foot-base">
           <span>© ${new Date().getFullYear()} Remarkable Garden Rooms</span>
-          <span>Images illustrate design styles and finishes.</span>
         </div>
       </div>`;
     document.body.append(footer);
