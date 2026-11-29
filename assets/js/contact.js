@@ -29,7 +29,7 @@
       form.hidden = true;
       document.getElementById("contactSuccess").classList.add("show");
     } catch (err) {
-      btn.disabled = false; btn.textContent = "Send to Paul";
+      btn.disabled = false; btn.textContent = "Submit";
       alert("Sorry, that didn't send. Please try again, or contact Paul by WhatsApp or email.");
     }
   });
