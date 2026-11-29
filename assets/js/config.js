@@ -66,7 +66,7 @@ RC.formEndpoint = "";
    When set, the Book page shows Paul's live calendar so customers book a slot instantly.
    While empty, the Book page shows a "request a time" form instead.
    -------------------------------------------------------------------------- */
-RC.bookingUrl = "";
+RC.bookingUrl = "https://cal.com/remarkablerooms/consultation";
 RC.consultation = {
   length: "about an hour",
   where: "at your home, so Paul can see the garden, access and services",
