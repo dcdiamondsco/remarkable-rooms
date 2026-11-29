@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our work | Remarkable Carpentry</title>
+  <meta name="description" content="Garden rooms, offices, gyms, studios, bars, kitchens and bespoke joinery by Remarkable Carpentry.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;350;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="icon" href="assets/img/mark-white.png">
+</head>
+<body data-page="gallery">
+
+  <section class="page-head">
+    <div class="wrap">
+      <span class="eyebrow light">Our work</span>
+      <h1>Spaces made to be lived in.</h1>
+      <p class="lede">Garden rooms, studios, bars and the fitted joinery that makes them work. Filter by the kind of room you're imagining, and open any image to see it larger.</p>
+    </div>
+    <img class="range-art" src="assets/img/range-white.png" alt="" aria-hidden="true">
+  </section>
+
+  <div class="wrap">
+    <div class="filters" id="filters" role="toolbar" aria-label="Filter gallery"></div>
+    <div class="gallery-grid" id="grid"></div>
+    <p class="gallery-note" id="galleryNote" hidden>The images marked “Design concept” show the style and quality we design to. They are not photographs of completed Remarkable Carpentry projects; Paul's own project photography will appear here as rooms are completed.</p>
+    <div style="text-align:center;padding:30px 0 120px">
+      <h2 style="margin-bottom:.4em">Seen something you like?</h2>
+      <p class="muted lede" style="margin:0 auto 30px">Start your own design, or send Paul a picture and tell him what you have in mind.</p>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn btn-primary" href="design.html">Design my room</a>
+        <a class="btn btn-line" href="contact.html">Get in touch</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <span class="lb-count" id="lbCount"></span>
+    <button class="lb-btn lb-close" id="lbClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <figure><img id="lbImg" alt=""><figcaption><small id="lbCat"></small><span id="lbTitle"></span></figcaption></figure>
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/gallery.js"></script>
+</body>
+</html>
