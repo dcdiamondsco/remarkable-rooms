@@ -1,4 +1,4 @@
-/* Remarkable Carpentry - shared site behaviour (header, footer, WhatsApp, hero, reveals) */
+/* Remarkable Garden Rooms - shared site behaviour (header, footer, WhatsApp, hero, reveals) */
 (function () {
   const RC = window.RC;
   const c = RC.contact;
@@ -25,9 +25,9 @@
   header.className = "site-header";
   header.innerHTML = `
     <div class="wrap bar">
-      <a class="brand" href="index.html" aria-label="Remarkable Carpentry home">
+      <a class="brand" href="index.html" aria-label="Remarkable Garden Rooms home">
         <img class="brand-mark" src="assets/img/mark-white.png" alt="">
-        <span class="brand-word"><strong>REMARKABLE CARPENTRY</strong><span>Creating beautiful spaces</span></span>
+        <span class="brand-word"><strong>REMARKABLE GARDEN ROOMS</strong><span>Creating beautiful spaces</span></span>
       </a>
       <button class="menu-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
       <nav class="nav" aria-label="Main">
@@ -57,7 +57,7 @@
           <div>
             <a class="brand" href="index.html">
               <img class="brand-mark" src="assets/img/mark-white.png" alt="">
-              <span class="brand-word"><strong>REMARKABLE CARPENTRY</strong><span>Creating beautiful spaces</span></span>
+              <span class="brand-word"><strong>REMARKABLE GARDEN ROOMS</strong><span>Creating beautiful spaces</span></span>
             </a>
             <p>Bespoke garden rooms and fitted joinery, designed and built by ${c.owner}, ${c.baseVillage}, ${c.baseCounty}.</p>
           </div>
@@ -77,7 +77,7 @@
           </div>
         </div>
         <div class="foot-base">
-          <span>© ${new Date().getFullYear()} Remarkable Carpentry</span>
+          <span>© ${new Date().getFullYear()} Remarkable Garden Rooms</span>
           <span>Images illustrate design styles and finishes.</span>
         </div>
       </div>`;

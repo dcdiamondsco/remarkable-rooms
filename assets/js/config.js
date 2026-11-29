@@ -1,5 +1,5 @@
 /* ==========================================================================
-   REMARKABLE CARPENTRY - SITE CONFIG
+   REMARKABLE GARDEN ROOMS - SITE CONFIG
    Everything you are likely to want to change lives in this one file:
    contact details, form delivery, images, and the builder price table.
    ========================================================================== */
@@ -70,7 +70,7 @@ RC.formEndpoint = "";
 
 /* --------------------------------------------------------------------------
    2b. CONSULTATION BOOKING (Cal.com)
-   Paste Paul's Cal.com event link here, e.g. "https://cal.com/remarkable-carpentry/consultation".
+   Paste Paul's Cal.com event link here, e.g. "https://cal.com/remarkablerooms/consultation".
    When set, the Book page shows Paul's live calendar so customers book a slot instantly.
    While empty, the Book page shows a "request a time" form instead.
    -------------------------------------------------------------------------- */
@@ -84,7 +84,7 @@ RC.consultation = {
 /* --------------------------------------------------------------------------
    3. IMAGES
    These are design-concept images (not photographs of finished Remarkable
-   Carpentry projects). Replace them with Paul's own photos as projects complete.
+   Garden Rooms projects). Replace them with Paul's own photos as projects complete.
    When Paul's own project photos are ready, drop them into assets/img/work/,
    point `src` at them and set `own: true` to remove the label.
    Each image has a full size (`src`) and a small version (`sm`) for grids.

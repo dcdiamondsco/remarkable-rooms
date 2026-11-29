@@ -219,7 +219,7 @@
     ];
     return rows;
   }
-  const DISCLAIMER = "Every Remarkable Carpentry room is made to measure. Your design is the starting point for a free consultation and tailored quotation, following confirmation of access, ground conditions, services and final specification.";
+  const DISCLAIMER = "Every Remarkable Garden Rooms room is made to measure. Your design is the starting point for a free consultation and tailored quotation, following confirmation of access, ground conditions, services and final specification.";
 
   function reviewHTML() {
     return `<dl class="spec">${specRows().map(([k, v, i]) => `<div><dt>${k}</dt><dd>${v}</dd><button type="button" data-goto="${i}">Change</button></div>`).join("")}</dl>

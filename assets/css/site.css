@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Remarkable Carpentry - site styles
+   Remarkable Garden Rooms - site styles
    ========================================================================== */
 :root {
   --ink: #141516;
@@ -542,3 +542,12 @@ img.range-art { display: block; width: 100%; height: auto; pointer-events: none;
 
 /* Mobile: no mountain art behind the solution spec list */
 @media (max-width: 900px) { .solution img.range-art { display: none; } }
+@media (max-width: 440px) {
+  .site-header .brand-word strong { font-size: 11px; letter-spacing: .14em; }
+  .site-header .brand { gap: 8px; }
+  .site-header .brand-mark { height: 18px !important; }
+}
+@media (max-width: 380px) {
+  .site-header .brand-word strong { font-size: 10.5px; letter-spacing: .1em; }
+}
+@media (max-width: 340px) { .site-header .brand-mark { display: none; } }
