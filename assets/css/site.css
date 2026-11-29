@@ -551,3 +551,8 @@ img.range-art { display: block; width: 100%; height: auto; pointer-events: none;
   .site-header .brand-word strong { font-size: 10.5px; letter-spacing: .1em; }
 }
 @media (max-width: 340px) { .site-header .brand-mark { display: none; } }
+/* Longer wordmark: keep clear space between it and the nav */
+.site-header .bar { gap: 32px; }
+.site-header .brand { flex-shrink: 0; }
+.brand-word strong { letter-spacing: .26em; }
+@media (min-width: 1241px) { .nav { gap: 30px; } }
