@@ -93,13 +93,11 @@ const C = (slug) => ({ src: `assets/img/concepts/${slug}.jpg`, sm: `assets/img/c
 
 RC.hero = [
   { label: "Garden Room",     ...C("cedar-studio-on-a-stone-terrace"),            own: false },
-  { label: "Garden Bar",      ...C("dark-green-garden-bar-with-oak-counter-3"),   own: false },
   { label: "Home Gym",        ...C("forest-green-garden-gym-studio-1"),           own: false },
   { label: "Outdoor Kitchen", ...C("refined-cedar-garden-room-outdoor-kitchen-1"), own: false },
   { label: "Garden Office",   ...C("sunlit-cedar-garden-office-interior-1"),      own: false },
   { label: "Creative Studio", ...C("terracotta-timber-garden-pottery-studio-1"),  own: false },
   { label: "Guest Room",      ...C("weathered-cedar-guest-garden-pavilion"),      own: false },
-  { label: "Bespoke Joinery", ...C("cedar-grain-oak-shelves-warm-light-3"),       own: false },
   { label: "Exterior Finishes", ...C("black-charred-timber-garden-pavilion"),     own: false }
 ];
 
@@ -126,22 +124,14 @@ RC.gallery = [
 
 /* Gallery: interior shots (Interiors tab) */
 RC.galleryInteriors = [
-  { title: "Garden bar", ...C("warm-walnut-bar-at-dusk") },
   { title: "Home office", ...C("sunlit-cedar-garden-office-interior-1") },
   { title: "Guest bedroom", ...C("serene-cedar-lined-garden-room-bedroom") },
-  { title: "Cocktail nook", ...C("cozy-garden-room-cocktail-nook-2") },
-  { title: "Kitchenette", ...C("deep-green-garden-room-kitchenette-3") },
+  { title: "Garden bar", ...C("cozy-garden-room-cocktail-nook-2") },
   { title: "Reading room", ...C("sunlit-cedar-garden-reading-room-2") },
-  { title: "Oak desk", ...C("pale-oak-desk-detail-by-cedar-window-5") },
-  { title: "Bar counter", ...C("dark-green-garden-bar-with-oak-counter-3") },
-  { title: "Breakfast bar", ...C("pale-oak-breakfast-bar-in-morning-light-2") },
-  { title: "Pottery corner", ...C("quiet-craft-in-the-cedar-studio") },
   { title: "Family room", ...C("relaxed-family-garden-room-interior-1") },
-  { title: "Listening nook", ...C("walnut-turntable-nook-in-evening-light-4") },
   { title: "Playroom", ...C("quiet-craft-in-the-cedar-studio-1") },
   { title: "Hobby room", ...C("cosy-garden-room-model-making-bench-1") },
   { title: "Listening room", ...C("warm-walnut-garden-listening-room-2") },
-  { title: "Fitted shelving", ...C("cedar-grain-oak-shelves-warm-light-3") },
   { title: "Reading nook", ...C("warm-british-garden-room-reading-nook") },
   { title: "Sewing room", ...C("warm-garden-room-sewing-nook-3") }
 ];
@@ -151,8 +141,6 @@ RC.uses = [
   { name: "Home office",       use: "office",  line: "Quiet, focused, and a short walk from the kitchen.",   ...C("sunlit-cedar-garden-office-interior-1") },
   { name: "Garden gym",        use: "gym",     line: "Train when you like, with the doors open.",           ...C("forest-green-garden-gym-studio-1") },
   { name: "Bar & entertaining", use: "bar",    line: "Somewhere to host that isn't the living room.",       ...C("cozy-garden-room-cocktail-nook-2") },
-  { name: "Kitchens",          use: "kitchen", line: "Cook and gather with the garden at your side.",       ...C("deep-green-garden-room-kitchenette-3") },
-  { name: "Creative studio",   use: "studio",  line: "Pottery, painting or making, with room for mess.",    ...C("quiet-craft-in-the-cedar-studio") },
   { name: "Guest room",        use: "guest",   line: "A proper welcome for family and friends.",            ...C("serene-cedar-lined-garden-room-bedroom") },
   { name: "Cinema & games",    use: "cinema",  line: "Dark, cosy and properly soundproofed.",               ...C("walnut-cedar-garden-cinema-den-2") },
   { name: "Hideaways",         use: null,      line: "Bookcases, desks and storage, made to fit.",          ...C("warm-british-garden-room-reading-nook") }
