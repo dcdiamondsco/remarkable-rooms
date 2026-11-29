@@ -103,43 +103,24 @@ RC.hero = [
   { label: "Exterior Finishes", ...C("black-charred-timber-garden-pavilion"),     own: false }
 ];
 
-/* cats: one or more of the gallery filters */
-RC.galleryFilters = ["Garden Rooms", "Offices", "Gyms & Studios", "Bars & Entertaining", "Kitchens", "Joinery & Details", "Exterior Finishes"];
+/* Gallery: exterior shots only (cats kept for reference) */
 RC.gallery = [
   { title: "Cedar studio on a stone terrace",      cats: ["Garden Rooms", "Offices"],             ...C("cedar-studio-on-a-stone-terrace") },
-  { title: "Warm walnut bar at dusk",              cats: ["Bars & Entertaining", "Joinery & Details"], ...C("warm-walnut-bar-at-dusk") },
   { title: "Forest-green garden gym",              cats: ["Gyms & Studios", "Exterior Finishes"], ...C("forest-green-garden-gym-studio-1") },
-  { title: "Sunlit cedar office",                  cats: ["Offices", "Joinery & Details"],        ...C("sunlit-cedar-garden-office-interior-1") },
   { title: "Guest pavilion at dusk",               cats: ["Garden Rooms", "Exterior Finishes"],   ...C("weathered-cedar-guest-garden-pavilion") },
-  { title: "Cedar-lined guest bedroom",            cats: ["Garden Rooms", "Joinery & Details"],   ...C("serene-cedar-lined-garden-room-bedroom") },
   { title: "Charred timber garden pavilion",       cats: ["Exterior Finishes", "Garden Rooms"],   ...C("black-charred-timber-garden-pavilion") },
-  { title: "Garden cocktail nook",                 cats: ["Bars & Entertaining"],                 ...C("cozy-garden-room-cocktail-nook-2") },
-  { title: "Deep-green kitchenette",               cats: ["Kitchens", "Joinery & Details"],       ...C("deep-green-garden-room-kitchenette-3") },
   { title: "Navy music studio",                    cats: ["Gyms & Studios", "Exterior Finishes"], ...C("navy-garden-music-studio-2") },
   { title: "Cedar outdoor kitchen",                cats: ["Kitchens", "Bars & Entertaining"],     ...C("refined-cedar-garden-room-outdoor-kitchen-1") },
-  { title: "Reading room with fitted shelving",    cats: ["Joinery & Details", "Garden Rooms"],   ...C("sunlit-cedar-garden-reading-room-2") },
   { title: "Terracotta pottery studio",            cats: ["Gyms & Studios", "Exterior Finishes"], ...C("terracotta-timber-garden-pottery-studio-1") },
-  { title: "Pale oak desk detail",                 cats: ["Offices", "Joinery & Details"],        ...C("pale-oak-desk-detail-by-cedar-window-5") },
   { title: "Cedar studio in a mature garden",      cats: ["Garden Rooms", "Exterior Finishes"],   ...C("cedar-studio-in-a-mature-british-garden") },
-  { title: "Dark-green bar with oak counter",      cats: ["Bars & Entertaining", "Joinery & Details"], ...C("dark-green-garden-bar-with-oak-counter-3") },
   { title: "Wellness studio with folding doors",   cats: ["Gyms & Studios", "Garden Rooms"],      ...C("cedar-clad-garden-wellness-studio-3") },
-  { title: "Pale oak breakfast bar",               cats: ["Kitchens", "Joinery & Details"],       ...C("pale-oak-breakfast-bar-in-morning-light-2") },
-  { title: "Pottery wheel by the window",          cats: ["Gyms & Studios"],                      ...C("quiet-craft-in-the-cedar-studio") },
   { title: "Garden office with corner glazing",    cats: ["Offices", "Exterior Finishes"],        ...C("pale-grey-blue-pentagonal-garden-office-3") },
-  { title: "Family garden room",                   cats: ["Garden Rooms", "Bars & Entertaining"], ...C("relaxed-family-garden-room-interior-1") },
-  { title: "Walnut turntable nook",                cats: ["Joinery & Details"],                   ...C("walnut-turntable-nook-in-evening-light-4") },
   { title: "Garden cinema den",                    cats: ["Bars & Entertaining", "Exterior Finishes"], ...C("walnut-cedar-garden-cinema-den-2") },
-  { title: "Playroom with window seat storage",    cats: ["Garden Rooms", "Joinery & Details"],   ...C("quiet-craft-in-the-cedar-studio-1") },
   { title: "Sage-green studio in bloom",           cats: ["Exterior Finishes", "Garden Rooms"],   ...C("sage-green-garden-studio-in-bloom-1") },
-  { title: "Model-maker's bench",                  cats: ["Gyms & Studios", "Joinery & Details"], ...C("cosy-garden-room-model-making-bench-1") },
   { title: "Silvery larch workshop",               cats: ["Exterior Finishes", "Garden Rooms"],   ...C("silvery-larch-workshop-in-a-meadow-garden-2") },
-  { title: "Walnut listening room",                cats: ["Gyms & Studios", "Joinery & Details"], ...C("warm-walnut-garden-listening-room-2") },
   { title: "Cobalt maker's workshop",              cats: ["Exterior Finishes", "Gyms & Studios"], ...C("cobalt-cedar-garden-makers-workshop-1") },
   { title: "Artist's studio in woodland",          cats: ["Gyms & Studios", "Garden Rooms"],      ...C("timber-clad-artist-studio-in-woodland-garden-2") },
-  { title: "Cedar grain and oak shelves",          cats: ["Joinery & Details"],                   ...C("cedar-grain-oak-shelves-warm-light-3") },
-  { title: "Reading nook with fitted bookcases",   cats: ["Joinery & Details", "Garden Rooms"],   ...C("warm-british-garden-room-reading-nook") },
   { title: "Sunlit clay-red pottery studio",       cats: ["Exterior Finishes", "Gyms & Studios"], ...C("sunlit-terracotta-pottery-studio-4") },
-  { title: "Sewing nook",                          cats: ["Gyms & Studios", "Joinery & Details"], ...C("warm-garden-room-sewing-nook-3") },
   { title: "Woodland artist's studio",             cats: ["Garden Rooms", "Exterior Finishes"],   ...C("woodland-garden-artists-studio-3") }
 ];
 

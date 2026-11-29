@@ -1,38 +1,16 @@
-/* Gallery: filters + lightbox */
+/* Gallery: exterior shots + lightbox */
 (function () {
   const items = RC.gallery;
   const grid = document.getElementById("grid");
-  const filtersEl = document.getElementById("filters");
-  const filters = ["All", ...RC.galleryFilters];
   const ratios = ["4/5", "3/2", "1/1", "3/2", "4/5", "3/2"];
 
   grid.innerHTML = items.map((it, i) => `
     <button class="g-item reveal" data-i="${i}" style="--ar:${ratios[i % ratios.length]}" aria-label="Open ${it.title}">
       ${RC.frame(it, { small: true })}
-      <span class="cap"><small>${it.cats[0]}</small><span>${it.title}</span></span>
+      <span class="cap"><span>${it.title}</span></span>
     </button>`).join("");
 
-  let active = "All";
-  const fromHash = decodeURIComponent(location.hash.slice(1));
-  if (filters.includes(fromHash)) active = fromHash;
-
-  filtersEl.innerHTML = filters.map((f) => `<button data-f="${f}">${f}</button>`).join("");
-  const apply = () => {
-    filtersEl.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b.dataset.f === active));
-    grid.querySelectorAll(".g-item").forEach((el) => {
-      const it = items[+el.dataset.i];
-      el.classList.toggle("hide", active !== "All" && !it.cats.includes(active));
-    });
-    RC.observeReveals();
-  };
-  filtersEl.addEventListener("click", (e) => {
-    const b = e.target.closest("button");
-    if (!b) return;
-    active = b.dataset.f;
-    history.replaceState(null, "", active === "All" ? location.pathname : "#" + encodeURIComponent(active));
-    apply();
-  });
-  apply();
+  RC.observeReveals();
 
   /* lightbox */
   const lb = document.getElementById("lightbox");
@@ -44,7 +22,7 @@
     lbImg.src = it.src;
     lbImg.alt = it.title;
     document.getElementById("lbTitle").textContent = it.title;
-    document.getElementById("lbCat").textContent = it.cats.join(" · ");
+    document.getElementById("lbCat").textContent = "";
     document.getElementById("lbCount").textContent = `${vis.indexOf(cur) + 1} / ${vis.length}`;
   };
   const open = (i) => { cur = i; lastFocus = document.activeElement; render(); lb.classList.add("open"); document.body.style.overflow = "hidden"; document.getElementById("lbClose").focus(); };
