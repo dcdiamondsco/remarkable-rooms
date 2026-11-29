@@ -129,11 +129,11 @@ RC.uses = [
   { name: "Home office",       use: "office",  line: "Quiet, focused, and a short walk from the kitchen.",   ...C("sunlit-cedar-garden-office-interior-1") },
   { name: "Garden gym",        use: "gym",     line: "Train when you like, with the doors open.",           ...C("forest-green-garden-gym-studio-1") },
   { name: "Bar & entertaining", use: "bar",    line: "Somewhere to host that isn't the living room.",       ...C("cozy-garden-room-cocktail-nook-2") },
-  { name: "Kitchen",           use: "kitchen", line: "Cook and gather with the garden at your side.",       ...C("deep-green-garden-room-kitchenette-3") },
+  { name: "Kitchens",          use: "kitchen", line: "Cook and gather with the garden at your side.",       ...C("deep-green-garden-room-kitchenette-3") },
   { name: "Creative studio",   use: "studio",  line: "Pottery, painting or making, with room for mess.",    ...C("quiet-craft-in-the-cedar-studio") },
   { name: "Guest room",        use: "guest",   line: "A proper welcome for family and friends.",            ...C("serene-cedar-lined-garden-room-bedroom") },
   { name: "Cinema & games",    use: "cinema",  line: "Dark, cosy and properly soundproofed.",               ...C("walnut-cedar-garden-cinema-den-2") },
-  { name: "Bespoke joinery",   use: null,      line: "Bookcases, desks and storage, made to fit.",          ...C("warm-british-garden-room-reading-nook") }
+  { name: "Hideaways",         use: null,      line: "Bookcases, desks and storage, made to fit.",          ...C("warm-british-garden-room-reading-nook") }
 ];
 
 /* --------------------------------------------------------------------------
