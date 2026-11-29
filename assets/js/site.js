@@ -17,7 +17,7 @@
   /* --- header --- */
   const links = [
     ["index.html", "Home", "home"],
-    ["gallery.html", "Our work", "gallery"],
+    ["gallery.html", "Gallery", "gallery"],
     ["contact.html", "Contact", "contact"]
   ];
   const header = document.createElement("header");
@@ -62,7 +62,7 @@
           </div>
           <div>
             <h5>Explore</h5>
-            <a href="index.html">Home</a><a href="gallery.html">Our work</a><a href="design.html">Design my room</a><a href="contact.html">Contact</a>
+            <a href="index.html">Home</a><a href="gallery.html">Gallery</a><a href="design.html">Design my room</a><a href="contact.html">Contact</a>
           </div>
           <div>
             <h5>Talk to ${c.owner.split(" ")[0]}</h5>

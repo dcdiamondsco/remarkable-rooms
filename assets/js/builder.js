@@ -261,7 +261,7 @@
     <div class="form-success" id="sendSuccess">
       <h3>Your design is on its way.</h3>
       <p class="muted" id="sendSuccessText"></p>
-      <div class="btn-row" style="justify-content:center"><a class="btn btn-line" href="gallery.html">Browse our work</a></div>
+      <div class="btn-row" style="justify-content:center"><a class="btn btn-line" href="gallery.html">Browse the gallery</a></div>
     </div>`;
   }
 
