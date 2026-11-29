@@ -70,7 +70,7 @@ RC.hero = [
   { label: "Outdoor Kitchen", ...C("refined-cedar-garden-room-outdoor-kitchen-1"), own: false },
   { label: "Garden Office",   ...C("sunlit-cedar-garden-office-interior-1"),      own: false },
   { label: "Creative Studio", ...C("terracotta-timber-garden-pottery-studio-1"),  own: false },
-  { label: "Guest Room",      ...C("serene-cedar-lined-garden-room-bedroom"),     own: false },
+  { label: "Guest Room",      ...C("weathered-cedar-guest-garden-pavilion"),      own: false },
   { label: "Bespoke Joinery", ...C("cedar-grain-oak-shelves-warm-light-3"),       own: false },
   { label: "Exterior Finishes", ...C("black-charred-timber-garden-pavilion"),     own: false }
 ];
@@ -82,6 +82,7 @@ RC.gallery = [
   { title: "Warm walnut bar at dusk",              cats: ["Bars & Entertaining", "Joinery & Details"], ...C("warm-walnut-bar-at-dusk") },
   { title: "Forest-green garden gym",              cats: ["Gyms & Studios", "Exterior Finishes"], ...C("forest-green-garden-gym-studio-1") },
   { title: "Sunlit cedar office",                  cats: ["Offices", "Joinery & Details"],        ...C("sunlit-cedar-garden-office-interior-1") },
+  { title: "Guest pavilion at dusk",               cats: ["Garden Rooms", "Exterior Finishes"],   ...C("weathered-cedar-guest-garden-pavilion") },
   { title: "Cedar-lined guest bedroom",            cats: ["Garden Rooms", "Joinery & Details"],   ...C("serene-cedar-lined-garden-room-bedroom") },
   { title: "Charred timber garden pavilion",       cats: ["Exterior Finishes", "Garden Rooms"],   ...C("black-charred-timber-garden-pavilion") },
   { title: "Garden cocktail nook",                 cats: ["Bars & Entertaining"],                 ...C("cozy-garden-room-cocktail-nook-2") },
