@@ -10,9 +10,6 @@
   /* ---- budget bands from config ---- */
   document.getElementById("budget").insertAdjacentHTML("beforeend", RC.budgets.map((b) => `<option>${b}</option>`).join(""));
 
-  /* ---- service-area towns list ---- */
-  document.getElementById("towns").innerHTML = c.towns.map((t) => `<li>${t.name}</li>`).join("");
-
   /* ---- form ---- */
   const form = document.getElementById("contactForm");
   RC.dropzone(form.querySelector(".dropzone"));
