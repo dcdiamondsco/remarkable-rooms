@@ -45,16 +45,38 @@
     cedar:     { name: "Natural cedar",       note: "Warm, fragrant, weathers to silver-grey.",  sw: "linear-gradient(90deg,#b9824f 0 16%,#a8703f 0 33%,#c48e5a 0 50%,#9f683b 0 66%,#b37a48 0 83%,#c99760 0)" },
     reclaimed: { name: "Reclaimed timber",    note: "Characterful boards with a story.",          sw: "linear-gradient(180deg,#8c7b68 0 25%,#6f6255 0 50%,#a39280 0 75%,#7a6a59 0)" },
     charred:   { name: "Shou sugi ban",       note: "Charred timber: dramatic and very durable.", sw: "repeating-linear-gradient(90deg,#1d1c1b 0 14px,#0c0c0b 14px 15px)" },
-    painted:   { name: "Painted timber",      note: "Choose from six considered colours.",        sw: "linear-gradient(90deg,#2f4a3a,#23324a,#8f9c86,#1e1f1f,#9b4a35,#ece6da)" }
+    painted:   { name: "Painted timber",      note: "Any colour you like, from curated palettes.",        sw: "linear-gradient(90deg,#2f4a3a,#23324a,#8f9c86,#1e1f1f,#9b4a35,#ece6da)" }
   };
-  RC.PAINTS = {
-    forest:   { name: "Forest green",    hex: "#2f4a3a" },
-    navy:     { name: "Navy",            hex: "#23324a" },
-    sage:     { name: "Sage",            hex: "#8f9c86" },
-    black:    { name: "Black",           hex: "#1e1f1f" },
-    clay:     { name: "Clay red",        hex: "#9b4a35" },
-    offwhite: { name: "Warm off-white",  hex: "#ece6da" }
+  /* Paint palettes. Colours are approximate on screen; Paul confirms the exact paint. */
+  const PAINT_FAMILIES = {
+    signature: { name: "Signature", colours: {
+      forest: ["Forest green", "#2f4a3a"], navy: ["Navy", "#23324a"], sage: ["Sage", "#8f9c86"],
+      black: ["Black", "#1e1f1f"], clay: ["Clay red", "#9b4a35"], offwhite: ["Warm off-white", "#ece6da"] } },
+    greens: { name: "Greens", colours: {
+      moss: ["Moss", "#4f5b3a"], olive: ["Olive", "#6b6a43"], eucalyptus: ["Eucalyptus", "#7e9184"],
+      fern: ["Fern", "#3f5a45"], palesage: ["Pale sage", "#b3bba5"], bottle: ["Bottle green", "#23362b"] } },
+    blues: { name: "Cool blues", colours: {
+      slate: ["Slate blue", "#4a5a6a"], denim: ["Denim", "#3d5672"], duckegg: ["Duck egg", "#a9bcb8"],
+      storm: ["Storm", "#5c6b73"], ink: ["Ink blue", "#1f2a3a"], powder: ["Powder blue", "#b6c4cf"] } },
+    earthy: { name: "Earthy browns & reds", colours: {
+      terracotta: ["Terracotta", "#a65a3c"], ochre: ["Ochre", "#b8893e"], chestnut: ["Chestnut", "#6e4532"],
+      rust: ["Rust", "#8a3f2a"], sand: ["Sand", "#c8b28e"], umber: ["Umber", "#5a4636"] } },
+    neutrals: { name: "Soft neutrals", colours: {
+      stone: ["Stone", "#c9c0b0"], putty: ["Putty", "#b7ab95"], mushroom: ["Mushroom", "#9b8f80"],
+      linen: ["Linen", "#e4dccd"], pebble: ["Pebble grey", "#8f8c86"], chalk: ["Chalk", "#efeae0"] } },
+    dark: { name: "Dark & dramatic", colours: {
+      charcoal: ["Charcoal", "#2e3033"], graphite: ["Graphite", "#3b3d40"], midnight: ["Midnight", "#1c2230"],
+      aubergine: ["Aubergine", "#3a2a33"], blackolive: ["Black olive", "#2a2e26"], deepteal: ["Deep teal", "#1f3b3d"] } }
   };
+  RC.PAINTS = { custom: { name: "Your own colour", hex: "#6a7f8c", family: "custom" } };
+  Object.entries(PAINT_FAMILIES).forEach(([fk, f]) => Object.entries(f.colours).forEach(([k, [name, hex]]) => { RC.PAINTS[k] = { name, hex, family: fk }; }));
+  const hsl2hex = (h, s, l) => {
+    s /= 100; l /= 100;
+    const k = (n) => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
+    const f = (n) => Math.round(255 * (l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))))).toString(16).padStart(2, "0");
+    return "#" + f(0) + f(8) + f(4);
+  };
+  const paintName = () => S.colour === "custom" ? `Your own colour (${S.customHex})` : RC.PAINTS[S.colour].name;
   const FLOORING = {
     oak:        { name: "Solid oak",           note: "Wide boards with a natural oiled finish.",   sw: "#c79c6c" },
     engineered: { name: "Engineered timber",   note: "Stable, warm and great with underfloor heating.", sw: "#9c7552" },
@@ -76,11 +98,11 @@
   };
 
   /* ---------- state ---------- */
-  const DEFAULT = { style: "warm", size: "classic", use: "office", glazing: "double", exterior: "cedar", colour: "forest", flooring: "oak", modules: ["desk", "bookcase"], budget: null, useOther: "", touchedMods: false };
+  const DEFAULT = { style: "warm", size: "classic", use: "office", glazing: "double", exterior: "cedar", colour: "forest", flooring: "oak", modules: ["desk", "bookcase"], budget: null, useOther: "", customHex: "#6a7f8c", hue: 205, shade: 48, paintNote: "", paintTab: "signature", touchedMods: false };
   let S = { ...DEFAULT };
   const KEY = "rc-design-v1";
   const encode = () => {
-    const q = new URLSearchParams({ st: S.style, sz: S.size, u: S.use, g: S.glazing, e: S.exterior, c: S.colour, f: S.flooring, m: S.modules.join("."), b: S.budget || "", uo: S.useOther || "" });
+    const q = new URLSearchParams({ st: S.style, sz: S.size, u: S.use, g: S.glazing, e: S.exterior, c: S.colour, f: S.flooring, m: S.modules.join("."), b: S.budget || "", uo: S.useOther || "", ch: S.customHex || "", pn: S.paintNote || "" });
     return q.toString();
   };
   const decode = (str) => {
@@ -93,6 +115,8 @@
       modules: q.has("m") ? q.get("m").split(".").filter((m) => MODULES[m]) : S.modules,
       budget: pick("b", BUDGETS, S.budget),
       useOther: (q.get("uo") || "").slice(0, 120),
+      customHex: /^#[0-9a-f]{6}$/i.test(q.get("ch") || "") ? q.get("ch") : S.customHex,
+      paintNote: (q.get("pn") || "").slice(0, 120),
       touchedMods: q.has("m")
     };
   };
@@ -144,7 +168,7 @@
       body: () => `<div class="opts">${Object.entries(EXTERIOR).map(([k, o]) => card("exterior", k, o, `<span class="sw" style="background:${o.sw}"></span>`)).join("")}</div>
         <div id="paintBlock" ${S.exterior === "painted" ? "" : "hidden"}>
           <div class="subhead">Paint colour</div>
-          <div class="colour-opts">${Object.entries(RC.PAINTS).map(([k, o]) => card("colour", k, { name: o.name }, `<span class="sw" style="background:${o.hex}"></span>`)).join("")}</div>
+          ${paintHTML()}
         </div>` },
     { id: "flooring", nav: "Flooring", title: "Choose the flooring.", intro: "Laid over an insulated floor, so it's warm underfoot all year.",
       body: () => `<div class="opts">${Object.entries(FLOORING).map(([k, o]) => card("flooring", k, o, `<span class="sw" style="background:${o.sw}"></span>`)).join("")}</div>` },
@@ -152,13 +176,35 @@
       body: () => { const sug = USES[S.use].mods; return `<div class="opts">${Object.entries(MODULES).map(([k, o]) =>
         `<button type="button" class="opt${S.modules.includes(k) ? " selected" : ""}${sug.includes(k) ? " suggested" : ""}" data-mod="${k}" aria-pressed="${S.modules.includes(k)}"><strong>${o.name}</strong><small>${o.note}</small></button>`).join("")}</div>`; } },
     { id: "budget", nav: "Budget", title: "What budget do you have in mind?", intro: "This helps Paul shape the design around what matters most to you. Every room is priced individually, so there are no wrong answers.",
-      body: () => `<div class="opts">${Object.entries(BUDGETS).map(([k, o]) => card("budget", k, o)).join("")}</div>
-        <p class="muted" style="font-size:14px;margin-top:18px">Your budget is shared only with Paul.</p>`, needs: "budget" },
+      body: () => `<div class="opts">${Object.entries(BUDGETS).map(([k, o]) => card("budget", k, o)).join("")}</div>`, needs: "budget" },
     { id: "review", nav: "Review", title: "Your room, at a glance.", intro: "Here's your design concept and specification. Change anything, or send it to Paul as the starting point for a conversation.",
       body: () => reviewHTML() },
     { id: "send", nav: "Send", title: "Send my design to Paul.", intro: "Paul will look at your design, your photos and your notes, then get in touch to arrange a free consultation.",
       body: () => sendHTML() }
   ];
+
+  function paintHTML() {
+    const tab = S.paintTab || (RC.PAINTS[S.colour] && RC.PAINTS[S.colour].family) || "signature";
+    const tabs = [...Object.entries(PAINT_FAMILIES).map(([k, f]) => [k, f.name]), ["custom", "Pick any colour"]];
+    let body;
+    if (tab === "custom") {
+      body = `<div class="custom-colour">
+        <span class="sw big" id="customSw" style="background:${S.customHex}"></span>
+        <div class="sliders">
+          <label>Colour <input type="range" id="hue" min="0" max="359" value="${S.hue}" class="hue"></label>
+          <label>Light to dark <input type="range" id="shade" min="12" max="88" value="${100 - S.shade}" class="shade" style="--h:${S.hue}"></label>
+          <label class="exact">Or choose an exact colour <input type="color" id="exact" value="${S.customHex}"></label>
+        </div>
+      </div>`;
+    } else {
+      body = `<div class="colour-opts">${Object.entries(PAINT_FAMILIES[tab].colours).map(([k]) => card("colour", k, { name: RC.PAINTS[k].name }, `<span class="sw" style="background:${RC.PAINTS[k].hex}"></span>`)).join("")}</div>`;
+    }
+    return `<div class="paint-tabs" role="tablist">${tabs.map(([k, n]) => `<button type="button" role="tab" data-ptab="${k}" class="${k === tab ? "active" : ""}" aria-selected="${k === tab}">${n}</button>`).join("")}</div>
+      ${body}
+      <div class="field" style="margin-top:18px"><label for="paintNote">Have a specific paint in mind? <span class="hint">(optional)</span></label>
+        <input id="paintNote" maxlength="120" placeholder="e.g. Farrow &amp; Ball Hague Blue" value="${(S.paintNote || "").replace(/"/g, "&quot;")}"></div>
+      <p class="muted" style="font-size:13.5px;margin-top:10px">Colours on screen are a guide. Paul will bring real samples to your consultation.</p>`;
+  }
 
   function specRows() {
     const rows = [
@@ -166,7 +212,7 @@
       ["Size", S.size === "bespoke" ? "Bespoke, to be agreed" : `${SIZES[S.size].name}, ${SIZES[S.size].w}m × ${SIZES[S.size].d}m`, 1],
       ["Use", S.use === "other" ? `Other${S.useOther ? ": " + S.useOther : ""}` : USES[S.use].name, 2],
       ["Glazing", GLAZING[S.glazing].name, 3],
-      ["Exterior", EXTERIOR[S.exterior].name + (S.exterior === "painted" ? `, ${RC.PAINTS[S.colour].name}` : ""), 4],
+      ["Exterior", EXTERIOR[S.exterior].name + (S.exterior === "painted" ? `, ${paintName()}${S.paintNote ? ` (paint in mind: ${S.paintNote})` : ""}` : ""), 4],
       ["Flooring", FLOORING[S.flooring].name, 5],
       ["Joinery", S.modules.length ? S.modules.map((m) => MODULES[m].name).join(", ") : "None selected", 6],
       ["Budget", S.budget ? BUDGETS[S.budget].name : "Not given", 7]
@@ -230,7 +276,7 @@
     document.getElementById("estValue").textContent = S.size === "bespoke" ? "Bespoke size" : `${SIZES[S.size].name} · ${(SIZES[S.size].w * SIZES[S.size].d).toFixed(1)}m²`;
     document.getElementById("stageTitle").textContent = `${USES[S.use].name} · ${STYLES[S.style].name}`;
     document.getElementById("stageSize").textContent = S.size === "bespoke" ? "Bespoke size" : `${SIZES[S.size].w}m × ${SIZES[S.size].d}m · ${(SIZES[S.size].w * SIZES[S.size].d).toFixed(1)}m²`;
-    document.getElementById("chips").innerHTML = [GLAZING[S.glazing].name, EXTERIOR[S.exterior].name + (S.exterior === "painted" ? ` · ${RC.PAINTS[S.colour].name}` : ""), FLOORING[S.flooring].name, ...S.modules.map((m) => MODULES[m].name)].map((t) => `<span>${t}</span>`).join("");
+    document.getElementById("chips").innerHTML = [GLAZING[S.glazing].name, EXTERIOR[S.exterior].name + (S.exterior === "painted" ? ` · ${paintName()}` : ""), FLOORING[S.flooring].name, ...S.modules.map((m) => MODULES[m].name)].map((t) => `<span>${t}</span>`).join("");
   }
 
   function renderStep() {
@@ -273,10 +319,17 @@
     }
     if (b.dataset.back !== undefined) return go(cur - 1);
     if (b.dataset.goto !== undefined) return go(+b.dataset.goto);
+    if (b.dataset.ptab) {
+      S.paintTab = b.dataset.ptab;
+      if (S.paintTab === "custom") S.colour = "custom";
+      const scroll = window.scrollY; renderStep(); window.scrollTo(0, scroll); update();
+      return;
+    }
     if (b.dataset.g) {
       const g = b.dataset.g, k = b.dataset.k;
       S[g] = k;
       if (g === "style") Object.assign(S, STYLES[k].preset);
+      if (g === "style" && STYLES[k].preset.colour) S.paintTab = RC.PAINTS[STYLES[k].preset.colour].family;
       if (g === "use") {
         if (!S.touchedMods) S.modules = [...USES[k].mods];
         if (USES[k].floor) S.flooring = USES[k].floor;
@@ -300,6 +353,20 @@
   });
   stepsEl.addEventListener("input", (e) => {
     if (e.target.id === "useOther") { S.useOther = e.target.value; save(); }
+    if (e.target.id === "paintNote") { S.paintNote = e.target.value; save(); }
+    if (e.target.id === "hue" || e.target.id === "shade") {
+      S.hue = +document.getElementById("hue").value;
+      S.shade = 100 - +document.getElementById("shade").value;
+      S.customHex = hsl2hex(S.hue, 32, 100 - S.shade);
+      document.getElementById("shade").style.setProperty("--h", S.hue);
+      document.getElementById("exact").value = S.customHex;
+    }
+    if (e.target.id === "exact") S.customHex = e.target.value;
+    if (["hue", "shade", "exact"].includes(e.target.id)) {
+      S.colour = "custom";
+      document.getElementById("customSw").style.background = S.customHex;
+      update();
+    }
   });
   navEl.addEventListener("click", (e) => { const b = e.target.closest("button[data-goto]"); if (b && !b.disabled) go(+b.dataset.goto); });
 

@@ -152,7 +152,7 @@
   RC.renderRoom = function (s, SIZES) {
     const st = SCENES[s.style] || SCENES.warm;
     const size = SIZES[s.size === "bespoke" || !s.size ? "large" : s.size];
-    const paint = RC.PAINTS[s.colour || "forest"].hex;
+    const paint = s.colour === "custom" ? (s.customHex || "#6a7f8c") : (RC.PAINTS[s.colour] || RC.PAINTS.forest).hex;
     const VW = 1000, VH = 620;
     const sc = 88;                       // px per metre
     const W = size.w * sc, D = size.d * sc;
@@ -168,7 +168,7 @@
     const over = jp ? 0.35 * sc : 0.08 * sc;   // roof overhang
 
     const clad = s.exterior === "painted" ? "url(#clad-painted)" : `url(#clad-${s.exterior || "cedar"})`;
-    const frame = s.exterior === "painted" && (s.colour === "offwhite") ? "#3a3b3c" : (s.style === "traditional" ? "#f1ede4" : "#1f2122");
+    const frame = s.exterior === "painted" && (s.colour === "offwhite" || s.colour === "chalk" || s.colour === "linen") ? "#3a3b3c" : (s.style === "traditional" ? "#f1ede4" : "#1f2122");
 
     let o = `<svg viewBox="0 0 ${VW} ${VH}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Concept view of your garden room">`;
     o += defs(st, paint);
