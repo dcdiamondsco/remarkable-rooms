@@ -126,9 +126,13 @@ RC.uses = [
 ];
 
 /* --------------------------------------------------------------------------
-   4. BUILDER PRICE TABLE  (PLACEHOLDER FIGURES — Paul to confirm)
-   All values in £, as [low, high]. The estimate shown to customers is:
+   4. BUILDER PRICE TABLE  (INTERNAL ONLY — PLACEHOLDER FIGURES, Paul to confirm)
+   These are never displayed on the site. When RC.formEndpoint is set, each
+   design sent to Paul includes an internal estimate:
      size range + each selected option's range, rounded to the nearest £500.
+   Note: anything in this file can be read by a determined visitor viewing the
+   page source. For truly private pricing, move it to a server in version two.
+   All values in £, as [low, high].
    Paul can edit any number here without touching other code.
    -------------------------------------------------------------------------- */
 RC.pricing = {

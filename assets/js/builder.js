@@ -1,6 +1,8 @@
 /* ==========================================================================
-   Design My Room — step flow, state, estimate and hand-off to Paul
-   Prices come from RC.pricing in config.js.
+   Design My Room — step flow, state, budget and hand-off to Paul
+   Prices from RC.pricing in config.js are NEVER shown to the customer.
+   An internal estimate is only attached to enquiries sent through the
+   form service (RC.formEndpoint), which go to Paul alone.
    ========================================================================== */
 (function () {
   const RC = window.RC;
@@ -58,6 +60,14 @@
     tile:       { name: "Tile",                note: "Hard-wearing for kitchens and studios.",     sw: "#cbc4b8" },
     rubber:     { name: "Rubber gym flooring", note: "Shock-absorbing, quiet and easy to clean.",  sw: "#2e2f30" }
   };
+  const BUDGETS = {
+    b1: { name: "Under £25,000" },
+    b2: { name: "£25,000 to £40,000" },
+    b3: { name: "£40,000 to £60,000" },
+    b4: { name: "£60,000 to £80,000" },
+    b5: { name: "£80,000 and above" },
+    unsure: { name: "Not sure yet", note: "Paul can talk you through what different budgets achieve." }
+  };
   const MODULES = {
     desk:        { name: "Desk wall",           note: "Built-in desk with storage and cable management." },
     bookcase:    { name: "Bookcase",            note: "Floor-to-ceiling fitted shelving." },
@@ -71,11 +81,11 @@
   };
 
   /* ---------- state ---------- */
-  const DEFAULT = { style: "warm", size: "classic", use: "office", glazing: "double", exterior: "cedar", colour: "forest", flooring: "oak", modules: ["desk", "bookcase"], touchedMods: false };
+  const DEFAULT = { style: "warm", size: "classic", use: "office", glazing: "double", exterior: "cedar", colour: "forest", flooring: "oak", modules: ["desk", "bookcase"], budget: null, touchedMods: false };
   let S = { ...DEFAULT };
   const KEY = "rc-design-v1";
   const encode = () => {
-    const q = new URLSearchParams({ st: S.style, sz: S.size, u: S.use, g: S.glazing, e: S.exterior, c: S.colour, f: S.flooring, m: S.modules.join(".") });
+    const q = new URLSearchParams({ st: S.style, sz: S.size, u: S.use, g: S.glazing, e: S.exterior, c: S.colour, f: S.flooring, m: S.modules.join("."), b: S.budget || "" });
     return q.toString();
   };
   const decode = (str) => {
@@ -86,13 +96,14 @@
       glazing: pick("g", GLAZING, S.glazing), exterior: pick("e", EXTERIOR, S.exterior), colour: pick("c", RC.PAINTS, S.colour),
       flooring: pick("f", FLOORING, S.flooring),
       modules: q.has("m") ? q.get("m").split(".").filter((m) => MODULES[m]) : S.modules,
+      budget: pick("b", BUDGETS, S.budget),
       touchedMods: q.has("m")
     };
   };
   const params = new URLSearchParams(location.search);
   let startStep = 0;
   try { const saved = localStorage.getItem(KEY); if (saved) S = { ...S, ...JSON.parse(saved) }; } catch (e) {}
-  if (params.has("sz")) { S = { ...S, ...decode(location.search) }; startStep = 8; }
+  if (params.has("sz")) { S = { ...S, ...decode(location.search) }; startStep = 9; }
   else if (params.get("use") && USES[params.get("use")]) { S.use = params.get("use"); S.modules = [...USES[S.use].mods]; S.touchedMods = false; }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
@@ -113,7 +124,6 @@
     return { lo, hi, lines };
   };
   const gbp = (n) => "£" + n.toLocaleString("en-GB");
-  const estText = () => { const e = estimate(); return e ? `${gbp(e.lo)} – ${gbp(e.hi)}` : "Tailored quotation"; };
 
   /* ---------- step definitions ---------- */
   const card = (group, key, o, extra = "") =>
@@ -140,6 +150,9 @@
     { id: "modules", nav: "Joinery", title: "Add fitted joinery.", intro: "Made by Paul to fit the room exactly. Choose as many as you like, or none.",
       body: () => { const sug = USES[S.use].mods; return `<div class="opts">${Object.entries(MODULES).map(([k, o]) =>
         `<button type="button" class="opt${S.modules.includes(k) ? " selected" : ""}${sug.includes(k) ? " suggested" : ""}" data-mod="${k}" aria-pressed="${S.modules.includes(k)}"><strong>${o.name}</strong><small>${o.note}</small></button>`).join("")}</div>`; } },
+    { id: "budget", nav: "Budget", title: "What budget do you have in mind?", intro: "This helps Paul shape the design around what matters most to you. Every room is priced individually, so there are no wrong answers.",
+      body: () => `<div class="opts">${Object.entries(BUDGETS).map(([k, o]) => card("budget", k, o)).join("")}</div>
+        <p class="muted" style="font-size:14px;margin-top:18px">Your budget is shared only with Paul.</p>`, needs: "budget" },
     { id: "review", nav: "Review", title: "Your room, at a glance.", intro: "Here's your design concept and specification. Change anything, or send it to Paul as the starting point for a conversation.",
       body: () => reviewHTML() },
     { id: "send", nav: "Send", title: "Send my design to Paul.", intro: "Paul will look at your design, your photos and your notes, then get in touch to arrange a free consultation.",
@@ -154,7 +167,8 @@
       ["Glazing", GLAZING[S.glazing].name, 3],
       ["Exterior", EXTERIOR[S.exterior].name + (S.exterior === "painted" ? `, ${RC.PAINTS[S.colour].name}` : ""), 4],
       ["Flooring", FLOORING[S.flooring].name, 5],
-      ["Joinery", S.modules.length ? S.modules.map((m) => MODULES[m].name).join(", ") : "None selected", 6]
+      ["Joinery", S.modules.length ? S.modules.map((m) => MODULES[m].name).join(", ") : "None selected", 6],
+      ["Budget", S.budget ? BUDGETS[S.budget].name : "Not given", 7]
     ];
     return rows;
   }
@@ -163,9 +177,8 @@
   function reviewHTML() {
     return `<dl class="spec">${specRows().map(([k, v, i]) => `<div><dt>${k}</dt><dd>${v}</dd><button type="button" data-goto="${i}">Change</button></div>`).join("")}</dl>
       <div class="estimate-box">
-        <div class="est-label">Estimated project investment</div>
-        <div class="est-value">${estText()}</div>
-        <p>${S.size === "bespoke" ? "Bespoke rooms are priced individually after a consultation. " : ""}${DISCLAIMER}</p>
+        <div class="est-label">What happens next</div>
+        <p>${DISCLAIMER}</p>
       </div>
       <div class="small-actions">
         <button type="button" id="copyLink">Copy link to this design</button>
@@ -191,7 +204,7 @@
           </div>
           <div class="thumbs"></div>
         </div>
-        <div class="field full"><label for="b-notes">Anything else? <span class="hint">(optional)</span></label><textarea id="b-notes" name="requirements" placeholder="Other uses, timing, heating, a toilet or shower, access, budget…"></textarea></div>
+        <div class="field full"><label for="b-notes">Anything else? <span class="hint">(optional)</span></label><textarea id="b-notes" name="requirements" placeholder="Other uses, timing, heating, a toilet or shower, access…"></textarea></div>
       </div>
       <div class="form-foot">
         <small>${RC.contact.responseText} Your details are only used to reply to you.</small>
@@ -213,10 +226,7 @@
 
   function renderStage() {
     document.getElementById("stageView").innerHTML = RC.renderRoom(S, SIZES);
-    const e = estimate();
-    const ev = document.getElementById("estValue");
-    ev.textContent = estText();
-    ev.classList.toggle("bespoke", !e);
+    document.getElementById("estValue").textContent = S.size === "bespoke" ? "Bespoke size" : `${SIZES[S.size].name} · ${(SIZES[S.size].w * SIZES[S.size].d).toFixed(1)}m²`;
     document.getElementById("stageTitle").textContent = `${USES[S.use].name} · ${STYLES[S.style].name}`;
     document.getElementById("stageSize").textContent = S.size === "bespoke" ? "Bespoke size" : `${SIZES[S.size].w}m × ${SIZES[S.size].d}m · ${(SIZES[S.size].w * SIZES[S.size].d).toFixed(1)}m²`;
     document.getElementById("chips").innerHTML = [GLAZING[S.glazing].name, EXTERIOR[S.exterior].name + (S.exterior === "painted" ? ` · ${RC.PAINTS[S.colour].name}` : ""), FLOORING[S.flooring].name, ...S.modules.map((m) => MODULES[m].name)].map((t) => `<span>${t}</span>`).join("");
@@ -255,7 +265,11 @@
   stepsEl.addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b) return;
-    if (b.dataset.next !== undefined) return go(cur + 1);
+    if (b.dataset.next !== undefined) {
+      const need = STEPS[cur].needs;
+      if (need && !S[need]) return toast("Please choose an option, or “Not sure yet”.");
+      return go(cur + 1);
+    }
     if (b.dataset.back !== undefined) return go(cur - 1);
     if (b.dataset.goto !== undefined) return go(+b.dataset.goto);
     if (b.dataset.g) {
@@ -303,17 +317,23 @@
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!RC.validate(form)) return;
-      const est = estimate();
       const spec = specRows().map(([k, v]) => `${k}: ${v}`).join("\n");
-      const breakdown = est ? est.lines.map(([l, a, b]) => `${l}: ${gbp(a)}–${gbp(b)}`).join("\n") : "Bespoke: price at consultation";
+      // Internal estimate for Paul only. Never added to the email fallback,
+      // because that email is composed in the customer's own mail app.
+      const internal = {};
+      if (RC.formEndpoint) {
+        const est = estimate();
+        internal.internal_estimate = est ? `${gbp(est.lo)} – ${gbp(est.hi)}` : "Bespoke: price at consultation";
+        internal.internal_breakdown = est ? est.lines.map(([l, a, b]) => `${l}: ${gbp(a)}–${gbp(b)}`).join("\n") : "";
+      }
       const btn = form.querySelector("button[type=submit]");
       btn.disabled = true; btn.textContent = "Sending…";
       try {
         const r = await RC.submitEnquiry(form, {
           _subject: `Garden room design: ${USES[S.use].name}, ${SIZES[S.size].name}`,
           specification: spec,
-          estimate_shown: estText(),
-          estimate_breakdown: breakdown,
+          budget: S.budget ? BUDGETS[S.budget].name : "Not given",
+          ...internal,
           design_link: shareURL()
         });
         form.hidden = true;
