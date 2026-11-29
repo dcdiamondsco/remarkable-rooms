@@ -61,6 +61,19 @@ RC.budgets = [
 RC.formEndpoint = "";
 
 /* --------------------------------------------------------------------------
+   2b. CONSULTATION BOOKING (Cal.com)
+   Paste Paul's Cal.com event link here, e.g. "https://cal.com/remarkable-carpentry/consultation".
+   When set, the Book page shows Paul's live calendar so customers book a slot instantly.
+   While empty, the Book page shows a "request a time" form instead.
+   -------------------------------------------------------------------------- */
+RC.bookingUrl = "";
+RC.consultation = {
+  length: "about an hour",
+  where: "at your home, so Paul can see the garden, access and services",
+  cost: "free, with no obligation"
+};
+
+/* --------------------------------------------------------------------------
    3. IMAGES
    These are design-concept images (not photographs of finished Remarkable
    Carpentry projects). Replace them with Paul's own photos as projects complete.

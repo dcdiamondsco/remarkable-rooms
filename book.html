@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a consultation | Remarkable Carpentry</title>
+  <meta name="description" content="Book a free, no-obligation garden room consultation with Paul at your home in Buckinghamshire and the surrounding area.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;350;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="icon" href="assets/img/mark-white.png">
+</head>
+<body data-page="book">
+
+  <section class="page-head">
+    <div class="wrap">
+      <span class="eyebrow light">Free consultation</span>
+      <h1>Book a consultation with Paul.</h1>
+      <p class="lede" id="bookLede"></p>
+    </div>
+    <img class="range-art" src="assets/img/range-white.png" alt="" aria-hidden="true">
+  </section>
+
+  <section class="section tight">
+    <div class="wrap contact-grid">
+      <div>
+        <!-- Live Cal.com calendar (shown when RC.bookingUrl is set) -->
+        <div id="calWrap" class="cal-wrap" hidden></div>
+
+        <!-- Request form (shown until a Cal.com link is added) -->
+        <div id="requestWrap" hidden>
+          <h3 style="margin-bottom:6px">Request a consultation</h3>
+          <p class="muted" style="margin-bottom:28px">Tell us when suits you and Paul will confirm a time by phone or email.</p>
+          <form id="bookForm" novalidate>
+            <input type="hidden" name="_subject" value="Consultation request from the website">
+            <div class="form-grid">
+              <div class="field"><label for="k-name">Name</label><input id="k-name" name="name" autocomplete="name" required><div class="err">Please tell us your name.</div></div>
+              <div class="field"><label for="k-email">Email</label><input id="k-email" name="email" type="email" autocomplete="email" required><div class="err">Please enter a valid email address.</div></div>
+              <div class="field"><label for="k-phone">Phone</label><input id="k-phone" name="phone" type="tel" autocomplete="tel" required><div class="err">Please enter a phone number.</div></div>
+              <div class="field"><label for="k-postcode">Postcode</label><input id="k-postcode" name="postcode" autocomplete="postal-code" required><div class="err">Please enter a full UK postcode.</div></div>
+              <div class="field full">
+                <label>Which days suit you?</label>
+                <div class="pick-chips" id="days"></div>
+                <input type="hidden" name="preferred_days" id="daysVal">
+              </div>
+              <div class="field full">
+                <label>What time of day?</label>
+                <div class="pick-chips" id="times"></div>
+                <input type="hidden" name="preferred_times" id="timesVal">
+              </div>
+              <div class="field"><label for="k-from">Earliest date <span class="hint">(optional)</span></label><input id="k-from" name="earliest_date" type="date"></div>
+              <div class="field"><label for="k-type">Project type</label>
+                <select id="k-type" name="project_type" required>
+                  <option value="">Choose one</option>
+                  <option>Garden office</option><option>Garden gym</option><option>Bar or entertaining room</option>
+                  <option>Kitchen or outdoor kitchen</option><option>Art, pottery or music studio</option><option>Cinema or games room</option>
+                  <option>Playroom</option><option>Guest bedroom</option><option>Workshop</option>
+                  <option>Fitted joinery (bookcases, desks, storage)</option><option>Other</option>
+                </select><div class="err">Please choose a project type.</div></div>
+              <div class="field full"><label for="k-notes">Anything Paul should know? <span class="hint">(optional)</span></label><textarea id="k-notes" name="message" placeholder="Access, parking, timing, or what you'd like to talk about"></textarea></div>
+              <div class="field full" id="designNote" hidden><p class="muted" style="margin:0;font-size:14.5px">Your saved room design will be included with this request.</p></div>
+            </div>
+            <div class="form-foot">
+              <small>Your details are only used to arrange your consultation.</small>
+              <button class="btn btn-dark" type="submit">Request my consultation</button>
+            </div>
+          </form>
+          <div class="form-success" id="bookSuccess">
+            <h3>Thank you.</h3>
+            <p class="muted" id="bookSuccessText"></p>
+            <a class="btn btn-line" href="design.html">Design your room</a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="contact-side">
+        <div>
+          <h4>What to expect</h4>
+          <ul class="expect">
+            <li><strong>A visit to your home.</strong> Paul looks at the space, the route in for materials, the ground and where power and water would come from.</li>
+            <li><strong>A proper conversation.</strong> How you want to use the room, the feel you're after, and what matters most within your budget.</li>
+            <li><strong>Clear next steps.</strong> Planning considerations, timings, and what goes into a tailored design and quotation.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Before you book</h4>
+          <p style="margin:0">It helps to <a href="design.html">design your room</a> first, so Paul arrives with your ideas in hand.</p>
+        </div>
+        <div>
+          <h4>Prefer to talk first?</h4>
+          <div class="quick">
+            <a data-c="wa" href="#"><span class="i-wa"></span><strong>WhatsApp</strong></a>
+            <a data-c="phone" href="#"><span class="i-phone"></span><strong>Call</strong></a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/forms.js"></script>
+  <script src="assets/js/book.js"></script>
+</body>
+</html>

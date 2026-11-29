@@ -18,6 +18,7 @@
   const links = [
     ["index.html", "Home", "home"],
     ["gallery.html", "Gallery", "gallery"],
+    ["book.html", 'Book<span class="nav-long"> a consultation</span>', "book"],
     ["contact.html", "Contact", "contact"]
   ];
   const header = document.createElement("header");
@@ -62,7 +63,7 @@
           </div>
           <div>
             <h5>Explore</h5>
-            <a href="index.html">Home</a><a href="gallery.html">Gallery</a><a href="design.html">Design my room</a><a href="contact.html">Contact</a>
+            <a href="index.html">Home</a><a href="gallery.html">Gallery</a><a href="design.html">Design my room</a><a href="book.html">Book a consultation</a><a href="contact.html">Contact</a>
           </div>
           <div>
             <h5>Talk to ${c.owner.split(" ")[0]}</h5>

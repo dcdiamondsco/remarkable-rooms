@@ -507,3 +507,29 @@ img.range-art { display: block; width: 100%; height: auto; pointer-events: none;
 .custom-colour input[type=color] { width: 44px; height: 32px; border: 1px solid var(--line); background: none; padding: 2px; cursor: pointer; }
 @media (max-width: 520px) { .custom-colour { grid-template-columns: 1fr; } .custom-colour .sw.big { width: 100%; height: 70px; } }
 .paul-art img.range-art { margin: auto 0; width: 100%; }
+
+/* booking */
+.cal-wrap { background: var(--white); border: 1px solid var(--line); min-height: 720px; }
+.cal-wrap iframe { width: 100%; height: 760px; border: 0; display: block; }
+.pick-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pick-chips button { background: var(--white); border: 1px solid var(--line); padding: 11px 18px; border-radius: 40px; cursor: pointer; font-size: 14.5px; transition: all .25s; }
+.pick-chips button:hover { border-color: var(--ink); }
+.pick-chips button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.expect { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.expect li { padding-left: 26px; position: relative; font-size: 15.5px; color: var(--stone); }
+.expect li::before { content: ""; position: absolute; left: 0; top: 12px; width: 14px; height: 1px; background: var(--timber); }
+.expect strong { color: var(--ink); font-weight: 500; }
+
+/* keep nav on one line at mid widths */
+.nav a { white-space: nowrap; }
+.brand-word strong { white-space: nowrap; }
+@media (min-width: 901px) and (max-width: 1240px) {
+  .nav { gap: 24px; }
+  .nav a { letter-spacing: .16em; font-size: 12px; }
+  .brand-word > span { display: none; }
+  .nav .nav-long { display: none; }
+}
+@media (min-width: 901px) and (max-width: 1000px) {
+  .site-header .brand-word { display: none; }
+}
+@media (max-width: 900px) { .nav .nav-long { display: inline; } }
