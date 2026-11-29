@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Design My Room — step flow, state, budget and hand-off to Paul
+   Design My Room - step flow, state, budget and hand-off to Paul
    Prices from RC.pricing in config.js are NEVER shown to the customer.
    An internal estimate is only attached to enquiries sent through the
    form service (RC.formEndpoint), which go to Paul alone.
@@ -395,8 +395,8 @@
       const internal = {};
       if (RC.formEndpoint) {
         const est = estimate();
-        internal.internal_estimate = est ? `${gbp(est.lo)} – ${gbp(est.hi)}` : "Bespoke: price at consultation";
-        internal.internal_breakdown = est ? est.lines.map(([l, a, b]) => `${l}: ${gbp(a)}–${gbp(b)}`).join("\n") : "";
+        internal.internal_estimate = est ? `${gbp(est.lo)} to ${gbp(est.hi)}` : "Bespoke: price at consultation";
+        internal.internal_breakdown = est ? est.lines.map(([l, a, b]) => `${l}: ${gbp(a)} to ${gbp(b)}`).join("\n") : "";
       }
       const btn = form.querySelector("button[type=submit]");
       btn.disabled = true; btn.textContent = "Sending…";

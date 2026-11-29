@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Design My Room — concept renderer
+   Design My Room - concept renderer
    Draws the room as an SVG from the customer's selections. Every size, finish,
    glazing type and module is drawn from real dimensions, so the picture never
    shows something that wasn't chosen. Swap for layered Blender renders or a

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   REMARKABLE CARPENTRY — SITE CONFIG
+   REMARKABLE CARPENTRY - SITE CONFIG
    Everything you are likely to want to change lives in this one file:
    contact details, form delivery, images, and the builder price table.
    ========================================================================== */
@@ -52,7 +52,7 @@ RC.budgets = [
 /* --------------------------------------------------------------------------
    2. FORM DELIVERY
    This is a static site, so enquiries need a form service to reach Paul's inbox.
-   Recommended: Formspree (free tier) — create a form, paste its endpoint below,
+   Recommended: Formspree (free tier) - create a form, paste its endpoint below,
    e.g. "https://formspree.io/f/abcdwxyz". File uploads need a paid Formspree plan;
    without one, photos are skipped and the customer is asked to send them by
    WhatsApp or email instead.
@@ -148,7 +148,7 @@ RC.uses = [
 ];
 
 /* --------------------------------------------------------------------------
-   4. BUILDER PRICE TABLE  (INTERNAL ONLY — PLACEHOLDER FIGURES, Paul to confirm)
+   4. BUILDER PRICE TABLE  (INTERNAL ONLY - PLACEHOLDER FIGURES, Paul to confirm)
    These are never displayed on the site. When RC.formEndpoint is set, each
    design sent to Paul includes an internal estimate:
      size range + each selected option's range, rounded to the nearest £500.
