@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remarkable Carpentry Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f2ea;--paper:#fffdf8;--ink:#1f2420;--muted:#5d645e;--line:#e2dace;--accent:#2f4a3a;--clay:#a4553a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141714;--paper:#1c201c;--ink:#ece7dd;--muted:#a9aea7;--line:#2f352f;--accent:#9cc3a8;--clay:#e08c6c}}
+:root[data-theme="dark"]{--bg:#141714;--paper:#1c201c;--ink:#ece7dd;--muted:#a9aea7;--line:#2f352f;--accent:#9cc3a8;--clay:#e08c6c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif}
+header{padding:72px 16px 40px;text-align:center;border-bottom:1px solid var(--line)}
+header p.kicker{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--clay);margin:0 0 12px}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.15}
+h1{font-size:clamp(34px,6vw,56px);margin:0}
+header .date{color:var(--muted);margin-top:12px}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;padding:10px 16px;z-index:2}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;margin-right:18px}
+nav a:hover{color:var(--accent)}
+main{max-width:860px;margin:0 auto;padding:24px 16px 96px}
+section{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:28px clamp(18px,4vw,40px);margin:28px 0}
+h2{font-size:32px;margin:0 0 12px;color:var(--accent)}
+.lead{font-size:18px}
+strong{font-weight:600}
+.table-wrap{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
+li{margin:6px 0}
+ol.questions li{margin:12px 0}
+.callout{border-left:3px solid var(--clay);padding:4px 0 4px 16px;margin:18px 0}
+</style>
+</head>
+<body>
+<header>
+<p class="kicker">Remarkable Carpentry</p>
+<h1>Version-one plan</h1>
+<p class="date">29 November 2026</p>
+</header>
+<nav>
+<a href="#brief">Recommendation</a><a href="#features">1. Features</a><a href="#wait">2. What waits</a><a href="#journey">3. Journey</a><a href="#stack">4. Stack</a><a href="#costing">5. Costing data</a><a href="#risks">6. Risks</a><a href="#phases">7. Phases</a><a href="#questions">8. Questions</a>
+</nav>
+<main>
+
+<section id="brief">
+<h2>Recommendation in brief</h2>
+<p class="lead">Launch a fast, image-led site with a guided room designer built from <strong>pre-rendered Blender images layered in the browser</strong>, not real-time 3D. Real 3D waits for version two, reusing the same Blender models. Lead capture goes to Paul by email plus a simple spreadsheet, and Paul reviews every price by hand.</p>
+<p>Why I'm challenging the 3D-first plan:</p>
+<ul>
+<li><strong>Beauty sells this product.</strong> An offline Blender render with proper light and timber grain looks far better than real-time 3D on a mid-range phone, which is where most visitors will be.</li>
+<li><strong>Layers keep it cheap.</strong> Each option is one transparent image per size and camera angle, stacked in the browser. Options add images rather than multiplying them, so 4 sizes need roughly 150 to 250 images, not thousands.</li>
+<li><strong>Nothing is wasted.</strong> The Blender models are needed for either route. Version two turns them into a live 3D viewer once real leads prove the demand.</li>
+<li><strong>It is honest.</strong> Every image is a true render of the selected spec, so dimensions, glazing position and finishes are correct. That keeps your rule against morphing AI images.</li>
+</ul>
+<p class="callout">The biggest single risk is not technical: a new business needs real photographs of Paul's work. AI imagery shown as completed projects would break the brand's own promise of no fakes.</p>
+</section>
+
+<section id="features">
+<h2>1. Version-one feature list</h2>
+<p>Version one does four jobs: look the part, prove the craft, produce qualified leads, and give Paul what he needs to call back.</p>
+<p><strong>Website</strong></p>
+<ul>
+<li>Home page with the full-screen crossfade hero (6 images, 6 to 8 seconds each, labels fading with them) and the seven-part story you set out.</li>
+<li>"Meet Paul" section with a real portrait and the New Zealand story told in his own words. This is the strongest asset you have.</li>
+<li>Room uses section: 6 tiles, not 10 (Office, Gym, Bar &amp; Entertaining, Studio, Guest Room, Bespoke Joinery). The rest are mentioned in copy.</li>
+<li>Process section: consultation, design, quotation, build, handover, each with a typical duration.</li>
+<li>Gallery with 7 filters, large images, lightbox and keyboard and swipe support. Each photo tagged real project or concept render.</li>
+<li>Contact page with your fields, up to 5 photo uploads, WhatsApp, email and call buttons, service area and "we reply within one working day".</li>
+<li>Floating WhatsApp button, hidden while the builder is open so it never covers controls.</li>
+<li>Basics that affect sales: fast loading, mobile-first, local SEO for the service area, Google Business Profile, privacy policy and cookie notice, analytics.</li>
+</ul>
+<p><strong>Design My Room (limited, beautiful)</strong></p>
+<ul>
+<li>Start with style as a preset (5 options). It pre-fills finishes, so a customer can reach a finished design in three taps and then fine-tune.</li>
+<li>4 fixed sizes plus Bespoke, which goes straight to a consultation form.</li>
+<li>6 room uses, each pre-selecting sensible modules and flooring.</li>
+<li>3 glazing options, 4 exteriors, 6 paint colours, 4 floors.</li>
+<li>6 modules in v1: desk wall, bookcase, bar, kitchenette, storage, gym storage.</li>
+<li>Two views per design: exterior and interior, both pre-rendered and layered.</li>
+<li>Summary with specification and "Estimated project investment: £X–£Y", plus your made-to-measure wording.</li>
+<li>"Send my design to Paul" form with contact details, garden photos and a few site questions (access, distance from the house, slope).</li>
+<li>Saved design link, so the customer can come back or share it with a partner.</li>
+</ul>
+<p><strong>Behind the scenes</strong></p>
+<ul>
+<li>Each enquiry emails Paul a clear summary and adds a row to a Google Sheet.</li>
+<li>Price ranges come from one table Paul can edit: a base price per size and an add-on price per option.</li>
+<li>The customer gets an automatic email with their design and what happens next.</li>
+</ul>
+</section>
+
+<section id="wait">
+<h2>2. What should wait</h2>
+<p>Each of these waits until real enquiries show it would win more work than it costs.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Feature</th><th>When</th><th>Why it waits</th></tr></thead>
+<tbody>
+<tr><td>Real-time 3D viewer (orbit, walk-through)</td><td>Version 2</td><td>Pre-rendered images look better on phones and cost far less. Same Blender models are reused later.</td></tr>
+<tr><td>Remaining 4 room uses and 3 modules (wardrobes, pottery bench, acoustic)</td><td>Version 1.5</td><td>Each module needs renders for every size. Add them once enquiries show demand.</td></tr>
+<tr><td>Internal bill of materials and costing engine</td><td>Version 2</td><td>Needs 5 to 10 priced jobs to calibrate. Until then, Paul's own judgement is more accurate than a formula.</td></tr>
+<tr><td>Margin dashboard</td><td>Version 2</td><td>A spreadsheet does this job at low volume.</td></tr>
+<tr><td>PDF design brochure</td><td>Version 1.5</td><td>A nice touch for sharing, but the saved link and email do the job first.</td></tr>
+<tr><td>Toilets and shower rooms</td><td>Version 3</td><td>Brings in drainage, plumbing, building regulations and planning questions.</td></tr>
+<tr><td>Supplier price feeds</td><td>Version 3</td><td>Timber and glazing suppliers rarely offer usable feeds. Manual updates each quarter are enough.</td></tr>
+<tr><td>Quotes, contracts and deposits online</td><td>Version 3</td><td>High-value buyers expect a conversation first. Paper or e-signature PDFs work until volume grows.</td></tr>
+<tr><td>Customer accounts and logins</td><td>Not planned</td><td>A saved link does the same job with no friction.</td></tr>
+<tr><td>Free-form sizes in the builder</td><td>Not planned</td><td>Bespoke goes to consultation, which is where Paul adds most value.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="journey">
+<h2>3. Customer journey</h2>
+<p>The journey is built so the customer sees a price range before giving any contact details. Affluent buyers distrust forms that hide the price, and an ungated range filters out low budgets before they reach Paul.</p>
+<ol>
+<li><strong>Discover.</strong> Google search ("garden office [county]"), Instagram, a neighbour's recommendation, or a sign on a finished build.</li>
+<li><strong>Land on Home.</strong> Hero, the problem, Paul's story. Two paths: "Design my room" or "View our work".</li>
+<li><strong>Build confidence in the gallery.</strong> Real projects first, concept renders clearly labelled.</li>
+<li><strong>Design the room (about 3 minutes).</strong>
+<ol><li>Pick a style preset.</li><li>Pick size and use.</li><li>Adjust glazing, exterior, colour, floor and modules, with the image updating at each step.</li><li>See the summary and the investment range.</li></ol></li>
+<li><strong>Send to Paul.</strong> Contact details, garden photos, three site questions. The form stays short; everything else waits for the call.</li>
+<li><strong>Instant confirmation.</strong> Email with the design link, the range, what happens next, and Paul's direct number.</li>
+<li><strong>Paul follows up within one working day.</strong> He reviews the design and photos, checks the range, and books a site visit.</li>
+<li><strong>Consultation and survey.</strong> Access, ground, services, planning position, final specification.</li>
+<li><strong>Tailored quotation.</strong> Then deposit, build, handover, and a request for photos and an honest review.</li>
+</ol>
+<p>A customer who leaves at step 4 can save their design by email. That gives a second, softer route to an enquiry.</p>
+</section>
+
+<section id="stack">
+<h2>4. Technical stack</h2>
+<p>One codebase for the site and the builder, low running costs (roughly £0 to £40 a month at launch, approximate), and a gallery Paul can update without a developer.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Layer</th><th>Recommendation</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Website and builder</td><td>Next.js (React) hosted on Vercel</td><td>Fast image handling, good SEO, and the builder lives inside the same site. React Three Fiber slots in later for v2 3D.</td></tr>
+<tr><td>Gallery and page content</td><td>Sanity (headless CMS)</td><td>Paul or David adds photos and tags from a phone. Free tier covers this size of site.</td></tr>
+<tr><td>Images</td><td>Next.js image optimisation, AVIF and WebP</td><td>Large, sharp photos that still load quickly on mobile.</td></tr>
+<tr><td>Builder visuals</td><td>Blender renders (Cycles) exported as transparent layers, stacked in the browser</td><td>Photo-quality visuals that are always true to the spec.</td></tr>
+<tr><td>Builder logic and prices</td><td>One options file plus a price table Paul edits in Google Sheets</td><td>Paul changes prices without touching code.</td></tr>
+<tr><td>Enquiries and uploads</td><td>Form handled on the server, photos stored in Supabase Storage, data in Supabase (Postgres)</td><td>Keeps every design and photo safely, ready for a future internal dashboard.</td></tr>
+<tr><td>Notifications</td><td>Resend for emails to Paul and to the customer, plus a Google Sheet row per lead</td><td>Paul works from his inbox and one sheet. No CRM needed yet.</td></tr>
+<tr><td>Analytics</td><td>Google Analytics 4 with Search Console, or Plausible for a cookie-light option</td><td>Shows which rooms and options people choose and where they drop out.</td></tr>
+<tr><td>Spam protection</td><td>Cloudflare Turnstile</td><td>Invisible to real customers.</td></tr>
+</tbody></table></div>
+<p>The main alternative is Webflow or Framer for the marketing pages with the builder embedded. It makes copy edits easier for a non-developer, but splits the site in two and makes the hand-off between builder and form clumsier. I recommend one Next.js site.</p>
+</section>
+
+<section id="costing">
+<h2>5. Minimum data needed for costings</h2>
+<p>Version one needs about 60 numbers from Paul, not a full bill of materials. That is enough for an honest range, and Paul checks every enquiry by hand.</p>
+<p><strong>For the customer-facing range (v1)</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Data</th><th>Per</th><th>Example of what Paul supplies</th></tr></thead>
+<tbody>
+<tr><td>Base sell price for a standard room</td><td>Each of 4 sizes</td><td>Classic 4×3 m office: insulated, EPDM roof, standard cladding, one double door, basic electrics, foundations</td></tr>
+<tr><td>What "standard" includes</td><td>Once</td><td>Foundation type, roof, insulation, cable run up to a set distance, number of sockets and lights</td></tr>
+<tr><td>Exterior adder or saving</td><td>Each finish, each size</td><td>Shou sugi ban vs cedar on a 5×3.5 m room</td></tr>
+<tr><td>Glazing adder</td><td>Each option, each size</td><td>Sliding doors vs double doors</td></tr>
+<tr><td>Flooring adder</td><td>Each floor, per m²</td><td>Rubber gym floor vs oak</td></tr>
+<tr><td>Module price</td><td>Each module, each size if it scales</td><td>Bar, desk wall, kitchenette</td></tr>
+<tr><td>Range width</td><td>Once</td><td>For example, minus 10% to plus 20% around the estimate</td></tr>
+<tr><td>Typical site extras</td><td>Once</td><td>Long cable runs, poor access, sloping ground: shown as "may add" notes, not prices</td></tr>
+<tr><td>Smallest job worth taking</td><td>Once</td><td>Sets a floor so the range never shows a price Paul won't build at</td></tr>
+</tbody></table></div>
+<p><strong>For Paul's internal summary (v2)</strong></p>
+<ul>
+<li>Quantities per size: floor, wall, roof and glazing area; timber lengths; insulation and membrane area.</li>
+<li>Unit costs for each material, with supplier and date checked.</li>
+<li>Labour days per size and per module, plus day rates.</li>
+<li>Subcontractor costs: electrician, groundworks, skip hire.</li>
+<li>Delivery, waste allowance (%), overheads (%), contingency (%), and target margin (%).</li>
+<li>Standard exclusions and site-survey checklist.</li>
+</ul>
+<p><strong>From each customer (captured in the form)</strong></p>
+<p>Postcode, side access width or through the house, distance from the house to the room, ground slope, anything to remove first, preferred timing, budget band, and photos of the garden and the access route.</p>
+</section>
+
+<section id="risks">
+<h2>6. Biggest risks</h2>
+<p>The top two risks are proof of work and planning rules, not the technology.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Risk</th><th>What could go wrong</th><th>How we reduce it</th></tr></thead>
+<tbody>
+<tr><td>No real portfolio yet</td><td>AI images presented as finished work. One sharp-eyed customer or competitor could damage trust for good.</td><td>Photograph 2 to 3 real projects (joinery counts). Label every render "concept". Lead with Paul's story while the gallery grows.</td></tr>
+<tr><td>Planning and building regulations</td><td>Customers assume any room is allowed. Under permitted development, garden buildings generally can't be used for sleeping, and rooms near a boundary have height limits. The Generous (17.5 m²) and Large (24 m²) sizes are over the 15 m² point where building regulations usually start to apply.</td><td>Ask about boundary distance in the builder. Flag Guest Room as "planning permission likely". Paul confirms the position at survey. Worth a check with a local planning consultant before launch.</td></tr>
+<tr><td>Wrong price ranges</td><td>Too low wastes Paul's time and disappoints customers. Too high loses good leads.</td><td>Wide band, Paul reviews every lead, and the table is recalibrated after every 5 quotes.</td></tr>
+<tr><td>Lead volume beyond capacity</td><td>A one-person business can be swamped, and slow replies look worse than no website.</td><td>Clear service area, budget band in the form, and an honest lead time on the site.</td></tr>
+<tr><td>Render workload</td><td>Every new option needs renders for 4 sizes and 2 views. Scope creep makes this the slowest part.</td><td>Fix v1 options now. Add more only when data shows demand.</td></tr>
+<tr><td>Sourcing exotic finishes</td><td>Reclaimed timber and shou sugi ban can be hard to supply consistently, with long lead times.</td><td>Only offer finishes Paul has a reliable supplier for. Label reclaimed as "subject to availability".</td></tr>
+<tr><td>Builder feels like a shed configurator</td><td>Generic UI, slow loading, cartoon visuals.</td><td>Photo-quality renders, editorial typography, few choices per screen, preset starting points.</td></tr>
+<tr><td>Brand tone slips</td><td>Copy drifts into "luxury" or builder clichés.</td><td>One short tone guide with banned words, and Paul's own voice in the copy.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="phases">
+<h2>7. Phased plan</h2>
+<p>Version one can launch in about 8 weeks if Paul's photos and prices arrive in the first 2. Each later phase starts only when the one before it meets its gate.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Phase</th><th>Timing</th><th>Scope</th><th>Gate to move on</th></tr></thead>
+<tbody>
+<tr><td>0. Foundations</td><td>Weeks 1–2</td><td>Brand look and tone guide, domain, Google Business Profile, photo shoot, Paul's price table, planning check</td><td>Photos and price table in hand</td></tr>
+<tr><td>1a. Website</td><td>Weeks 2–5</td><td>Home, Gallery, Contact, WhatsApp, enquiry emails and sheet. Launches early so Google starts indexing.</td><td>Site live, first enquiries arriving</td></tr>
+<tr><td>1b. Design My Room</td><td>Weeks 3–8</td><td>Blender models for 4 sizes, layered renders, builder, saved designs, "Send my design to Paul"</td><td>Paul happy with the renders and ranges</td></tr>
+<tr><td>1.5. Refine</td><td>Months 3–4</td><td>Remaining uses and modules, PDF brochure, case studies, local area pages</td><td>20+ builder enquiries, clear view of popular options</td></tr>
+<tr><td>2. Real 3D and costing</td><td>Months 5–8</td><td>React Three Fiber viewer, internal bill of materials, Paul's cost and margin view</td><td>5 to 10 quoted jobs to calibrate costs</td></tr>
+<tr><td>3. Business tools</td><td>Month 9+</td><td>Quotes, e-signed contracts, deposits, supplier prices, toilets and shower rooms</td><td>Volume justifies it</td></tr>
+</tbody></table></div>
+<p>Approximate outside costs for v1 (UK, from general market rates, not quotes): a professional architectural photographer at roughly £500 to £1,500 a day, and Blender modelling and rendering at roughly £2,000 to £5,000 if outsourced. I can build the site and builder code, and can prepare the Blender scene setup and render scripts, but a 3D artist will get the timber and light right faster.</p>
+</section>
+
+<section id="questions">
+<h2>8. Ten questions for David</h2>
+<p>Each answer changes the scope, price or timeline above.</p>
+<ol class="questions">
+<li><strong>Photos:</strong> what real photos of Paul's work exist, from the UK and New Zealand? Has he built garden rooms here yet, and could we photograph 2 to 3 projects before launch?</li>
+<li><strong>Price points:</strong> what would Paul charge for a Classic 4×3 m office at standard spec, and what is the smallest job worth taking?</li>
+<li><strong>Service area:</strong> where is Paul based, and how far will he travel?</li>
+<li><strong>Capacity:</strong> how many rooms a year can Paul build, and who works with him (team, electrician, groundworks)?</li>
+<li><strong>Standard build:</strong> what foundation, roof and insulation does Paul use as standard? Are the four sizes external footprints?</li>
+<li><strong>Finishes:</strong> does Paul have reliable suppliers for reclaimed timber and shou sugi ban? Which 6 modules does he expect to sell most?</li>
+<li><strong>Planning:</strong> does Paul handle planning and building regulations for customers, and will he build guest rooms people sleep in?</li>
+<li><strong>Brand and name:</strong> is the trading name Remarkable Carpentry (this project is called Remarkable Garden Rooms)? Is there a logo, domain, business email and WhatsApp number yet?</li>
+<li><strong>Budget and date:</strong> what is the v1 budget, including photography and 3D work, and is there a launch date to hit, such as spring 2027 when garden-room demand rises?</li>
+<li><strong>Who runs it:</strong> who answers enquiries and updates the gallery, Paul or you? What tools does Paul already use for email, quotes and accounts?</li>
+</ol>
+</section>
+
+</main>
+</body>
+</html>
