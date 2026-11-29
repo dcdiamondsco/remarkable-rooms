@@ -536,3 +536,6 @@ img.range-art { display: block; width: 100%; height: auto; pointer-events: none;
 
 /* lining figures so 1 reads as a 1 */
 .facts strong { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+
+/* avoid single-word last lines (orphans) */
+.lede, p, h1, h2, h3, h4 { text-wrap: pretty; }
