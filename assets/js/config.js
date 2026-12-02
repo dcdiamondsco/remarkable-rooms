@@ -111,7 +111,7 @@ RC.gallery = [
   { title: "Music studio",                    cats: ["Gyms & Studios", "Exterior Finishes"], ...C("navy-garden-music-studio-2") },
   { title: "Outdoor kitchen",                cats: ["Kitchens", "Bars & Entertaining"],     ...C("refined-cedar-garden-room-outdoor-kitchen-1") },
   { title: "Garden gym",              cats: ["Gyms & Studios", "Exterior Finishes"], ...C("forest-green-garden-gym-studio-1") },
-  { title: "Cedar sauna", cats: ["Garden Rooms"], ...C("serene-garden-sauna-1") },
+  { title: "Barrel sauna", cats: ["Garden Rooms"], ...C("barrel-sauna-garden-retreat") },
   { title: "Garden studio",      cats: ["Garden Rooms", "Exterior Finishes"],   ...C("cedar-studio-in-a-mature-british-garden") },
   { title: "Wellness studio",   cats: ["Gyms & Studios", "Garden Rooms"],      ...C("cedar-clad-garden-wellness-studio-3") },
   { title: "Garden office",    cats: ["Offices", "Exterior Finishes"],        ...C("pale-grey-blue-pentagonal-garden-office-3") },
@@ -125,7 +125,9 @@ RC.gallery = [
   { title: "Sage garden studio", cats: ["Garden Rooms"], ...C("charming-sage-garden-studio-2") },
   { title: "Compact cedar retreat", cats: ["Garden Rooms"], ...C("cosy-cedar-garden-retreat-1") },
   { title: "Compact garden studio", cats: ["Garden Rooms"], ...C("modern-garden-studio-in-bloom-3") },
-  { title: "Sage retreat", cats: ["Garden Rooms"], ...C("cosy-sage-garden-retreat") }
+  { title: "Sage retreat", cats: ["Garden Rooms"], ...C("cosy-sage-garden-retreat") },
+  { title: "Cedar sauna", cats: ["Garden Rooms"], ...C("sunlit-cedar-garden-sauna") },
+  { title: "Timber garden studio", cats: ["Garden Rooms"], ...C("warmly-lit-timber-garden-studio") }
 ];
 
 /* Gallery: interior shots (Interiors tab) */
