@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;350;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=202612021708">
+  <link rel="stylesheet" href="assets/css/site.css?v=202612021710">
   <link rel="icon" href="assets/img/mark-white.png">
 </head>
 <body class="has-hero" data-page="home">
@@ -104,6 +104,20 @@
     </div>
   </section>
 
+  <!-- 4b. MILLBOARD -->
+  <section class="section millboard" style="padding-top:0">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Certified Millboard installer</span>
+        <h2>Modern materials, fitted properly.</h2>
+      </div>
+      <div class="reveal">
+        <p class="lede muted">Paul is a certified and recommended Millboard installer. Millboard gives the look of natural timber with very little upkeep, and we can build it into your project as cladding, the decking around your room, an outdoor kitchen and more.</p>
+        <p class="muted">Every board is fitted to Millboard's own standards, so it looks right on day one and keeps looking right for years.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- 5. ROOM USES -->
   <section class="section" style="background:var(--paper-2)">
     <div class="wrap">
@@ -146,7 +160,7 @@
     </div>
   </section>
 
-  <script src="assets/js/config.js?v=202612021708"></script>
+  <script src="assets/js/config.js?v=202612021710"></script>
   <script>
     // room-use tiles
     document.getElementById("usesGrid").innerHTML = RC.uses.map((u) => `
@@ -155,7 +169,7 @@
         <div class="txt"><h3>${u.name}</h3><p>${u.line}</p></div>
       </a>`).join("");
   </script>
-  <script src="assets/js/site.js?v=202612021708"></script>
+  <script src="assets/js/site.js?v=202612021710"></script>
   <script>
     // put the WhatsApp icon into the CTA button
     document.querySelectorAll('.cta-band [data-c="wa"]').forEach((a) => a.innerHTML = RC.icons.whatsapp + "WhatsApp Paul");
