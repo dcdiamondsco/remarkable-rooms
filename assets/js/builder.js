@@ -214,8 +214,6 @@
     { id: "doors", nav: "Doors", title: "Choose your doors.", intro: "How you'll step out into the garden. Wider rooms can take wider openings.",
       body: () => `<div class="opts">${Object.entries(DOORS).map(([k, o]) => { const min = RC.doorMinWidth(k); return card("door", k, o, "", S.w + 0.001 < min ? `Needs a room at least ${min}m wide.` : ""); }).join("")}</div>
         <div ${S.door && S.door !== "glasswall" ? "" : "hidden"}><div class="subhead">Door position</div>${seg("doorPos", POSITIONS)}</div>
-        <div class="subhead">Frame colour</div>
-        <div class="opts four">${Object.entries(FRAMES).map(([k, o]) => card("frame", k, o, `<span class="sw" style="background:${o.sw}"></span>`)).join("")}</div>
         ${layoutNote()}`, needs: "door", needMsg: "Please choose your doors." },
     { id: "windows", nav: "Windows", title: "Add windows.", intro: "Bring in more light from the front, the sides and the back.",
       body: () => `<div class="subhead" style="margin-top:0">Front</div>
@@ -233,15 +231,17 @@
           <label for="useOther">What would you use it for?</label>
           <input id="useOther" maxlength="120" placeholder="For example: a yoga studio, a home salon, a dog grooming room" value="${(S.useOther || "").replace(/"/g, "&quot;")}">
         </div>`, needs: "use", needMsg: "Please choose a use, or Other." },
-    { id: "flooring", nav: "Flooring", title: "Choose the flooring.", intro: "Laid over an insulated floor, so it's warm underfoot all year.",
-      body: () => `<div class="opts">${Object.entries(FLOORING).map(([k, o]) => card("flooring", k, o, `<span class="sw" style="background:${o.sw}"></span>`)).join("")}</div>` },
-    { id: "exterior", nav: "Cladding", title: "Choose your cladding and colour.", intro: "Now the finishing touch: the outside of your room. Each option is detailed to shed water and look good for years.",
+    { id: "exterior", nav: "Cladding", title: "Choose your cladding and colours.", intro: "Now the finishing touches: the outside of your room, then the colour of your door and window frames.",
       body: () => `<div class="opts">${Object.entries(EXTERIOR).map(([k, o]) => card("exterior", k, o, `<span class="sw" style="background:${o.sw}"></span>`)).join("")}</div>
         <div ${S.exterior && EXTERIOR[S.exterior].dir ? "" : "hidden"}><div class="subhead">Board direction</div>${seg("boardDir", { horizontal: "Horizontal", vertical: "Vertical" })}</div>
         <div id="paintBlock" ${S.exterior && EXTERIOR[S.exterior].paint ? "" : "hidden"}>
           <div class="subhead">Paint colour</div>
           ${paintHTML()}
-        </div>`, needs: "exterior", needMsg: "Please choose a cladding." },
+        </div>
+        <div class="subhead">Door and window frame colour</div>
+        <div class="opts four">${Object.entries(FRAMES).map(([k, o]) => card("frame", k, o, `<span class="sw" style="background:${o.sw}"></span>`)).join("")}</div>`, needs: "exterior", needMsg: "Please choose a cladding." },
+    { id: "flooring", nav: "Flooring", title: "Choose the flooring.", intro: "Laid over an insulated floor, so it's warm underfoot all year.",
+      body: () => `<div class="opts">${Object.entries(FLOORING).map(([k, o]) => card("flooring", k, o, `<span class="sw" style="background:${o.sw}"></span>`)).join("")}</div>` },
     { id: "budget", nav: "Budget", title: "What budget do you have in mind?", intro: "This helps Paul shape the design around what matters most to you. Every room is priced individually, so there are no wrong answers.",
       body: () => `<div class="opts">${Object.entries(BUDGETS).map(([k, o]) => card("budget", k, o)).join("")}</div>`, needs: "budget", needMsg: "Please choose an option, or “Not sure yet”." },
     { id: "review", nav: "Review", title: "Your room, at a glance.", intro: "Here's your design and specification. Change anything you like, then submit it as the starting point for a conversation.",
@@ -284,13 +284,14 @@
   function specRows() {
     return [
       ["Size", `${dims()} (${area()}m²)`, 0],
-      ["Cladding", claddingText(), 5],
-      ["Doors", S.door ? `${DOORS[S.door].name}${S.door !== "glasswall" ? `, ${POSITIONS[S.doorPos].toLowerCase()}` : ""}, ${FRAMES[S.frame].name.toLowerCase()} frames` : "Not chosen", 1],
+      ["Cladding", claddingText(), 4],
+      ["Frames", FRAMES[S.frame].name, 4],
+      ["Doors", S.door ? `${DOORS[S.door].name}${S.door !== "glasswall" ? `, ${POSITIONS[S.doorPos].toLowerCase()}` : ""}` : "Not chosen", 1],
       ["Front windows", FRONT_WINDOWS[S.frontWin].name, 2],
       ["Side windows", `Right: ${SIDE_WINDOWS[S.rightWin].name}. Left: ${SIDE_WINDOWS[S.leftWin].name}.`, 2],
       ["Back wall", BACK_WINDOWS[S.backWin].name, 2],
       ["Use", !S.use ? "Not chosen" : S.use === "other" ? `Other${S.useOther ? ": " + S.useOther : ""}` : USES[S.use].name, 3],
-      ["Flooring", FLOORING[S.flooring].name, 4],
+      ["Flooring", FLOORING[S.flooring].name, 5],
       ["Budget", S.budget ? BUDGETS[S.budget].name : "Not given", 6]
     ];
   }
