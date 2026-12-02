@@ -93,25 +93,31 @@ const C = (slug) => ({ src: `assets/img/concepts/${slug}.jpg`, sm: `assets/img/c
 
 RC.hero = [
   { label: "Garden Room",     ...C("cedar-studio-on-a-stone-terrace"),            own: false },
+  { label: "Garden Sauna",    ...C("serene-garden-sauna"),                        own: false },
   { label: "Home Gym",        ...C("forest-green-garden-gym-studio-1"),           own: false },
+  { label: "Garden Studio",   ...C("charming-sage-garden-studio-2"),              own: false },
   { label: "Outdoor Kitchen", ...C("refined-cedar-garden-room-outdoor-kitchen-1"), own: false },
+  { label: "Barrel Sauna",    ...C("barrel-sauna-garden-retreat"),                own: false },
   { label: "Garden Office",   ...C("sunlit-cedar-garden-office-interior-1"),      own: false },
+  { label: "Compact Retreat", ...C("cosy-cedar-garden-retreat-1"),                own: false },
   { label: "Creative Studio", ...C("terracotta-timber-garden-pottery-studio-1"),  own: false },
+  { label: "Cedar Sauna",     ...C("sunlit-cedar-garden-sauna"),                  own: false },
   { label: "Guest Room",      ...C("weathered-cedar-guest-garden-pavilion"),      own: false },
+  { label: "Compact Studio",  ...C("modern-garden-studio-in-bloom-3"),            own: false },
   { label: "Exterior Finishes", ...C("black-charred-timber-garden-pavilion"),     own: false }
 ];
 
 /* Gallery: exterior shots only (cats kept for reference) */
 RC.gallery = [
   { title: "Cedar studio",      cats: ["Garden Rooms", "Offices"],             ...C("cedar-studio-on-a-stone-terrace") },
-  { title: "Pottery studio",            cats: ["Gyms & Studios", "Exterior Finishes"], ...C("terracotta-timber-garden-pottery-studio-1") },
   { title: "Garden sauna", cats: ["Garden Rooms"], ...C("serene-garden-sauna") },
+  { title: "Pottery studio",            cats: ["Gyms & Studios", "Exterior Finishes"], ...C("terracotta-timber-garden-pottery-studio-1") },
   { title: "Guest pavilion",               cats: ["Garden Rooms", "Exterior Finishes"],   ...C("weathered-cedar-guest-garden-pavilion") },
+  { title: "Barrel sauna", cats: ["Garden Rooms"], ...C("barrel-sauna-garden-retreat") },
   { title: "Charred timber pavilion",       cats: ["Exterior Finishes", "Garden Rooms"],   ...C("black-charred-timber-garden-pavilion") },
   { title: "Music studio",                    cats: ["Gyms & Studios", "Exterior Finishes"], ...C("navy-garden-music-studio-2") },
   { title: "Outdoor kitchen",                cats: ["Kitchens", "Bars & Entertaining"],     ...C("refined-cedar-garden-room-outdoor-kitchen-1") },
   { title: "Garden gym",              cats: ["Gyms & Studios", "Exterior Finishes"], ...C("forest-green-garden-gym-studio-1") },
-  { title: "Barrel sauna", cats: ["Garden Rooms"], ...C("barrel-sauna-garden-retreat") },
   { title: "Garden studio",      cats: ["Garden Rooms", "Exterior Finishes"],   ...C("cedar-studio-in-a-mature-british-garden") },
   { title: "Wellness studio",   cats: ["Gyms & Studios", "Garden Rooms"],      ...C("cedar-clad-garden-wellness-studio-3") },
   { title: "Garden office",    cats: ["Offices", "Exterior Finishes"],        ...C("pale-grey-blue-pentagonal-garden-office-3") },
