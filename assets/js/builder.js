@@ -212,13 +212,6 @@
         <div class="subhead">Or start from a popular size</div>
         <div class="paint-tabs">${QUICK.map(([n, w, d]) => `<button type="button" data-quick="${w},${d}" class="${S.w === w && S.d === d ? "active" : ""}">${n} ${w} × ${d}m</button>`).join("")}</div>
         <div id="planNote">${planningNote()}</div>` },
-    { id: "exterior", nav: "Cladding", title: "Choose your cladding.", intro: "The outside of your room. Each option is detailed to shed water and look good for years.",
-      body: () => `<div class="opts">${Object.entries(EXTERIOR).map(([k, o]) => card("exterior", k, o, `<span class="sw" style="background:${o.sw}"></span>`)).join("")}</div>
-        <div ${S.exterior && EXTERIOR[S.exterior].dir ? "" : "hidden"}><div class="subhead">Board direction</div>${seg("boardDir", { horizontal: "Horizontal", vertical: "Vertical" })}</div>
-        <div id="paintBlock" ${S.exterior && EXTERIOR[S.exterior].paint ? "" : "hidden"}>
-          <div class="subhead">Paint colour</div>
-          ${paintHTML()}
-        </div>`, needs: "exterior", needMsg: "Please choose a cladding." },
     { id: "doors", nav: "Doors", title: "Choose your doors.", intro: "How you'll step out into the garden. Wider rooms can take wider openings.",
       body: () => `<div class="opts">${Object.entries(DOORS).map(([k, o]) => { const min = RC.doorMinWidth(k); return card("door", k, o, "", S.w + 0.001 < min ? `Needs a room at least ${min}m wide.` : ""); }).join("")}</div>
         <div ${S.door && S.door !== "glasswall" ? "" : "hidden"}><div class="subhead">Door position</div>${seg("doorPos", POSITIONS)}</div>
@@ -246,6 +239,13 @@
     { id: "modules", nav: "Joinery", title: "Add fitted joinery.", intro: "Made by Paul to fit the room exactly. Choose as many as you like, or none.",
       body: () => { const sug = S.use ? USES[S.use].mods : []; return `<div class="opts">${Object.entries(MODULES).map(([k, o]) =>
         `<button type="button" class="opt${S.modules.includes(k) ? " selected" : ""}${sug.includes(k) ? " suggested" : ""}" data-mod="${k}" aria-pressed="${S.modules.includes(k)}"><strong>${o.name}</strong><small>${o.note}</small></button>`).join("")}</div>`; } },
+    { id: "exterior", nav: "Cladding", title: "Choose your cladding and colour.", intro: "Now the finishing touch: the outside of your room. Each option is detailed to shed water and look good for years.",
+      body: () => `<div class="opts">${Object.entries(EXTERIOR).map(([k, o]) => card("exterior", k, o, `<span class="sw" style="background:${o.sw}"></span>`)).join("")}</div>
+        <div ${S.exterior && EXTERIOR[S.exterior].dir ? "" : "hidden"}><div class="subhead">Board direction</div>${seg("boardDir", { horizontal: "Horizontal", vertical: "Vertical" })}</div>
+        <div id="paintBlock" ${S.exterior && EXTERIOR[S.exterior].paint ? "" : "hidden"}>
+          <div class="subhead">Paint colour</div>
+          ${paintHTML()}
+        </div>`, needs: "exterior", needMsg: "Please choose a cladding." },
     { id: "budget", nav: "Budget", title: "What budget do you have in mind?", intro: "This helps Paul shape the design around what matters most to you. Every room is priced individually, so there are no wrong answers.",
       body: () => `<div class="opts">${Object.entries(BUDGETS).map(([k, o]) => card("budget", k, o)).join("")}</div>`, needs: "budget", needMsg: "Please choose an option, or “Not sure yet”." },
     { id: "review", nav: "Review", title: "Your room, at a glance.", intro: "Here's your design and specification. Change anything you like, then submit it as the starting point for a conversation.",
@@ -288,14 +288,14 @@
   function specRows() {
     return [
       ["Size", `${dims()} (${area()}m²)`, 0],
-      ["Cladding", claddingText(), 1],
-      ["Doors", S.door ? `${DOORS[S.door].name}${S.door !== "glasswall" ? `, ${POSITIONS[S.doorPos].toLowerCase()}` : ""}, ${FRAMES[S.frame].name.toLowerCase()} frames` : "Not chosen", 2],
-      ["Front windows", FRONT_WINDOWS[S.frontWin].name, 3],
-      ["Side windows", `Right: ${SIDE_WINDOWS[S.rightWin].name}. Left: ${SIDE_WINDOWS[S.leftWin].name}.`, 3],
-      ["Back wall", BACK_WINDOWS[S.backWin].name, 3],
-      ["Use", !S.use ? "Not chosen" : S.use === "other" ? `Other${S.useOther ? ": " + S.useOther : ""}` : USES[S.use].name, 4],
-      ["Flooring", FLOORING[S.flooring].name, 5],
-      ["Joinery", S.modules.length ? S.modules.map((k) => MODULES[k].name).join(", ") : "None selected", 6],
+      ["Cladding", claddingText(), 6],
+      ["Doors", S.door ? `${DOORS[S.door].name}${S.door !== "glasswall" ? `, ${POSITIONS[S.doorPos].toLowerCase()}` : ""}, ${FRAMES[S.frame].name.toLowerCase()} frames` : "Not chosen", 1],
+      ["Front windows", FRONT_WINDOWS[S.frontWin].name, 2],
+      ["Side windows", `Right: ${SIDE_WINDOWS[S.rightWin].name}. Left: ${SIDE_WINDOWS[S.leftWin].name}.`, 2],
+      ["Back wall", BACK_WINDOWS[S.backWin].name, 2],
+      ["Use", !S.use ? "Not chosen" : S.use === "other" ? `Other${S.useOther ? ": " + S.useOther : ""}` : USES[S.use].name, 3],
+      ["Flooring", FLOORING[S.flooring].name, 4],
+      ["Joinery", S.modules.length ? S.modules.map((k) => MODULES[k].name).join(", ") : "None selected", 5],
       ["Budget", S.budget ? BUDGETS[S.budget].name : "Not given", 7]
     ];
   }
