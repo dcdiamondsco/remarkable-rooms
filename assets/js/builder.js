@@ -10,7 +10,6 @@
 
   /* ---------- options ---------- */
   const LIMITS = { w: [2, 8, 0.1], d: [2, 6, 0.1], h: [2.2, 3.5, 0.05] };
-  const QUICK = [["Compact", 3, 2.5], ["Classic", 4, 3], ["Generous", 5, 3.5], ["Large", 6, 4]];
   const USES = {
     office:   { name: "Home office",   mods: ["desk", "bookcase"] },
     gym:      { name: "Garden gym",    mods: ["gymstore"], floor: "rubber" },
@@ -209,8 +208,6 @@
     { id: "size", nav: "Size", title: "Set the size.", intro: "Drag the sliders and watch your room change. Every room is made to measure, so this is a starting point we can adjust together.",
       body: () => `<div class="dim-sliders">${slider("w", "Width")}${slider("d", "Depth")}${slider("h", "Height")}</div>
         <div class="dim-area" id="dimArea">Floor area ${area()}m²</div>
-        <div class="subhead">Or start from a popular size</div>
-        <div class="paint-tabs">${QUICK.map(([n, w, d]) => `<button type="button" data-quick="${w},${d}" class="${S.w === w && S.d === d ? "active" : ""}">${n} ${w} × ${d}m</button>`).join("")}</div>
         <div id="planNote">${planningNote()}</div>` },
     { id: "doors", nav: "Doors", title: "Choose your doors.", intro: "How you'll step out into the garden. Wider rooms can take wider openings.",
       body: () => `<div class="opts">${Object.entries(DOORS).map(([k, o]) => { const min = RC.doorMinWidth(k); return card("door", k, o, "", S.w + 0.001 < min ? `Needs a room at least ${min}m wide.` : ""); }).join("")}</div>
@@ -417,10 +414,6 @@
     }
     if (b.dataset.back !== undefined) return go(cur - 1);
     if (b.dataset.goto !== undefined) return go(+b.dataset.goto);
-    if (b.dataset.quick) {
-      const [w, d] = b.dataset.quick.split(",").map(Number);
-      S.w = w; S.d = d; fitDoor(); rerender(); update(); return;
-    }
     if (b.dataset.ptab) {
       S.paintTab = b.dataset.ptab;
       if (S.paintTab === "custom") S.colour = "custom";
@@ -457,7 +450,6 @@
       document.getElementById("out-" + k).textContent = m(S[k], k === "h" ? 2 : 1);
       document.getElementById("dimArea").textContent = `Floor area ${area()}m²`;
       document.getElementById("planNote").innerHTML = planningNote();
-      stepsEl.querySelectorAll("[data-quick]").forEach((q) => q.classList.toggle("active", q.dataset.quick === `${S.w},${S.d}`));
       fitDoor();
       update();
       return;
