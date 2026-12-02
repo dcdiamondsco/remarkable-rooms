@@ -34,6 +34,7 @@
     workshop: { name: "Workshop",      mods: ["storage"] },
     playroom: { name: "Playroom",      mods: ["storage", "bookcase"] },
     cinema:   { name: "Cinema & games", mods: ["acoustic"] },
+    sauna:    { name: "Garden sauna",  mods: [] },
     other:    { name: "Other", mods: [] }
   };
   const GLAZING = {
@@ -125,6 +126,7 @@
   try { const saved = localStorage.getItem(KEY); if (saved) S = { ...S, ...JSON.parse(saved) }; } catch (e) {}
   if (params.has("sz")) { S = { ...S, ...decode(location.search) }; startStep = 9; }
   else if (params.get("use") && USES[params.get("use")]) { S.use = params.get("use"); S.modules = [...USES[S.use].mods]; S.touchedMods = false; }
+  if (params.get("use") === "sauna") S.size = "compact";
   if (S.budget && !BUDGETS[S.budget]) S.budget = null;
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 

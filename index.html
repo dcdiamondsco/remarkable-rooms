@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;350;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=202612021746">
+  <link rel="stylesheet" href="assets/css/site.css?v=202612021756">
   <link rel="icon" href="assets/img/mark-white.png">
 </head>
 <body class="has-hero" data-page="home">
@@ -132,6 +132,21 @@
     </div>
   </section>
 
+  <!-- 5b. SAUNAS -->
+  <section class="section saunas">
+    <div class="wrap split">
+      <div class="reveal">
+        <img class="feature-img" src="assets/img/concepts/serene-garden-sauna.jpg" alt="Cedar garden sauna with a glazed door, set among planting" loading="lazy">
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Garden saunas</span>
+        <h2>Your own sauna, a few steps from the back door.</h2>
+        <p class="lede muted">We design and build outdoor saunas to suit your garden, from a compact cabin for two to a larger room with space to relax. Cedar lined, properly insulated and ventilated, with benches, lighting and the heater fitted, ready to use all year round.</p>
+        <div class="btn-row"><a class="btn btn-dark" href="design.html?use=sauna">Design your sauna</a><a class="btn btn-line" href="gallery.html">See the gallery</a></div>
+      </div>
+    </div>
+  </section>
+
   <!-- 6. PROCESS -->
   <section class="section">
     <div class="wrap">
@@ -160,7 +175,7 @@
     </div>
   </section>
 
-  <script src="assets/js/config.js?v=202612021746"></script>
+  <script src="assets/js/config.js?v=202612021756"></script>
   <script>
     // room-use tiles
     document.getElementById("usesGrid").innerHTML = RC.uses.map((u) => `
@@ -169,7 +184,7 @@
         <div class="txt"><h3>${u.name}</h3><p>${u.line}</p></div>
       </a>`).join("");
   </script>
-  <script src="assets/js/site.js?v=202612021746"></script>
+  <script src="assets/js/site.js?v=202612021756"></script>
   <script>
     // put the WhatsApp icon into the CTA button
     document.querySelectorAll('.cta-band [data-c="wa"]').forEach((a) => a.innerHTML = RC.icons.whatsapp + "WhatsApp Paul");

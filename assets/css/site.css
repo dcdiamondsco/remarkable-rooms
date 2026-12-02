@@ -556,3 +556,5 @@ img.range-art { display: block; width: 100%; height: auto; pointer-events: none;
 .site-header .brand { flex-shrink: 0; }
 .brand-word strong { letter-spacing: .26em; }
 @media (min-width: 1241px) { .nav { gap: 30px; } }
+.feature-img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.saunas .btn-row { margin-top: 24px; }

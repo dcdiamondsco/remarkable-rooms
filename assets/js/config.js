@@ -105,11 +105,13 @@ RC.hero = [
 RC.gallery = [
   { title: "Cedar studio",      cats: ["Garden Rooms", "Offices"],             ...C("cedar-studio-on-a-stone-terrace") },
   { title: "Pottery studio",            cats: ["Gyms & Studios", "Exterior Finishes"], ...C("terracotta-timber-garden-pottery-studio-1") },
+  { title: "Garden sauna", cats: ["Garden Rooms"], ...C("serene-garden-sauna") },
   { title: "Guest pavilion",               cats: ["Garden Rooms", "Exterior Finishes"],   ...C("weathered-cedar-guest-garden-pavilion") },
   { title: "Charred timber pavilion",       cats: ["Exterior Finishes", "Garden Rooms"],   ...C("black-charred-timber-garden-pavilion") },
   { title: "Music studio",                    cats: ["Gyms & Studios", "Exterior Finishes"], ...C("navy-garden-music-studio-2") },
   { title: "Outdoor kitchen",                cats: ["Kitchens", "Bars & Entertaining"],     ...C("refined-cedar-garden-room-outdoor-kitchen-1") },
   { title: "Garden gym",              cats: ["Gyms & Studios", "Exterior Finishes"], ...C("forest-green-garden-gym-studio-1") },
+  { title: "Cedar sauna", cats: ["Garden Rooms"], ...C("serene-garden-sauna-1") },
   { title: "Garden studio",      cats: ["Garden Rooms", "Exterior Finishes"],   ...C("cedar-studio-in-a-mature-british-garden") },
   { title: "Wellness studio",   cats: ["Gyms & Studios", "Garden Rooms"],      ...C("cedar-clad-garden-wellness-studio-3") },
   { title: "Garden office",    cats: ["Offices", "Exterior Finishes"],        ...C("pale-grey-blue-pentagonal-garden-office-3") },
@@ -119,7 +121,11 @@ RC.gallery = [
   { title: "Workshop",              cats: ["Exterior Finishes", "Gyms & Studios"], ...C("cobalt-cedar-garden-makers-workshop-1") },
   { title: "Artist's studio",          cats: ["Gyms & Studios", "Garden Rooms"],      ...C("timber-clad-artist-studio-in-woodland-garden-2") },
   { title: "Pottery studio",       cats: ["Exterior Finishes", "Gyms & Studios"], ...C("sunlit-terracotta-pottery-studio-4") },
-  { title: "Woodland studio",             cats: ["Garden Rooms", "Exterior Finishes"],   ...C("woodland-garden-artists-studio-3") }
+  { title: "Woodland studio",             cats: ["Garden Rooms", "Exterior Finishes"],   ...C("woodland-garden-artists-studio-3") },
+  { title: "Sage garden studio", cats: ["Garden Rooms"], ...C("charming-sage-garden-studio-2") },
+  { title: "Compact cedar retreat", cats: ["Garden Rooms"], ...C("cosy-cedar-garden-retreat-1") },
+  { title: "Compact garden studio", cats: ["Garden Rooms"], ...C("modern-garden-studio-in-bloom-3") },
+  { title: "Sage retreat", cats: ["Garden Rooms"], ...C("cosy-sage-garden-retreat") }
 ];
 
 /* Gallery: interior shots (Interiors tab) */
@@ -167,7 +173,7 @@ RC.pricing = {
   uses: {          // electrics, ventilation or services typical of each use
     office: [0, 0], gym: [800, 1500], bar: [2500, 4500], kitchen: [4500, 8000],
     studio: [1200, 2500], music: [2500, 4500], guest: [2000, 4000],
-    workshop: [1200, 2500], playroom: [0, 500], cinema: [3000, 6000], other: [0, 0]
+    workshop: [1200, 2500], playroom: [0, 500], cinema: [3000, 6000], sauna: [3500, 7000], other: [0, 0]
   },
   glazing: {
     double: [0, 0], sliding: [2000, 3500], picture: [1200, 2200]
