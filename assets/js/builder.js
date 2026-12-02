@@ -198,8 +198,10 @@
       <input type="range" class="dim-range" id="sl-${k}" data-dim="${k}" min="${lo}" max="${hi}" step="${st}" value="${S[k]}" aria-label="${label} in metres"></div>`; };
   const planningNote = () => {
     const n = [];
-    if (S.h > 2.5) n.push("Over 2.5m high usually needs planning permission if the room is within 2m of a boundary.");
-    if (area() > 15) n.push("Rooms over 15m² may need building regulations approval, and larger rooms may need planning advice.");
+    if (S.h > 3) n.push("Over 3m high, a flat-roofed garden room usually needs planning permission wherever it sits.");
+    else if (S.h > 2.5) n.push("Over 2.5m high usually needs planning permission if the room is within 2m of a boundary.");
+    if (area() > 30) n.push("Over 30m², the room will need building regulations approval.");
+    else if (area() > 15) n.push("Between 15m² and 30m², building regulations usually don't apply as long as nobody sleeps in it and it's at least 1m from a boundary.");
     if (!n.length) n.push("Up to 2.5m high, garden rooms can often be built without planning permission. We will check your site at consultation.");
     return n.map((t) => `<p class="muted plan-note">${t}</p>`).join("");
   };
