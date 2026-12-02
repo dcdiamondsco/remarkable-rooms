@@ -1,9 +1,9 @@
 /* ==========================================================================
    Design My Room - concept renderer
-   Draws the room as an SVG from the customer's selections. Every size, finish,
-   glazing type and module is drawn from real dimensions, so the picture never
-   shows something that wasn't chosen. Swap for layered Blender renders or a
-   Three.js view later without changing builder.js: it only calls RC.renderRoom().
+   Draws the room as an SVG from the client's selections: real width, depth
+   and height, the chosen cladding, and every door and window placed to scale.
+   It starts as a plain building and fills in as choices are made.
+   builder.js only calls RC.renderRoom(state) and RC.frontLayout(state).
    ========================================================================== */
 (function () {
   const RC = window.RC;
@@ -16,47 +16,110 @@
   };
   RC.shade = shade;
 
-  const SCENES = {
-    bright:      { sky: ["#dfe8ec", "#f4f1ea"], lawn: ["#8fa06f", "#6f8456"], wall: "#f3f0ea", night: false, art: "dark", artOp: 0.08 },
-    warm:        { sky: ["#f1dcc0", "#f6efe4"], lawn: ["#8d9a63", "#6c7b4a"], wall: "#d9b38a", night: false, art: "dark", artOp: 0.08 },
-    dark:        { sky: ["#1d2533", "#4a4c57"], lawn: ["#2f3a2c", "#222a20"], wall: "#2f3b33", night: true,  art: "white", artOp: 0.12 },
-    traditional: { sky: ["#dfe3e0", "#f1efe8"], lawn: ["#87996a", "#687a4e"], wall: "#ece4d3", night: false, art: "dark", artOp: 0.07 },
-    japanese:    { sky: ["#e6e6e0", "#f3f1ec"], lawn: ["#9aa37e", "#7b8560"], wall: "#efe9dd", night: false, art: "dark", artOp: 0.08 }
+  const ST = { sky: ["#e7e1d6", "#f6f2ea"], lawn: ["#8d9a63", "#6c7b4a"], wall: "#d8c9b2", night: false };
+  const FLOORS = { oak: "#c79c6c", engineered: "#9c7552", tile: "#cbc4b8", rubber: "#2e2f30" };
+  const FRAMES = { anthracite: "#3a3d40", black: "#1f2122", white: "#f1ede4", bronze: "#5b4636" };
+
+  /* ---------- door and window geometry (metres) ---------- */
+  const MARGIN = 0.25, GAP = 0.3;
+  // Each door type returns panes relative to its own left edge.
+  const DOOR_PANES = {
+    single:       () => [{ x: 0, w: 0.9, door: true, handle: "r" }],
+    single_side:  () => [{ x: 0, w: 0.9, door: true, handle: "r" }, { x: 0.9, w: 0.55 }],
+    french:       () => [{ x: 0, w: 0.8, door: true, handle: "r" }, { x: 0.8, w: 0.8, door: true, handle: "l" }],
+    french_sides: () => [{ x: 0, w: 0.55 }, { x: 0.55, w: 0.8, door: true, handle: "r" }, { x: 1.35, w: 0.8, door: true, handle: "l" }, { x: 2.15, w: 0.55 }],
+    sliding2:     () => [0, 1].map((i) => ({ x: i * 1.2, w: 1.2, door: true, slide: true })),
+    sliding3:     () => [0, 1, 2].map((i) => ({ x: i * 1.2, w: 1.2, door: true, slide: true })),
+    bifold3:      () => [0, 1, 2].map((i) => ({ x: i * 0.9, w: 0.9, door: true, fold: true })),
+    bifold4:      () => [0, 1, 2, 3].map((i) => ({ x: i * 0.9, w: 0.9, door: true, fold: true })),
+    glasswall:    (w) => { const tw = w - MARGIN * 2, n = Math.max(2, Math.round(tw / 1.15)); return Array.from({ length: n }, (_, i) => ({ x: (tw / n) * i, w: tw / n, door: true, slide: true })); }
+  };
+  const doorWidth = (type, w) => { const p = DOOR_PANES[type](w); const l = p[p.length - 1]; return l.x + l.w; };
+  RC.doorMinWidth = (type) => type === "glasswall" ? 2.4 : +(doorWidth(type, 8) + MARGIN * 2).toFixed(1);
+
+  // Lay out the front wall. Returns panes in metres from the left corner,
+  // plus a note when the chosen windows don't fit.
+  RC.frontLayout = function (s) {
+    const w = s.w, h = s.h;
+    const dh = Math.min(2.1, h - 0.5);           // door head height
+    const panes = [];
+    let note = "";
+    let segs = [[MARGIN, w - MARGIN]];
+    if (s.door) {
+      const tw = doorWidth(s.door, w);
+      if (tw > w - MARGIN * 2 + 0.001) {
+        note = `These doors need a room at least ${RC.doorMinWidth(s.door)}m wide.`;
+      } else {
+        const pos = s.door === "glasswall" ? "centre" : (s.doorPos || "centre");
+        const x = pos === "left" ? Math.min(0.4, (w - tw) / 2) : pos === "right" ? w - Math.min(0.4, (w - tw) / 2) - tw : (w - tw) / 2;
+        DOOR_PANES[s.door](w).forEach((p) => panes.push({ ...p, x: x + p.x, y: 0, h: dh }));
+        segs = [[MARGIN, x - GAP], [x + tw + GAP, w - MARGIN]].filter(([a, b]) => b - a > 0.4);
+      }
+    }
+    const fw = s.frontWin || "none";
+    if (fw !== "none") {
+      const spec = {
+        one:        { w: 1.0, sill: 0.9 },
+        two:        { w: 0.8, sill: 0.9, n: 2 },
+        picture:    { w: 1.8, sill: 0.55, flex: true, min: 1.2 },
+        fullheight: { w: 0.6, sill: 0, n: 2 },
+        strip:      { w: 2.4, sill: dh - 0.4, flex: true }
+      }[fw];
+      const wins = [];
+      const fit = (seg, ww) => seg[1] - seg[0] >= ww;
+      const sorted = [...segs].sort((a, b) => (b[1] - b[0]) - (a[1] - a[0]));
+      const n = spec.n || 1;
+      if (n === 2 && sorted.length >= 2 && fit(sorted[0], spec.w) && fit(sorted[1], spec.w)) {
+        sorted.slice(0, 2).forEach((sg) => wins.push({ x: (sg[0] + sg[1] - spec.w) / 2, w: spec.w }));
+      } else if (sorted.length) {
+        const sg = sorted[0], len = sg[1] - sg[0];
+        if (spec.flex) { const ww = Math.min(spec.w, len - 0.1); if (ww >= (spec.min || 0.8)) wins.push({ x: (sg[0] + sg[1] - ww) / 2, w: ww }); }
+        else if (n === 2 && len >= spec.w * 2 + GAP) { const st = (sg[0] + sg[1] - (spec.w * 2 + GAP)) / 2; wins.push({ x: st, w: spec.w }, { x: st + spec.w + GAP, w: spec.w }); }
+        else if (fit(sg, spec.w)) wins.push({ x: (sg[0] + sg[1] - spec.w) / 2, w: spec.w });
+      }
+      if (!wins.length) note = note || "There isn't enough wall left for these windows. Try a wider room or different doors.";
+      else if (n === 2 && wins.length === 1) note = note || "Only one window fits beside these doors at this width.";
+      wins.forEach((p) => panes.push({ ...p, y: spec.sill, h: dh - spec.sill }));
+    }
+    return { panes, note, dh };
   };
 
-  const FLOORS = { oak: "#c79c6c", engineered: "#9c7552", tile: "#cbc4b8", rubber: "#2e2f30" };
+  // Side wall windows, in metres from the front corner.
+  RC.sideLayout = function (type, d, dh) {
+    if (!type || type === "none") return [];
+    const spec = {
+      small:    { w: 0.6, sill: dh - 0.6 },
+      standard: { w: 0.9, sill: dh - 1.1 },
+      tall:     { w: 0.6, sill: 0.3 },
+      panel:    { w: Math.min(1.6, d - 0.6), sill: 0 },
+      strip:    { w: Math.min(2.4, d - 0.6), sill: dh - 0.35 },
+      door:     { w: 0.9, sill: 0, door: true }
+    }[type];
+    if (!spec || spec.w > d - 0.4) return [];
+    return [{ x: (d - spec.w) / 2, w: spec.w, y: spec.sill, h: dh - spec.sill, door: !!spec.door }];
+  };
 
-  function defs(st, paint) {
+  const boards = (cols, bw, grainCol) => cols.map((c, i) => `<rect x="${i * bw}" width="${bw}" height="400" fill="${c}"/><rect x="${i * bw + bw - .8}" width=".8" height="400" fill="${grainCol}" opacity=".55"/>`).join("");
+  function defs(paint) {
     const p = paint;
+    const rot = (id, body, w, h) => `<pattern id="${id}-v" width="${w}" height="${h}" patternUnits="userSpaceOnUse">${body}</pattern><pattern id="${id}-h" width="${w}" height="${h}" patternUnits="userSpaceOnUse" patternTransform="rotate(90)">${body}</pattern>`;
     return `<defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${st.sky[0]}"/><stop offset="1" stop-color="${st.sky[1]}"/></linearGradient>
-      <linearGradient id="lawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${st.lawn[0]}"/><stop offset="1" stop-color="${st.lawn[1]}"/></linearGradient>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${ST.sky[0]}"/><stop offset="1" stop-color="${ST.sky[1]}"/></linearGradient>
+      <linearGradient id="lawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${ST.lawn[0]}"/><stop offset="1" stop-color="${ST.lawn[1]}"/></linearGradient>
       <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#ffffff" stop-opacity="${st.night ? 0.04 : 0.32}"/>
-        <stop offset=".45" stop-color="#ffffff" stop-opacity="${st.night ? 0.02 : 0.08}"/>
-        <stop offset=".5" stop-color="#ffffff" stop-opacity="${st.night ? 0.06 : 0.22}"/>
-        <stop offset="1" stop-color="#ffffff" stop-opacity="${st.night ? 0.01 : 0.06}"/>
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".32"/><stop offset=".45" stop-color="#ffffff" stop-opacity=".08"/>
+        <stop offset=".5" stop-color="#ffffff" stop-opacity=".22"/><stop offset="1" stop-color="#ffffff" stop-opacity=".06"/>
       </linearGradient>
-      <radialGradient id="lampGlow"><stop offset="0" stop-color="#ffe2a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe2a8" stop-opacity="0"/></radialGradient>
       <radialGradient id="shadow"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-      <pattern id="clad-cedar" width="66" height="400" patternUnits="userSpaceOnUse">
-        ${["#b9824f", "#a8703f", "#c48e5a", "#9f683b", "#b37a48", "#c99760"].map((c, i) => `<rect x="${i * 11}" width="11" height="400" fill="${c}"/><rect x="${i * 11 + 10.2}" width=".8" height="400" fill="#5a3a20" opacity=".55"/>`).join("")}
-        <path d="M3 40c2 30-1 60 1 90M25 120c-2 40 2 80 0 120M47 20c2 50-1 90 1 140M58 210c-1 50 2 90 0 150" stroke="#7a4a26" stroke-width=".6" opacity=".35" fill="none"/>
-      </pattern>
-      <pattern id="clad-reclaimed" width="252" height="68" patternUnits="userSpaceOnUse">
-        ${[[0, 0, 90, "#8c7b68"], [90, 0, 70, "#6f6255"], [160, 0, 92, "#9a8a75"], [0, 17, 60, "#7a6a59"], [60, 17, 120, "#a39280"], [180, 17, 72, "#685b4f"], [0, 34, 110, "#958470"], [110, 34, 80, "#75685a"], [190, 34, 62, "#a08d78"], [0, 51, 75, "#6b5e52"], [75, 51, 95, "#8f7f6b"], [170, 51, 82, "#7d6e5e"]]
-          .map(([x, y, w, c]) => `<rect x="${x}" y="${y}" width="${w}" height="17" fill="${c}"/><rect x="${x}" y="${y + 16}" width="${w}" height="1" fill="#3e352d" opacity=".6"/><rect x="${x + w - 0.8}" y="${y}" width=".8" height="17" fill="#3e352d" opacity=".5"/>`).join("")}
-      </pattern>
-      <pattern id="clad-charred" width="60" height="44" patternUnits="userSpaceOnUse">
-        <rect width="60" height="44" fill="#1d1c1b"/>
-        <path d="M2 6h9M16 4h7M30 8h11M46 5h10M5 15h6M18 17h12M37 14h8M50 18h8M3 27h12M22 25h6M33 29h10M49 26h7M8 37h8M21 39h11M39 36h6M52 40h6" stroke="#36332f" stroke-width="1.1"/>
-        <rect x="14.4" width=".9" height="44" fill="#0c0c0b"/><rect x="29.4" width=".9" height="44" fill="#0c0c0b"/><rect x="44.4" width=".9" height="44" fill="#0c0c0b"/><rect x="59.2" width=".8" height="44" fill="#0c0c0b"/>
-      </pattern>
-      <pattern id="clad-painted" width="16" height="400" patternUnits="userSpaceOnUse">
-        <rect width="16" height="400" fill="${p}"/>
-        <rect x="12" width="4" height="400" fill="${shade(p, 0.06)}"/>
-        <rect x="11.2" width=".8" height="400" fill="${shade(p, -0.35)}" opacity=".7"/>
-      </pattern>
+      <pattern id="clad-plain" width="100" height="400" patternUnits="userSpaceOnUse"><rect width="100" height="400" fill="#dcd7cd"/><rect x="99" width="1" height="400" fill="#c9c3b7"/></pattern>
+      ${rot("clad-cedar", boards(["#b9824f", "#a8703f", "#c48e5a", "#9f683b", "#b37a48", "#c99760"], 11, "#5a3a20") + `<path d="M3 40c2 30-1 60 1 90M25 120c-2 40 2 80 0 120M47 20c2 50-1 90 1 140M58 210c-1 50 2 90 0 150" stroke="#7a4a26" stroke-width=".6" opacity=".35" fill="none"/>`, 66, 400)}
+      ${rot("clad-larch", boards(["#c9a46e", "#b8925c", "#d4b07a", "#ae8650", "#c29c64", "#d8b884"], 11, "#7a5a32") + `<path d="M6 30c2 40-1 70 1 100M29 150c-2 40 2 70 0 110M50 40c2 40-1 80 1 120" stroke="#8a6a3c" stroke-width=".6" opacity=".35" fill="none"/>`, 66, 400)}
+      ${rot("clad-reclaimed", [[0, 0, 180, "#8c7b68"], [180, 0, 140, "#6f6255"], [320, 0, 184, "#9a8a75"], [0, 17, 120, "#7a6a59"], [120, 17, 240, "#a39280"], [360, 17, 144, "#685b4f"], [0, 34, 220, "#958470"], [220, 34, 160, "#75685a"], [380, 34, 124, "#a08d78"], [0, 51, 150, "#6b5e52"], [150, 51, 190, "#8f7f6b"], [340, 51, 164, "#7d6e5e"]]
+          .map(([x, y, w, c]) => `<rect x="${y}" y="${x}" width="17" height="${w}" fill="${c}"/><rect x="${y + 16}" y="${x}" width="1" height="${w}" fill="#3e352d" opacity=".6"/><rect x="${y}" y="${x + w - 0.8}" width="17" height=".8" fill="#3e352d" opacity=".5"/>`).join(""), 68, 504)}
+      ${rot("clad-charred", `<rect width="60" height="44" fill="#1d1c1b"/><path d="M2 6h9M16 4h7M30 8h11M46 5h10M5 15h6M18 17h12M37 14h8M50 18h8M3 27h12M22 25h6M33 29h10M49 26h7M8 37h8M21 39h11M39 36h6M52 40h6" stroke="#36332f" stroke-width="1.1"/><rect x="14.4" width=".9" height="44" fill="#0c0c0b"/><rect x="29.4" width=".9" height="44" fill="#0c0c0b"/><rect x="44.4" width=".9" height="44" fill="#0c0c0b"/><rect x="59.2" width=".8" height="44" fill="#0c0c0b"/>`, 60, 44)}
+      <pattern id="clad-shiplap" width="400" height="15" patternUnits="userSpaceOnUse"><rect width="400" height="15" fill="${p}"/><rect y="0" width="400" height="2" fill="${shade(p, -0.32)}"/><rect y="2" width="400" height="1" fill="${shade(p, 0.08)}"/></pattern>
+      <pattern id="clad-boardbatten" width="34" height="400" patternUnits="userSpaceOnUse"><rect width="34" height="400" fill="${p}"/><rect x="27" width="6" height="400" fill="${shade(p, 0.07)}"/><rect x="33" width="1.2" height="400" fill="${shade(p, -0.38)}" opacity=".8"/></pattern>
+      <pattern id="clad-millboard" width="300" height="20" patternUnits="userSpaceOnUse"><rect width="300" height="20" fill="#6d645a"/><rect x="0" width="140" height="20" fill="#746a5f"/><rect x="200" width="100" height="20" fill="#685f56"/><path d="M10 7h60M90 12h40M160 6h70M240 13h45" stroke="#5c544b" stroke-width=".8" opacity=".6"/><rect y="19" width="300" height="1" fill="#2e2a26" opacity=".7"/></pattern>
       <pattern id="floor-oak" width="120" height="18" patternUnits="userSpaceOnUse"><rect width="120" height="18" fill="${FLOORS.oak}"/><path d="M0 6h120M0 12h120M40 0v6M95 6v6M20 12v6M70 12v6" stroke="${shade(FLOORS.oak, -0.25)}" stroke-width=".7"/></pattern>
       <pattern id="floor-engineered" width="140" height="18" patternUnits="userSpaceOnUse"><rect width="140" height="18" fill="${FLOORS.engineered}"/><path d="M0 6h140M0 12h140M60 0v6M110 6v6M30 12v6M90 12v6" stroke="${shade(FLOORS.engineered, -0.3)}" stroke-width=".7"/></pattern>
       <pattern id="floor-tile" width="30" height="12" patternUnits="userSpaceOnUse"><rect width="30" height="12" fill="${FLOORS.tile}"/><path d="M0 0h30M0 0v12" stroke="${shade(FLOORS.tile, -0.2)}" stroke-width=".8"/></pattern>
@@ -149,159 +212,125 @@
   const USE_W = { gym: 70, music: 110, cinema: 130, guest: 120, studio: 60, workshop: 110, playroom: 102, office: 44 };
 
   /* ---------- main ---------- */
-  RC.renderRoom = function (s, SIZES) {
-    const st = SCENES[s.style] || SCENES.warm;
-    const size = SIZES[s.size === "bespoke" || !s.size ? "large" : s.size];
+  RC.renderRoom = function (s) {
     const paint = s.colour === "custom" ? (s.customHex || "#6a7f8c") : (RC.PAINTS[s.colour] || RC.PAINTS.forest).hex;
     const VW = 1000, VH = 620;
-    const sc = 88;                       // px per metre
-    const W = size.w * sc, D = size.d * sc;
-    const Hh = 2.55 * sc;                // wall height
-    const dx = D * 0.42, dy = D * 0.24;  // oblique depth vector
+    const w = s.w, d = s.d, h = s.h;
+    const sc = Math.min(110, 820 / (w + d * 0.42), 390 / (h + 0.3 + d * 0.24));   // px per metre
+    const fasc = 0.22 * sc, plinth = 0.12 * sc, over = 0.08 * sc;
+    const W = w * sc, D = d * sc, Hh = h * sc - fasc;   // h is the overall height, roof included
+    const dx = D * 0.42, dy = D * 0.24;
     const yb = 515;
-    const x0 = (VW - (W + dx)) / 2;
-    const x1 = x0 + W;
+    const x0 = (VW - (W + dx)) / 2 + 10, x1 = x0 + W;
     const top = yb - Hh;
-    const fasc = 0.24 * sc;
-    const plinth = 0.12 * sc;
-    const jp = s.style === "japanese";
-    const over = jp ? 0.35 * sc : 0.08 * sc;   // roof overhang
 
-    const clad = s.exterior === "painted" ? "url(#clad-painted)" : `url(#clad-${s.exterior || "cedar"})`;
-    const frame = s.exterior === "painted" && (s.colour === "offwhite" || s.colour === "chalk" || s.colour === "linen") ? "#3a3b3c" : (s.style === "traditional" ? "#f1ede4" : "#1f2122");
+    const ext = s.exterior;
+    const dir = s.boardDir === "vertical" ? "v" : "h";
+    const clad = !ext ? "url(#clad-plain)" : ["shiplap", "boardbatten", "millboard"].includes(ext) ? `url(#clad-${ext})` : `url(#clad-${ext}-${dir})`;
+    const frame = FRAMES[s.frame] || FRAMES.anthracite;
 
     let o = `<svg viewBox="0 0 ${VW} ${VH}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Concept view of your garden room">`;
-    o += defs(st, paint);
+    o += defs(paint);
 
-    /* sky, distant range, trees */
+    /* sky, distant range, trees, lawn */
     o += `<rect width="${VW}" height="${VH}" fill="url(#sky)"/>`;
-    if (st.night) o += [[120, 60], [260, 110], [700, 50], [860, 120], [520, 80], [930, 40], [60, 150]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.1" fill="#fff" opacity=".7"/>`).join("");
-    o += `<image href="assets/img/range-${st.art}.png" x="60" y="150" width="880" height="230" opacity="${st.artOp}" preserveAspectRatio="xMidYMax meet"/>`;
-    const tree = st.night ? "#1b2219" : "#5d6d4a";
-    o += `<g fill="${tree}" opacity="${st.night ? 0.9 : 0.35}">
-      <ellipse cx="80" cy="420" rx="90" ry="110"/><ellipse cx="170" cy="445" rx="70" ry="80"/>
-      <ellipse cx="900" cy="410" rx="100" ry="120"/><ellipse cx="820" cy="450" rx="60" ry="70"/></g>`;
+    o += `<image href="assets/img/range-dark.png" x="60" y="150" width="880" height="230" opacity=".08" preserveAspectRatio="xMidYMax meet"/>`;
+    o += `<g fill="#5d6d4a" opacity=".35"><ellipse cx="70" cy="420" rx="90" ry="110"/><ellipse cx="160" cy="445" rx="70" ry="80"/><ellipse cx="920" cy="410" rx="100" ry="120"/><ellipse cx="840" cy="450" rx="60" ry="70"/></g>`;
     o += `<rect y="470" width="${VW}" height="${VH - 470}" fill="url(#lawn)"/>`;
-
-    /* shadow */
     o += `<ellipse cx="${x0 + (W + dx) / 2 + 20}" cy="${yb + 6}" rx="${(W + dx) * 0.62}" ry="${18 + dy * 0.2}" fill="url(#shadow)"/>`;
 
-    /* patio */
-    const pw = Math.min(W * 0.75, 4 * sc);
-    const px = x0 + (W - pw) / 2;
-    o += `<path d="M${px - 20} ${yb + 44}H${px + pw + 20}L${px + pw} ${yb}H${px}Z" fill="${st.night ? "#4a4a48" : "#d8d2c5"}"/>`;
-    o += `<path d="M${px - 10} ${yb + 22}H${px + pw + 10}M${px + pw * 0.33} ${yb}l-6 44M${px + pw * 0.66} ${yb}l6 44" stroke="${st.night ? "#3a3a38" : "#c2bbad"}" stroke-width="1"/>`;
+    const lay = RC.frontLayout(s);
+    const dh = lay.dh;
+    const toPx = (p) => ({ x: x0 + p.x * sc, w: p.w * sc, y: yb - plinth - (p.y + p.h) * sc, h: p.h * sc, door: p.door, handle: p.handle, slide: p.slide, fold: p.fold });
+    const panes = lay.panes.map(toPx);
+    const doors = panes.filter((p) => p.door);
 
-    /* side face (skewed) */
-    const skew = -dy / dx;
-    o += `<g transform="matrix(1 ${skew} 0 1 ${x1} ${-skew * 0})">
-        <rect x="0" y="${top}" width="${dx}" height="${Hh}" fill="${clad}" transform="translate(0 ${0})"/>
-        <rect x="0" y="${top}" width="${dx}" height="${Hh}" fill="#000" opacity="${st.night ? 0.42 : 0.22}"/>
+    /* patio in front of the doors */
+    if (doors.length) {
+      const l = Math.min(...doors.map((p) => p.x)), r = Math.max(...doors.map((p) => p.x + p.w));
+      const px = l - 0.3 * sc, pw = r - l + 0.6 * sc;
+      o += `<path d="M${px - 20} ${yb + 44}H${px + pw + 20}L${px + pw} ${yb}H${px}Z" fill="#d8d2c5"/>`;
+      o += `<path d="M${px - 10} ${yb + 22}H${px + pw + 10}M${px + pw * 0.33} ${yb}l-6 44M${px + pw * 0.66} ${yb}l6 44" stroke="#c2bbad" stroke-width="1"/>`;
+    }
+
+    /* side face (skewed): local x runs front to back, kx px per metre */
+    const skew = -dy / dx, kx = dx / d;
+    const side = RC.sideLayout(s.rightWin, d, dh);
+    o += `<g transform="matrix(1 ${skew} 0 1 ${x1} 0)">
+        <rect x="0" y="${top}" width="${dx}" height="${Hh}" fill="${clad}"/>
+        <rect x="0" y="${top}" width="${dx}" height="${Hh}" fill="#000" opacity=".22"/>
         <rect x="0" y="${yb - plinth}" width="${dx}" height="${plinth}" fill="#2a2b2c"/>
-        ${size.w >= 5 ? `<rect x="${dx * 0.3}" y="${top + Hh * 0.2}" width="${dx * 0.18}" height="${Hh * 0.55}" fill="${frame}"/><rect x="${dx * 0.3 + 3}" y="${top + Hh * 0.2 + 3}" width="${dx * 0.18 - 6}" height="${Hh * 0.55 - 6}" fill="${st.night ? "#f2cf8e" : "#7f8c8f"}" opacity="${st.night ? 0.85 : 0.6}"/>` : ""}
+        ${side.map((p) => { const X = p.x * kx, Wd = p.w * kx, Y = yb - plinth - (p.y + p.h) * sc, Hp = p.h * sc, f = Math.max(2, 4 * kx / sc * 1.4);
+          return `<rect x="${X}" y="${Y}" width="${Wd}" height="${Hp}" fill="${frame}"/><rect x="${X + f}" y="${Y + 4}" width="${Wd - f * 2}" height="${Hp - 8}" fill="#6f7d80" opacity=".75"/><path d="M${X + Wd * 0.2} ${Y + 4}l${Wd * 0.25} 0l${-Wd * 0.35} ${Hp * 0.6}l${-Wd * 0.1} 0z" fill="#fff" opacity=".14"/>${p.door ? `<rect x="${X + Wd - f - 3}" y="${Y + Hp * 0.5}" width="2" height="14" fill="#9a9a9a"/>` : ""}`; }).join("")}
       </g>`;
-    // the matrix skews around x1 using local x; correct by translating to account for y skew at origin
-    // (local x maps to x1 + x, y maps to y + skew*x)
 
     /* front face */
     o += `<rect x="${x0}" y="${top}" width="${W}" height="${Hh}" fill="${clad}"/>`;
     o += `<rect x="${x0}" y="${yb - plinth}" width="${W}" height="${plinth}" fill="#2a2b2c"/>`;
 
-    /* roof: top face + fascia */
-    o += `<path d="M${x0 - over} ${top - fasc}L${x0 - over + dx + over * 0.6} ${top - fasc - dy - over * 0.3}L${x1 + over + dx} ${top - fasc - dy - over * 0.3}L${x1 + over} ${top - fasc}Z" fill="${st.night ? "#2b2c2e" : "#4a4b4d"}"/>`;
-    o += `<rect x="${x0 - over}" y="${top - fasc}" width="${W + over * 2}" height="${fasc}" fill="${jp ? clad : "#262729"}"/>`;
-    if (jp) o += `<rect x="${x0 - over}" y="${top - fasc}" width="${W + over * 2}" height="${fasc}" fill="#000" opacity=".25"/>`;
+    /* flat roof: top face, fascia, side edge */
+    o += `<path d="M${x0 - over} ${top - fasc}L${x0 - over + dx + over * 0.6} ${top - fasc - dy - over * 0.3}L${x1 + over + dx} ${top - fasc - dy - over * 0.3}L${x1 + over} ${top - fasc}Z" fill="#4a4b4d"/>`;
+    o += `<rect x="${x0 - over}" y="${top - fasc}" width="${W + over * 2}" height="${fasc}" fill="#262729"/>`;
     o += `<path d="M${x1 + over} ${top - fasc}L${x1 + over + dx} ${top - fasc - dy - over * 0.3}V${top - dy - over * 0.3}L${x1 + over} ${top}Z" fill="#1b1c1d"/>`;
 
-    /* glazing layout */
-    const gTop = yb - plinth - 2.15 * sc, gBot = yb - plinth;
-    const panes = [];   // {x,w,y,h,door}
-    if (s.glazing === "sliding") {
-      const gw = Math.min(W * 0.78, 3.6 * sc), gx = x0 + (W - gw) / 2;
-      const n = gw > 2.8 * sc ? 3 : 2;
-      for (let i = 0; i < n; i++) panes.push({ x: gx + (gw / n) * i, w: gw / n, y: gTop, h: gBot - gTop, door: true, slide: true });
-    } else if (s.glazing === "picture") {
-      const dw = 0.9 * sc, ww = Math.min(W - dw - 0.9 * sc, 2.8 * sc);
-      const gx = x0 + (W - (ww + dw + 0.25 * sc)) / 2;
-      panes.push({ x: gx, w: ww, y: gTop + 0.35 * sc, h: 1.45 * sc, door: false });
-      panes.push({ x: gx + ww + 0.25 * sc, w: dw, y: gTop, h: gBot - gTop, door: true });
-    } else {
-      const dw = 0.82 * sc, side = W >= 4 * sc ? 0.55 * sc : 0;
-      const tot = dw * 2 + side * 2, gx = x0 + (W - tot) / 2;
-      if (side) panes.push({ x: gx, w: side, y: gTop, h: gBot - gTop, door: false });
-      panes.push({ x: gx + side, w: dw, y: gTop, h: gBot - gTop, door: true, handle: "r" });
-      panes.push({ x: gx + side + dw, w: dw, y: gTop, h: gBot - gTop, door: true, handle: "l" });
-      if (side) panes.push({ x: gx + side + dw * 2, w: side, y: gTop, h: gBot - gTop, door: false });
-    }
-    const fw = s.glazing === "sliding" ? 4 : 6; // frame width
-    const clip = panes.map((p) => `<rect x="${p.x + fw}" y="${p.y + fw}" width="${p.w - fw * 2}" height="${p.h - fw * 2}"/>`).join("");
-    o += `<clipPath id="glassClip">${clip}</clipPath>`;
+    if (panes.length) {
+      const fw = 0.055 * sc;
+      o += `<clipPath id="glassClip">${panes.map((p) => `<rect x="${p.x + fw}" y="${p.y + fw}" width="${p.w - fw * 2}" height="${p.h - fw * 2}"/>`).join("")}</clipPath>`;
 
-    /* interior through the glass */
-    const wall = st.wall;
-    const floorBack = gBot - 0.5 * sc;
-    const k = 0.62;
-    let inside = `<rect x="${x0}" y="${gTop - 10}" width="${W}" height="${gBot - gTop + 10}" fill="${wall}"/>`;
-    if (s.style === "traditional") inside += Array.from({ length: Math.ceil(W / 22) }, (_, i) => `<rect x="${x0 + i * 22}" y="${floorBack - 0.9 * sc}" width="1" height="${0.9 * sc}" fill="${shade(wall, -0.15)}"/>`).join("") + `<rect x="${x0}" y="${floorBack - 0.92 * sc}" width="${W}" height="3" fill="${shade(wall, -0.12)}"/>`;
-    if (s.style === "warm") inside += Array.from({ length: Math.ceil(W / 12) }, (_, i) => `<rect x="${x0 + i * 12}" y="${gTop - 10}" width=".8" height="${floorBack - gTop + 10}" fill="${shade(wall, -0.2)}"/>`).join("");
-    if (jp) inside += Array.from({ length: Math.ceil(W / 16) }, (_, i) => `<rect x="${x0 + i * 16}" y="${gTop - 10}" width="3" height="${floorBack - gTop + 10}" fill="${shade(wall, -0.08)}"/>`).join("");
-    inside += `<path d="M${x0} ${gBot}L${x0 + 30} ${floorBack}H${x1 - 30}L${x1} ${gBot}Z" fill="url(#floor-${s.flooring || "engineered"})"/>`;
-    inside += `<path d="M${x0} ${gBot}L${x0 + 30} ${floorBack}H${x1 - 30}L${x1} ${gBot}Z" fill="#000" opacity=".12"/>`;
+      /* interior through the glass */
+      const wall = ST.wall;
+      const gTop = yb - plinth - dh * sc, gBot = yb - plinth;
+      const floorBack = gBot - Math.min(0.5, d * 0.15) * sc;
+      const k = 0.62 * sc / 88;
+      let inside = `<rect x="${x0}" y="${top}" width="${W}" height="${Hh}" fill="${wall}"/>`;
+      inside += Array.from({ length: Math.ceil(W / 12) }, (_, i) => `<rect x="${x0 + i * 12}" y="${top}" width=".8" height="${floorBack - top}" fill="${shade(wall, -0.12)}"/>`).join("");
+      inside += `<path d="M${x0} ${gBot}L${x0 + 30} ${floorBack}H${x1 - 30}L${x1} ${gBot}Z" fill="url(#floor-${s.flooring || "engineered"})"/>`;
+      inside += `<path d="M${x0} ${gBot}L${x0 + 30} ${floorBack}H${x1 - 30}L${x1} ${gBot}Z" fill="#000" opacity=".12"/>`;
+      const items = (s.modules || []).filter((m) => PROPS[m]).map((m) => ({ w: PROP_W[m] * k, draw: PROPS[m] }));
+      if (USE_PROPS[s.use]) items.splice(Math.min(1, items.length), 0, { w: USE_W[s.use] * k, draw: USE_PROPS[s.use] });
+      const span = W - 0.4 * sc, gl = x0 + 0.2 * sc;
+      const totalW = items.reduce((a, b) => a + b.w, 0);
+      const gap = items.length ? Math.max(6, (span - totalW) / (items.length + 1)) : 0;
+      let cx = gl + (totalW + gap * (items.length + 1) > span ? (span - totalW - gap * (items.length - 1)) / 2 : gap);
+      items.forEach((it) => { inside += it.draw(cx, floorBack, k, wall); cx += it.w + gap; });
+      inside += [0.3, 0.7].map((f) => { const lx = x0 + W * f; return `<path d="M${lx} ${top}V${gTop + 18}" stroke="#222" stroke-width="1"/><path d="M${lx - 7} ${gTop + 26}q7 -12 14 0z" fill="#222"/>`; }).join("");
+      inside += `<rect x="${x0}" y="${top}" width="${W}" height="${Hh}" fill="#1d1a16" opacity=".22"/>`;
+      o += `<g clip-path="url(#glassClip)">${inside}<rect x="${x0}" y="${top}" width="${W}" height="${Hh}" fill="url(#glass)"/>`;
+      o += panes.map((p) => `<path d="M${p.x + p.w * 0.15} ${p.y}l${p.w * 0.35} 0l${-p.w * 0.6} ${p.h * 0.7}l${-p.w * 0.2} 0z" fill="#fff" opacity=".12"/>`).join("");
+      o += `</g>`;
 
-    // place modules and the use prop across the back wall
-    const items = (s.modules || []).filter((m) => PROPS[m]).map((m) => ({ w: PROP_W[m] * k, draw: PROPS[m] }));
-    if (USE_PROPS[s.use]) items.splice(Math.min(1, items.length), 0, { w: USE_W[s.use] * k, draw: USE_PROPS[s.use] });
-    const gl = panes[0].x, gr = panes[panes.length - 1].x + panes[panes.length - 1].w;
-    const span = gr - gl;
-    const totalW = items.reduce((a, b) => a + b.w, 0);
-    const gap = items.length ? Math.max(6, (span - totalW) / (items.length + 1)) : 0;
-    let cx = gl + (totalW + gap * (items.length + 1) > span ? (span - totalW - gap * (items.length - 1)) / 2 : gap);
-    items.forEach((it) => { inside += it.draw(cx, floorBack, k, wall); cx += it.w + gap; });
+      /* frames, handles, bi-fold and sliding marks */
+      const hc = s.frame === "white" ? "#8a7a62" : "#9a9a9a";
+      o += panes.map((p) => {
+        let f = `<path d="M${p.x} ${p.y}h${p.w}v${p.h}h${-p.w}z M${p.x + fw} ${p.y + fw}v${p.h - fw * 2}h${p.w - fw * 2}v${-(p.h - fw * 2)}z" fill="${frame}" fill-rule="evenodd"/>`;
+        if (p.handle) f += `<rect x="${p.handle === "r" ? p.x + p.w - fw - 4 : p.x + fw + 2}" y="${p.y + p.h * 0.5}" width="2" height="${Math.max(10, 0.16 * sc)}" fill="${hc}"/>`;
+        if (p.fold) f += `<path d="M${p.x + p.w / 2} ${p.y + p.h - fw - 4}l-5 4h10z" fill="${frame}" opacity=".7"/>`;
+        return f;
+      }).join("");
 
-    // pendant lights
-    inside += [0.3, 0.7].map((f) => { const lx = gl + span * f; return `<path d="M${lx} ${gTop - 10}V${gTop + 22}" stroke="#222" stroke-width="1"/><path d="M${lx - 7} ${gTop + 30}q7 -12 14 0z" fill="#222"/>${st.night ? `<circle cx="${lx}" cy="${gTop + 40}" r="70" fill="url(#lampGlow)"/>` : ""}`; }).join("");
-    if (st.night) inside += `<rect x="${x0}" y="${gTop - 10}" width="${W}" height="${gBot - gTop + 10}" fill="#ffcf85" opacity=".12"/>`;
-    else inside += `<rect x="${x0}" y="${gTop - 10}" width="${W}" height="${gBot - gTop + 10}" fill="#000" opacity=".1"/>`;
-
-    o += `<g clip-path="url(#glassClip)">${inside}<rect x="${x0}" y="${gTop}" width="${W}" height="${gBot - gTop}" fill="url(#glass)"/>`;
-    // reflections
-    if (!st.night) o += panes.map((p) => `<path d="M${p.x + p.w * 0.15} ${p.y}l${p.w * 0.35} 0l${-p.w * 0.6} ${p.h * 0.7}l${-p.w * 0.2} 0z" fill="#fff" opacity=".12"/>`).join("");
-    o += `</g>`;
-
-    // frames
-    o += panes.map((p) => {
-      let f = `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" fill="none" stroke="${frame}" stroke-width="${fw * 2}" clip-path="inset(0)"/>`;
-      f = `<path d="M${p.x} ${p.y}h${p.w}v${p.h}h${-p.w}z M${p.x + fw} ${p.y + fw}v${p.h - fw * 2}h${p.w - fw * 2}v${-(p.h - fw * 2)}z" fill="${frame}" fill-rule="evenodd"/>`;
-      if (p.handle) f += `<rect x="${p.handle === "r" ? p.x + p.w - fw - 4 : p.x + fw + 2}" y="${p.y + p.h * 0.5}" width="2" height="16" fill="${frame === "#f1ede4" ? "#8a7a62" : "#9a9a9a"}"/>`;
-      if (s.style === "traditional" && !p.slide) f += `<path d="M${p.x + fw} ${p.y + p.h * 0.33}h${p.w - fw * 2}M${p.x + fw} ${p.y + p.h * 0.66}h${p.w - fw * 2}${p.w > 0.7 * sc ? `M${p.x + p.w / 2} ${p.y + fw}v${p.h - fw * 2}` : ""}" stroke="${frame}" stroke-width="2.5"/>`;
-      return f;
-    }).join("");
-
-    /* wall lights */
-    const lampY = gTop + 6;
-    [panes[0].x - 16, gr + 10].forEach((lx) => {
-      if (lx > x0 + 6 && lx < x1 - 12) {
-        o += `<rect x="${lx}" y="${lampY}" width="6" height="14" fill="#1b1b1b"/>`;
-        if (st.night) o += `<circle cx="${lx + 3}" cy="${lampY + 14}" r="34" fill="url(#lampGlow)"/>`;
+      /* wall lights beside the doors */
+      if (doors.length) {
+        const l = Math.min(...doors.map((p) => p.x)), r = Math.max(...doors.map((p) => p.x + p.w));
+        const lampY = gTop + 6;
+        [l - 16, r + 10].forEach((lx) => { if (lx > x0 + 6 && lx < x1 - 12 && !panes.some((p) => lx + 6 > p.x && lx < p.x + p.w)) o += `<rect x="${lx}" y="${lampY}" width="6" height="14" fill="#1b1b1b"/>`; });
       }
-    });
+    }
 
     /* planting */
     const shrub = (x, y, r, c) => `<g><circle cx="${x}" cy="${y - r * 0.6}" r="${r}" fill="${c}"/><circle cx="${x + r * 0.8}" cy="${y - r * 0.4}" r="${r * 0.75}" fill="${shade(c, -0.12)}"/><circle cx="${x - r * 0.8}" cy="${y - r * 0.35}" r="${r * 0.7}" fill="${shade(c, 0.08)}"/></g>`;
-    const g1 = st.night ? "#28331f" : "#5f7a4a", g2 = st.night ? "#2c3824" : "#7a8f5a";
-    o += shrub(x0 - 18, yb + 10, 24, g1) + shrub(x0 + 26, yb + 16, 14, g2);
-    o += shrub(x1 + dx * 0.55, yb - dy * 0.4 + 8, 20, g2) + shrub(x1 + 24, yb + 14, 16, g1);
-    if (jp) o += `<g fill="${st.night ? "#555" : "#9e9a90"}"><ellipse cx="${x0 - 50}" cy="${yb + 40}" rx="18" ry="6"/><ellipse cx="${x0 - 14}" cy="${yb + 54}" rx="14" ry="5"/></g>`;
+    o += shrub(x0 - 18, yb + 10, 24, "#5f7a4a") + shrub(x0 + 26, yb + 16, 14, "#7a8f5a");
+    o += shrub(x1 + dx * 0.55, yb - dy * 0.4 + 8, 20, "#7a8f5a") + shrub(x1 + 24, yb + 14, 16, "#5f7a4a");
 
     /* dimensions */
-    const dimY = yb + 62;
-    o += `<g stroke="${st.night ? "#cfc6b6" : "#3b3b3b"}" stroke-width="1" fill="${st.night ? "#cfc6b6" : "#3b3b3b"}" font-family="Jost, sans-serif" font-size="13" letter-spacing="1.5">
+    const dimY = yb + 62, hx = x0 - 34;
+    o += `<g stroke="#3b3b3b" stroke-width="1" fill="#3b3b3b" font-family="Jost, sans-serif" font-size="13" letter-spacing="1.5">
       <path d="M${x0} ${dimY}H${x1}M${x0} ${dimY - 6}V${dimY + 6}M${x1} ${dimY - 6}V${dimY + 6}"/>
-      <text x="${x0 + W / 2}" y="${dimY - 8}" text-anchor="middle" stroke="none">${size.w.toFixed(1)} M</text>
+      <text x="${x0 + W / 2}" y="${dimY - 8}" text-anchor="middle" stroke="none">${w.toFixed(1)} M WIDE</text>
       <path d="M${x1 + 14} ${dimY - 4}L${x1 + 14 + dx} ${dimY - 4 - dy}"/>
-      <text x="${x1 + 22 + dx / 2}" y="${dimY - 10 - dy / 2}" stroke="none">${size.d.toFixed(1)} M</text>
+      <text x="${x1 + 22 + dx / 2}" y="${dimY - 10 - dy / 2}" stroke="none">${d.toFixed(1)} M DEEP</text>
+      <path d="M${hx} ${top - fasc}V${yb}M${hx - 6} ${top - fasc}H${hx + 6}M${hx - 6} ${yb}H${hx + 6}"/>
+      <text x="${hx - 10}" y="${(top - fasc + yb) / 2}" text-anchor="middle" stroke="none" transform="rotate(-90 ${hx - 10} ${(top - fasc + yb) / 2})">${h.toFixed(2)} M HIGH</text>
     </g>`;
-    if (s.size === "bespoke") o += `<text x="${VW / 2}" y="${VH - 18}" text-anchor="middle" font-family="Jost, sans-serif" font-size="13" letter-spacing="3" fill="${st.night ? "#e8e1d5" : "#3b3b3b"}">BESPOKE · SIZE AGREED AT CONSULTATION</text>`;
 
     o += `</svg>`;
     return o;

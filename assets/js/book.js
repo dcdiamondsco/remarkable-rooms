@@ -64,7 +64,7 @@
 
   // include a saved builder design if there is one
   let design = null;
-  try { design = JSON.parse(localStorage.getItem("rc-design-v1") || "null"); } catch (e) {}
+  try { design = JSON.parse(localStorage.getItem("rc-design-v2") || "null"); } catch (e) {}
   if (design) document.getElementById("designNote").hidden = false;
 
   form.addEventListener("input", (e) => { const f = e.target.closest(".field"); if (f && f.classList.contains("invalid") && e.target.checkValidity()) f.classList.remove("invalid"); });
@@ -75,7 +75,7 @@
     btn.disabled = true; btn.textContent = "Sending…";
     const extra = {};
     if (design) {
-      const q = new URLSearchParams({ st: design.style, sz: design.size, u: design.use, g: design.glazing, e: design.exterior, c: design.colour, f: design.flooring, m: (design.modules || []).join("."), b: design.budget || "", uo: design.useOther || "", ch: design.customHex || "", pn: design.paintNote || "" });
+      const q = new URLSearchParams({ w: design.w, d: design.d, h: design.h, e: design.exterior || "", bd: design.boardDir || "", c: design.colour || "", dr: design.door || "", dp: design.doorPos || "", fr: design.frame || "", fw: design.frontWin || "", rw: design.rightWin || "", lw: design.leftWin || "", bw: design.backWin || "", u: design.use || "", f: design.flooring || "", m: (design.modules || []).join("."), b: design.budget || "", uo: design.useOther || "", ch: design.customHex || "", pn: design.paintNote || "" });
       extra.design_link = location.href.replace(/book\.html.*$/, "design.html?") + q.toString();
     }
     try {

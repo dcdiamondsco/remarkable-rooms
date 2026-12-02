@@ -558,3 +558,24 @@ img.range-art { display: block; width: 100%; height: auto; pointer-events: none;
 @media (min-width: 1241px) { .nav { gap: 30px; } }
 .feature-img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .saunas .btn-row { margin-top: 24px; }
+
+/* Builder: size sliders, toggles, layout notes */
+.dim-sliders { display: grid; gap: 22px; margin-top: 6px; }
+.dim-row { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 6px 12px; }
+.dim-row label { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; font-weight: 500; }
+.dim-row output { font-family: var(--serif); font-size: 26px; line-height: 1; }
+.dim-range { grid-column: 1 / -1; -webkit-appearance: none; appearance: none; width: 100%; height: 4px; border-radius: 4px; background: var(--line); outline: none; cursor: pointer; margin: 6px 0; }
+.dim-range::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: var(--white); border: 2px solid var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+.dim-range::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--white); border: 2px solid var(--ink); }
+.dim-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(168,113,74,.35); }
+.dim-area { margin-top: 18px; font-size: 15px; color: var(--stone); }
+.plan-note { font-size: 14px; margin: 14px 0 0; }
+.paint-tabs.seg { margin-bottom: 0; }
+.opts.four { grid-template-columns: repeat(4, 1fr); }
+.opts.four .opt { padding: 12px; }
+.opts.four .sw { height: 36px; }
+@media (max-width: 520px) { .opts.four { grid-template-columns: 1fr 1fr; } }
+.opt.unavailable { opacity: .45; cursor: not-allowed; }
+.opt.unavailable:hover { border-color: var(--line); }
+.layout-note { margin: 14px 0 0; padding: 10px 14px; border-left: 2px solid var(--timber, #a8714a); background: rgba(168,113,74,.07); font-size: 14px; }
+.subhead .hint { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--stone); font-size: 13px; margin-left: 6px; }
