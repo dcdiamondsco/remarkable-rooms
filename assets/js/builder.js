@@ -154,9 +154,10 @@
   const params = new URLSearchParams(location.search);
   let startStep = 0;
   try { const saved = localStorage.getItem(KEY); if (saved) S = { ...S, ...JSON.parse(saved) }; } catch (e) {}
-  if (params.has("w")) { S = { ...S, ...decode(location.search) }; startStep = 8; }
-  else if (params.get("use") && USES[params.get("use")]) { S.use = params.get("use"); S.modules = [...USES[S.use].mods]; S.touchedMods = false; if (USES[S.use].floor) S.flooring = USES[S.use].floor; }
+  if (params.has("w")) { S = { ...S, ...decode(location.search) }; startStep = 7; }
+  else if (params.get("use") && USES[params.get("use")]) { S.use = params.get("use"); if (USES[S.use].floor) S.flooring = USES[S.use].floor; }
   if (params.get("use") === "sauna" && !params.has("w")) { S.w = 2.5; S.d = 2; S.h = 2.3; S.flooring = "tile"; }
+  S.modules = [];
   if (S.budget && !BUDGETS[S.budget]) S.budget = null;
   ["w", "d", "h"].forEach((k) => { S[k] = clampNum(S[k], LIMITS[k]) ?? DEFAULT[k]; });
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -182,7 +183,6 @@
     add(`Left side: ${SIDE_WINDOWS[S.leftWin].name}`, P.sideWindows[S.leftWin]);
     add(`Back wall: ${BACK_WINDOWS[S.backWin].name}`, P.backWindows[S.backWin]);
     add(`Flooring: ${FLOORING[S.flooring].name}`, P.flooring[S.flooring]);
-    S.modules.forEach((k) => add(`Fitted: ${MODULES[k].name}`, P.modules[k]));
     const r = P.rounding || 500;
     const lo = Math.floor(lines.reduce((a, l) => a + l[1], 0) / r) * r;
     const hi = Math.ceil(lines.reduce((a, l) => a + l[2], 0) / r) * r;
@@ -227,7 +227,7 @@
         <div class="opts">${Object.entries(SIDE_WINDOWS).map(([k, o]) => card("leftWin", k, o, "", sideFits(k) ? "" : "Needs a deeper room.")).join("")}</div>
         <div class="subhead">Back wall <span class="hint">(not visible from this angle)</span></div>
         <div class="opts">${Object.entries(BACK_WINDOWS).map(([k, o]) => card("backWin", k, o)).join("")}</div>` },
-    { id: "use", nav: "Use", title: "What will you use it for?", intro: "We'll suggest fitted joinery and flooring to suit. Most rooms do more than one job, so tell Paul about anything else at the end.",
+    { id: "use", nav: "Use", title: "What will you use it for?", intro: "We'll suggest flooring to suit. Most rooms do more than one job, so tell Paul about anything else at the end.",
       body: () => `<div class="opts">${Object.entries(USES).map(([k, o]) => card("use", k, o)).join("")}</div>
         <div class="field" id="otherUse" style="margin-top:18px" ${S.use === "other" ? "" : "hidden"}>
           <label for="useOther">What would you use it for?</label>
@@ -235,9 +235,6 @@
         </div>`, needs: "use", needMsg: "Please choose a use, or Other." },
     { id: "flooring", nav: "Flooring", title: "Choose the flooring.", intro: "Laid over an insulated floor, so it's warm underfoot all year.",
       body: () => `<div class="opts">${Object.entries(FLOORING).map(([k, o]) => card("flooring", k, o, `<span class="sw" style="background:${o.sw}"></span>`)).join("")}</div>` },
-    { id: "modules", nav: "Joinery", title: "Add fitted joinery.", intro: "Made by Paul to fit the room exactly. Choose as many as you like, or none.",
-      body: () => { const sug = S.use ? USES[S.use].mods : []; return `<div class="opts">${Object.entries(MODULES).map(([k, o]) =>
-        `<button type="button" class="opt${S.modules.includes(k) ? " selected" : ""}${sug.includes(k) ? " suggested" : ""}" data-mod="${k}" aria-pressed="${S.modules.includes(k)}"><strong>${o.name}</strong><small>${o.note}</small></button>`).join("")}</div>`; } },
     { id: "exterior", nav: "Cladding", title: "Choose your cladding and colour.", intro: "Now the finishing touch: the outside of your room. Each option is detailed to shed water and look good for years.",
       body: () => `<div class="opts">${Object.entries(EXTERIOR).map(([k, o]) => card("exterior", k, o, `<span class="sw" style="background:${o.sw}"></span>`)).join("")}</div>
         <div ${S.exterior && EXTERIOR[S.exterior].dir ? "" : "hidden"}><div class="subhead">Board direction</div>${seg("boardDir", { horizontal: "Horizontal", vertical: "Vertical" })}</div>
@@ -287,15 +284,14 @@
   function specRows() {
     return [
       ["Size", `${dims()} (${area()}m²)`, 0],
-      ["Cladding", claddingText(), 6],
+      ["Cladding", claddingText(), 5],
       ["Doors", S.door ? `${DOORS[S.door].name}${S.door !== "glasswall" ? `, ${POSITIONS[S.doorPos].toLowerCase()}` : ""}, ${FRAMES[S.frame].name.toLowerCase()} frames` : "Not chosen", 1],
       ["Front windows", FRONT_WINDOWS[S.frontWin].name, 2],
       ["Side windows", `Right: ${SIDE_WINDOWS[S.rightWin].name}. Left: ${SIDE_WINDOWS[S.leftWin].name}.`, 2],
       ["Back wall", BACK_WINDOWS[S.backWin].name, 2],
       ["Use", !S.use ? "Not chosen" : S.use === "other" ? `Other${S.useOther ? ": " + S.useOther : ""}` : USES[S.use].name, 3],
       ["Flooring", FLOORING[S.flooring].name, 4],
-      ["Joinery", S.modules.length ? S.modules.map((k) => MODULES[k].name).join(", ") : "None selected", 5],
-      ["Budget", S.budget ? BUDGETS[S.budget].name : "Not given", 7]
+      ["Budget", S.budget ? BUDGETS[S.budget].name : "Not given", 6]
     ];
   }
   const DISCLAIMER = "Every Remarkable Garden Rooms room is made to measure. Your design is the starting point for a free consultation and tailored quotation, following confirmation of access, ground conditions, services and final specification.";
@@ -362,7 +358,6 @@
     if (S.rightWin !== "none") chips.push(`Right: ${SIDE_WINDOWS[S.rightWin].name}`);
     if (S.leftWin !== "none") chips.push(`Left: ${SIDE_WINDOWS[S.leftWin].name}`);
     if (S.backWin !== "none") chips.push(`Back: ${BACK_WINDOWS[S.backWin].name}`);
-    S.modules.forEach((k) => chips.push(MODULES[k].name));
     document.getElementById("chips").innerHTML = chips.map((t) => `<span>${t}</span>`).join("");
   }
 
@@ -426,7 +421,6 @@
       S[g] = k;
       if (g === "exterior" && EXTERIOR[k].dir) S.boardDir = EXTERIOR[k].dir;
       if (g === "use") {
-        if (!S.touchedMods) S.modules = [...USES[k].mods];
         if (USES[k].floor) S.flooring = USES[k].floor;
         else if (S.flooring === "rubber") S.flooring = "engineered";
       }
