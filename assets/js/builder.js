@@ -10,20 +10,7 @@
 
   /* ---------- options ---------- */
   const LIMITS = { w: [2, 8, 0.1], d: [2, 6, 0.1], h: [2.2, 3.5, 0.05] };
-  const USES = {
-    office:   { name: "Home office",   mods: ["desk", "bookcase"] },
-    gym:      { name: "Garden gym",    mods: ["gymstore"], floor: "rubber" },
-    bar:      { name: "Bar & entertaining", mods: ["bar", "storage"] },
-    kitchen:  { name: "Kitchen",       mods: ["kitchenette", "storage"], floor: "tile" },
-    studio:   { name: "Art or pottery studio", mods: ["pottery", "storage"], floor: "tile" },
-    music:    { name: "Music room",    mods: ["acoustic", "storage"] },
-    guest:    { name: "Guest bedroom", mods: ["wardrobes"] },
-    workshop: { name: "Workshop",      mods: ["storage"] },
-    playroom: { name: "Playroom",      mods: ["storage", "bookcase"] },
-    cinema:   { name: "Cinema & games", mods: ["acoustic"] },
-    sauna:    { name: "Garden sauna",  mods: [] },
-    other:    { name: "Other", mods: [] }
-  };
+  const USES = { sauna: { name: "Garden sauna", floor: "tile" } };
   const EXTERIOR = {
     cedar:       { name: "Western red cedar",     note: "Warm and fragrant. Weathers to a soft silver-grey.", sw: "linear-gradient(180deg,#b9824f 0 16%,#a8703f 0 33%,#c48e5a 0 50%,#9f683b 0 66%,#b37a48 0 83%,#c99760 0)", dir: "horizontal" },
     larch:       { name: "Siberian larch",        note: "Tight-grained, golden and very hard-wearing.",        sw: "linear-gradient(180deg,#c9a46e 0 16%,#b8925c 0 33%,#d4b07a 0 50%,#ae8650 0 66%,#c29c64 0 83%,#d8b884 0)", dir: "horizontal" },
@@ -33,46 +20,11 @@
     boardbatten: { name: "Painted board and batten", note: "Vertical boards with cover strips. A classic barn look.", sw: "repeating-linear-gradient(90deg,#8f9c86 0 24px,#9ba890 24px 30px,#5f6a58 30px 31px)", paint: true },
     millboard:   { name: "Millboard composite",   note: "Looks like timber with almost no upkeep. Paul is a certified installer.", sw: "repeating-linear-gradient(180deg,#746a5f 0 17px,#2e2a26 17px 18px)" }
   };
-  const DOORS = {
-    single:       { name: "Single door",            note: "A glazed door, ideal for compact rooms." },
-    single_side:  { name: "Door with side panel",   note: "A single door and a full-height glass panel." },
-    french:       { name: "French doors",           note: "A pair of doors that open out to the garden." },
-    french_sides: { name: "French doors with side panels", note: "Double doors framed by two glass panels." },
-    sliding2:     { name: "Sliding doors, 2 panels", note: "Wide glass that slides open, about 2.4m." },
-    sliding3:     { name: "Sliding doors, 3 panels", note: "An even wider opening, about 3.6m." },
-    bifold3:      { name: "Bi-fold doors, 3 panels", note: "Fold right back to open the room up, about 2.7m." },
-    bifold4:      { name: "Bi-fold doors, 4 panels", note: "A wide fold-away opening, about 3.6m." },
-    glasswall:    { name: "Full glass front",        note: "Sliding glass across the whole front." }
-  };
-  const POSITIONS = { left: "Left", centre: "Centre", right: "Right" };
   const FRAMES = {
     anthracite: { name: "Anthracite grey", sw: "#3a3d40" },
     black:      { name: "Black",           sw: "#1f2122" },
     white:      { name: "White",           sw: "#f1ede4" },
     bronze:     { name: "Bronze",          sw: "#5b4636" }
-  };
-  const FRONT_WINDOWS = {
-    none:       { name: "No extra windows", note: "Just the doors." },
-    one:        { name: "One window",       note: "A standard window beside the doors." },
-    two:        { name: "Two windows",      note: "One each side of the doors where there's room." },
-    picture:    { name: "Picture window",   note: "A large fixed window to frame the view." },
-    fullheight: { name: "Full-height panels", note: "Narrow floor-to-ceiling glass either side." },
-    strip:      { name: "High-level strip window", note: "Light and privacy, set high on the wall." }
-  };
-  const SIDE_WINDOWS = {
-    none:     { name: "None",             note: "A plain wall." },
-    small:    { name: "Small window",     note: "About 60cm square, set high." },
-    standard: { name: "Standard window",  note: "About 90cm wide." },
-    tall:     { name: "Tall window",      note: "Narrow and tall for a slice of garden." },
-    panel:    { name: "Full-height glass", note: "Floor-to-ceiling glazing, up to 1.6m wide." },
-    strip:    { name: "High-level strip", note: "Long and slim, set high for privacy." },
-    door:     { name: "Side door",        note: "A second, glazed door on this side." }
-  };
-  const BACK_WINDOWS = {
-    none:     { name: "None",             note: "Best if it backs onto a fence or boundary." },
-    strip:    { name: "High-level strip", note: "Light without overlooking." },
-    standard: { name: "Standard window",  note: "About 90cm wide." },
-    two:      { name: "Two windows",      note: "For rooms with a view both ways." }
   };
   /* Paint palettes. Colours are approximate on screen; Paul confirms the exact paint. */
   const PAINT_FAMILIES = {
@@ -112,54 +64,47 @@
   };
   const BUDGETS = {};
   RC.budgets.forEach((name, i) => { BUDGETS["k" + i] = { name }; });
-  const MODULES = {
-    desk:        { name: "Desk wall",           note: "Built-in desk with storage and cable management." },
-    bookcase:    { name: "Bookcase",            note: "Floor-to-ceiling fitted shelving." },
-    bar:         { name: "Bar",                 note: "Counter, back shelving and stools." },
-    kitchenette: { name: "Kitchenette",         note: "Base units, worktop, sink and shelving." },
-    storage:     { name: "Storage",             note: "Full-height fitted cupboards." },
-    wardrobes:   { name: "Wardrobes",           note: "Fitted double wardrobes for guests." },
-    gymstore:    { name: "Gym storage",         note: "Rack and shelving for weights and kit." },
-    pottery:     { name: "Pottery bench",       note: "Sturdy workbench with clay storage." },
-    acoustic:    { name: "Acoustic treatment",  note: "Timber-slat panels to tame sound." }
-  };
 
   /* ---------- state ---------- */
   // Starts plain: no cladding, doors or windows until the client picks them.
-  const DEFAULT = { w: 4, d: 3, h: 2.5, exterior: null, boardDir: "horizontal", colour: "forest", door: null, doorPos: "centre", frame: "anthracite",
-    frontWin: "none", rightWin: "none", leftWin: "none", backWin: "none", use: null, flooring: "engineered", modules: [], budget: null,
-    useOther: "", customHex: "#6a7f8c", hue: 205, shade: 48, paintNote: "", paintTab: "signature", touchedMods: false };
+  const DEFAULT = { w: 4, d: 3, h: 2.5, exterior: null, boardDir: "horizontal", colour: "forest", frame: "anthracite",
+    openings: [], wallTab: "front", sel: -1, use: null, flooring: "engineered", budget: null,
+    customHex: "#6a7f8c", hue: 205, shade: 48, paintNote: "", paintTab: "signature" };
+  const OT = RC.OPENING_TYPES;
+  const WALL_KEYS = { f: "front", r: "right", l: "left", b: "back" };
+  const encodeOpenings = () => S.openings.map((o) => [o.wall[0], o.type, o.x, o.w, o.y, o.h].join("_")).join("~");
+  const decodeOpenings = (str) => (str || "").split("~").map((t) => t.split("_")).filter((a) => a.length === 6 && WALL_KEYS[a[0]] && OT[a[1]])
+    .map((a) => ({ wall: WALL_KEYS[a[0]], type: a[1], x: +a[2] || 0, w: +a[3] || OT[a[1]].w, y: +a[4] || 0, h: +a[5] || 1 })).slice(0, 30);
+  const hasDoor = () => S.openings.some((o) => OT[o.type].door);
   let S = { ...DEFAULT };
   const KEY = "rc-design-v2";
   const clampNum = (v, [lo, hi, st]) => { const n = parseFloat(v); if (isNaN(n)) return null; return +(Math.round(Math.min(hi, Math.max(lo, n)) / st) * st).toFixed(2); };
-  const encode = () => new URLSearchParams({ w: S.w, d: S.d, h: S.h, e: S.exterior || "", bd: S.boardDir, c: S.colour, dr: S.door || "", dp: S.doorPos, fr: S.frame,
-    fw: S.frontWin, rw: S.rightWin, lw: S.leftWin, bw: S.backWin, u: S.use || "", f: S.flooring, m: S.modules.join("."), b: S.budget || "", uo: S.useOther || "", ch: S.customHex || "", pn: S.paintNote || "" }).toString();
+  const encode = () => new URLSearchParams({ w: S.w, d: S.d, h: S.h, e: S.exterior || "", bd: S.boardDir, c: S.colour, fr: S.frame,
+    o: encodeOpenings(), u: S.use || "", f: S.flooring, b: S.budget || "", ch: S.customHex || "", pn: S.paintNote || "" }).toString();
   const decode = (str) => {
     const q = new URLSearchParams(str);
     const pick = (k, set, fb) => (q.get(k) && set[q.get(k)] ? q.get(k) : fb);
     return {
       w: clampNum(q.get("w"), LIMITS.w) ?? S.w, d: clampNum(q.get("d"), LIMITS.d) ?? S.d, h: clampNum(q.get("h"), LIMITS.h) ?? S.h,
       exterior: pick("e", EXTERIOR, null), boardDir: q.get("bd") === "vertical" ? "vertical" : "horizontal", colour: pick("c", RC.PAINTS, S.colour),
-      door: pick("dr", DOORS, null), doorPos: pick("dp", POSITIONS, "centre"), frame: pick("fr", FRAMES, "anthracite"),
-      frontWin: pick("fw", FRONT_WINDOWS, "none"), rightWin: pick("rw", SIDE_WINDOWS, "none"), leftWin: pick("lw", SIDE_WINDOWS, "none"), backWin: pick("bw", BACK_WINDOWS, "none"),
+      frame: pick("fr", FRAMES, "anthracite"), openings: decodeOpenings(q.get("o")), sel: -1,
       use: pick("u", USES, null), flooring: pick("f", FLOORING, S.flooring),
-      modules: q.has("m") ? q.get("m").split(".").filter((m) => MODULES[m]) : S.modules,
       budget: pick("b", BUDGETS, S.budget),
-      useOther: (q.get("uo") || "").slice(0, 120),
       customHex: /^#[0-9a-f]{6}$/i.test(q.get("ch") || "") ? q.get("ch") : S.customHex,
-      paintNote: (q.get("pn") || "").slice(0, 120),
-      touchedMods: q.has("m")
+      paintNote: (q.get("pn") || "").slice(0, 120)
     };
   };
   const params = new URLSearchParams(location.search);
   let startStep = 0;
   try { const saved = localStorage.getItem(KEY); if (saved) S = { ...S, ...JSON.parse(saved) }; } catch (e) {}
-  if (params.has("w")) { S = { ...S, ...decode(location.search) }; startStep = 7; }
-  else if (params.get("use") && USES[params.get("use")]) { S.use = params.get("use"); if (USES[S.use].floor) S.flooring = USES[S.use].floor; }
-  if (params.get("use") === "sauna" && !params.has("w")) { S.w = 2.5; S.d = 2; S.h = 2.3; S.flooring = "tile"; }
-  S.modules = [];
+  if (params.has("w")) { S = { ...S, ...decode(location.search) }; startStep = 5; }
+  else if (params.get("use") === "sauna") { S.use = "sauna"; S.w = 2.5; S.d = 2; S.h = 2.3; S.flooring = "tile"; }
+  if (!USES[S.use]) S.use = null;
+  if (!Array.isArray(S.openings)) S.openings = [];
+  ["door", "doorPos", "frontWin", "rightWin", "leftWin", "backWin", "modules", "useOther", "touchedMods"].forEach((k) => delete S[k]);
   if (S.budget && !BUDGETS[S.budget]) S.budget = null;
   ["w", "d", "h"].forEach((k) => { S[k] = clampNum(S[k], LIMITS[k]) ?? DEFAULT[k]; });
+  RC.fitOpenings(S);
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
   const area = () => +(S.w * S.d).toFixed(1);
@@ -176,12 +121,13 @@
     if (extra) add(`Extra height: ${extra * 10}cm over 2.5m`, B.per10cmHeight, extra);
     if (S.use) add(`Use: ${USES[S.use].name}`, P.uses[S.use]);
     if (S.exterior) add(`Cladding: ${EXTERIOR[S.exterior].name}`, P.exterior[S.exterior]);
-    if (S.door) add(`Doors: ${DOORS[S.door].name}`, P.doors[S.door]);
+    S.openings.forEach((o) => {
+      const c = P.openings[o.type]; if (!c) return;
+      const f = c.fixed || [0, 0], pm = c.perM || [0, 0], pa = c.perM2 || [0, 0], a = o.w * o.h;
+      add(`${RC.WALL_NAMES[o.wall]}: ${RC.describeOpening(o)}`, [f[0] + pm[0] * o.w + pa[0] * a, f[1] + pm[1] * o.w + pa[1] * a]);
+    });
+    if (hasDoor()) add("Allowance for one standard door in the base price", P.openingAllowance, -1);
     add(`Frames: ${FRAMES[S.frame].name}`, P.frames[S.frame]);
-    add(`Front windows: ${FRONT_WINDOWS[S.frontWin].name}`, P.frontWindows[S.frontWin]);
-    add(`Right side: ${SIDE_WINDOWS[S.rightWin].name}`, P.sideWindows[S.rightWin]);
-    add(`Left side: ${SIDE_WINDOWS[S.leftWin].name}`, P.sideWindows[S.leftWin]);
-    add(`Back wall: ${BACK_WINDOWS[S.backWin].name}`, P.backWindows[S.backWin]);
     add(`Flooring: ${FLOORING[S.flooring].name}`, P.flooring[S.flooring]);
     const r = P.rounding || 500;
     const lo = Math.floor(lines.reduce((a, l) => a + l[1], 0) / r) * r;
@@ -211,26 +157,8 @@
       body: () => `<div class="dim-sliders">${slider("w", "Width")}${slider("d", "Depth")}${slider("h", "Height")}</div>
         <div class="dim-area" id="dimArea">Floor area ${area()}m²</div>
         <div id="planNote">${planningNote()}</div>` },
-    { id: "doors", nav: "Doors", title: "Choose your doors.", intro: "How you'll step out into the garden. Wider rooms can take wider openings.",
-      body: () => `<div class="opts">${Object.entries(DOORS).map(([k, o]) => { const min = RC.doorMinWidth(k); return card("door", k, o, "", S.w + 0.001 < min ? `Needs a room at least ${min}m wide.` : ""); }).join("")}</div>
-        <div ${S.door && S.door !== "glasswall" ? "" : "hidden"}><div class="subhead">Door position</div>${seg("doorPos", POSITIONS)}</div>
-        ${layoutNote()}`, needs: "door", needMsg: "Please choose your doors." },
-    { id: "windows", nav: "Windows", title: "Add windows.", intro: "Bring in more light from the front, the sides and the back.",
-      body: () => `<div class="subhead" style="margin-top:0">Front</div>
-        <div class="opts">${Object.entries(FRONT_WINDOWS).map(([k, o]) => card("frontWin", k, o)).join("")}</div>
-        ${layoutNote()}
-        <div class="subhead">Right side <span class="hint">(shown in the drawing)</span></div>
-        <div class="opts">${Object.entries(SIDE_WINDOWS).map(([k, o]) => card("rightWin", k, o, "", sideFits(k) ? "" : "Needs a deeper room.")).join("")}</div>
-        <div class="subhead">Left side <span class="hint">(not visible from this angle)</span></div>
-        <div class="opts">${Object.entries(SIDE_WINDOWS).map(([k, o]) => card("leftWin", k, o, "", sideFits(k) ? "" : "Needs a deeper room.")).join("")}</div>
-        <div class="subhead">Back wall <span class="hint">(not visible from this angle)</span></div>
-        <div class="opts">${Object.entries(BACK_WINDOWS).map(([k, o]) => card("backWin", k, o)).join("")}</div>` },
-    { id: "use", nav: "Use", title: "What will you use it for?", intro: "We'll suggest flooring to suit. Most rooms do more than one job, so tell Paul about anything else at the end.",
-      body: () => `<div class="opts">${Object.entries(USES).map(([k, o]) => card("use", k, o)).join("")}</div>
-        <div class="field" id="otherUse" style="margin-top:18px" ${S.use === "other" ? "" : "hidden"}>
-          <label for="useOther">What would you use it for?</label>
-          <input id="useOther" maxlength="120" placeholder="For example: a yoga studio, a home salon, a dog grooming room" value="${(S.useOther || "").replace(/"/g, "&quot;")}">
-        </div>`, needs: "use", needMsg: "Please choose a use, or Other." },
+    { id: "openings", nav: "Doors & windows", title: "Add doors and windows.", intro: "Pick a wall, add a door or window, then drag it into place. Drag the handles on its edges to make it wider, narrower, taller or shorter.",
+      body: () => RC.wallEditorHTML(S), check: () => hasDoor() || "Please add at least one door." },
     { id: "exterior", nav: "Cladding", title: "Choose your cladding and colours.", intro: "Now the finishing touches: the outside of your room, then the colour of your door and window frames.",
       body: () => `<div class="opts">${Object.entries(EXTERIOR).map(([k, o]) => card("exterior", k, o, `<span class="sw" style="background:${o.sw}"></span>`)).join("")}</div>
         <div ${S.exterior && EXTERIOR[S.exterior].dir ? "" : "hidden"}><div class="subhead">Board direction</div>${seg("boardDir", { horizontal: "Horizontal", vertical: "Vertical" })}</div>
@@ -239,19 +167,16 @@
           ${paintHTML()}
         </div>
         <div class="subhead">Door and window frame colour</div>
-        <div class="opts four">${Object.entries(FRAMES).map(([k, o]) => card("frame", k, o, `<span class="sw" style="background:${o.sw}"></span>`)).join("")}</div>`, needs: "exterior", needMsg: "Please choose a cladding." },
+        <div class="opts four">${Object.entries(FRAMES).map(([k, o]) => card("frame", k, o, `<span class="sw" style="background:${o.sw}"></span>`)).join("")}</div>`, check: () => !!S.exterior || "Please choose a cladding." },
     { id: "flooring", nav: "Flooring", title: "Choose the flooring.", intro: "Laid over an insulated floor, so it's warm underfoot all year.",
       body: () => `<div class="opts">${Object.entries(FLOORING).map(([k, o]) => card("flooring", k, o, `<span class="sw" style="background:${o.sw}"></span>`)).join("")}</div>` },
     { id: "budget", nav: "Budget", title: "What budget do you have in mind?", intro: "This helps Paul shape the design around what matters most to you. Every room is priced individually, so there are no wrong answers.",
-      body: () => `<div class="opts">${Object.entries(BUDGETS).map(([k, o]) => card("budget", k, o)).join("")}</div>`, needs: "budget", needMsg: "Please choose an option, or “Not sure yet”." },
+      body: () => `<div class="opts">${Object.entries(BUDGETS).map(([k, o]) => card("budget", k, o)).join("")}</div>`, check: () => !!S.budget || "Please choose an option, or “Not sure yet”." },
     { id: "review", nav: "Review", title: "Your room, at a glance.", intro: "Here's your design and specification. Change anything you like, then submit it as the starting point for a conversation.",
       body: () => reviewHTML() },
     { id: "send", nav: "Submit", title: "Submit my design.", intro: "Paul will look at your design, your photos and your notes, then get in touch to arrange a free consultation.",
       body: () => sendHTML() }
   ];
-
-  function sideFits(k) { return RC.sideLayout(k, S.d, Math.min(2.1, S.h - 0.5)).length > 0 || k === "none"; }
-  function layoutNote() { const n = RC.frontLayout(S).note; return `<p class="layout-note" ${n ? "" : "hidden"}>${n}</p>`; }
 
   function paintHTML() {
     const tab = S.paintTab || (RC.PAINTS[S.colour] && RC.PAINTS[S.colour].family) || "signature";
@@ -284,15 +209,12 @@
   function specRows() {
     return [
       ["Size", `${dims()} (${area()}m²)`, 0],
-      ["Cladding", claddingText(), 4],
-      ["Frames", FRAMES[S.frame].name, 4],
-      ["Doors", S.door ? `${DOORS[S.door].name}${S.door !== "glasswall" ? `, ${POSITIONS[S.doorPos].toLowerCase()}` : ""}` : "Not chosen", 1],
-      ["Front windows", FRONT_WINDOWS[S.frontWin].name, 2],
-      ["Side windows", `Right: ${SIDE_WINDOWS[S.rightWin].name}. Left: ${SIDE_WINDOWS[S.leftWin].name}.`, 2],
-      ["Back wall", BACK_WINDOWS[S.backWin].name, 2],
-      ["Use", !S.use ? "Not chosen" : S.use === "other" ? `Other${S.useOther ? ": " + S.useOther : ""}` : USES[S.use].name, 3],
-      ["Flooring", FLOORING[S.flooring].name, 5],
-      ["Budget", S.budget ? BUDGETS[S.budget].name : "Not given", 6]
+      ...(S.use ? [["Room", USES[S.use].name, 0]] : []),
+      ["Cladding", claddingText(), 2],
+      ["Frames", FRAMES[S.frame].name, 2],
+      ...Object.entries(RC.WALL_NAMES).map(([w, n]) => [n === "Back" ? "Back wall" : n === "Front" ? "Front wall" : n, RC.describeWall(S, w), 1]),
+      ["Flooring", FLOORING[S.flooring].name, 3],
+      ["Budget", S.budget ? BUDGETS[S.budget].name : "Not given", 4]
     ];
   }
   const DISCLAIMER = "Every Remarkable Garden Rooms room is made to measure. Your design is the starting point for a free consultation and tailored quotation, following confirmation of access, ground conditions, services and final specification.";
@@ -354,11 +276,9 @@
     document.getElementById("stageSize").textContent = dims();
     const chips = [];
     if (S.exterior) chips.push(EXTERIOR[S.exterior].name + (EXTERIOR[S.exterior].paint ? ` · ${paintName()}` : ""));
-    if (S.door) chips.push(DOORS[S.door].name);
-    if (S.frontWin !== "none") chips.push(FRONT_WINDOWS[S.frontWin].name);
-    if (S.rightWin !== "none") chips.push(`Right: ${SIDE_WINDOWS[S.rightWin].name}`);
-    if (S.leftWin !== "none") chips.push(`Left: ${SIDE_WINDOWS[S.leftWin].name}`);
-    if (S.backWin !== "none") chips.push(`Back: ${BACK_WINDOWS[S.backWin].name}`);
+    const nd = S.openings.filter((o) => OT[o.type].door).length, nw = S.openings.length - nd;
+    if (nd) chips.push(`${nd} door${nd > 1 ? "s" : ""}`);
+    if (nw) chips.push(`${nw} window${nw > 1 ? "s" : ""}`);
     document.getElementById("chips").innerHTML = chips.map((t) => `<span>${t}</span>`).join("");
   }
 
@@ -377,6 +297,7 @@
           <button type="button" class="btn btn-dark" data-next>${cur === STEPS.length - 2 ? "Submit my design" : "Continue"} ${RC.icons.arrow}</button>
         </div>`}
     </div>`;
+    if (st.id === "openings") { RC.fitOpenings(S); }
     if (st.id === "send") wireSend();
     if (st.id === "review") wireReview();
   }
@@ -393,21 +314,15 @@
   function update() { save(); renderStage(); }
   const rerender = () => { const y = window.scrollY; renderStep(); window.scrollTo(0, y); };
 
-  // If a door type no longer fits after a size change, drop back to the widest that does.
-  function fitDoor() {
-    if (S.door && S.w + 0.001 < RC.doorMinWidth(S.door)) {
-      const ok = Object.keys(DOORS).filter((k) => S.w + 0.001 >= RC.doorMinWidth(k));
-      S.door = ok.includes("french") ? "french" : ok[0] || null;
-    }
-    ["rightWin", "leftWin"].forEach((k) => { if (!sideFits(S[k])) S[k] = "none"; });
-  }
+  RC.wireWallEditor(stepsEl, S, (full) => { if (full) rerender(); update(); }, (t) => toast(t));
 
   stepsEl.addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b || b.disabled) return;
     if (b.dataset.next !== undefined) {
       const st = STEPS[cur];
-      if (st.needs && !S[st.needs]) return toast(st.needMsg);
+      const ok = st.check ? st.check() : true;
+      if (ok !== true) return toast(ok);
       return go(cur + 1);
     }
     if (b.dataset.back !== undefined) return go(cur - 1);
@@ -421,21 +336,7 @@
       const g = b.dataset.g, k = b.dataset.k;
       S[g] = k;
       if (g === "exterior" && EXTERIOR[k].dir) S.boardDir = EXTERIOR[k].dir;
-      if (g === "use") {
-        if (USES[k].floor) S.flooring = USES[k].floor;
-        else if (S.flooring === "rubber") S.flooring = "engineered";
-      }
       rerender();
-      if (g === "use" && k === "other") { const i = document.getElementById("useOther"); if (i) i.focus({ preventScroll: true }); }
-      update();
-      return;
-    }
-    if (b.dataset.mod) {
-      const k = b.dataset.mod;
-      S.modules = S.modules.includes(k) ? S.modules.filter((x) => x !== k) : [...S.modules, k];
-      S.touchedMods = true;
-      b.classList.toggle("selected");
-      b.setAttribute("aria-pressed", S.modules.includes(k));
       update();
     }
   });
@@ -447,11 +348,10 @@
       document.getElementById("out-" + k).textContent = m(S[k], k === "h" ? 2 : 1);
       document.getElementById("dimArea").textContent = `Floor area ${area()}m²`;
       document.getElementById("planNote").innerHTML = planningNote();
-      fitDoor();
+      RC.fitOpenings(S);
       update();
       return;
     }
-    if (t.id === "useOther") { S.useOther = t.value; save(); }
     if (t.id === "paintNote") { S.paintNote = t.value; save(); }
     if (t.id === "hue" || t.id === "shade") {
       S.hue = +document.getElementById("hue").value;
@@ -478,7 +378,7 @@
       catch (e) { prompt("Copy this link to return to your design:", shareURL()); }
     };
     document.getElementById("printDesign").onclick = () => window.print();
-    document.getElementById("restart").onclick = () => { S = { ...DEFAULT }; save(); maxReached = 0; renderStage(); go(0); };
+    document.getElementById("restart").onclick = () => { Object.keys(S).forEach((k) => delete S[k]); Object.assign(S, DEFAULT, { openings: [] }); save(); maxReached = 0; renderStage(); go(0); };
   }
 
   function wireSend() {
@@ -501,7 +401,7 @@
       btn.disabled = true; btn.textContent = "Sending…";
       try {
         const r = await RC.submitEnquiry(form, {
-          _subject: `Garden room design: ${S.use ? USES[S.use].name : "Garden room"}, ${m(S.w)} × ${m(S.d)}`,
+          _subject: `${S.use ? USES[S.use].name : "Garden room"} design, ${m(S.w)} × ${m(S.d)}`,
           specification: spec,
           budget: S.budget ? BUDGETS[S.budget].name : "Not given",
           ...internal,

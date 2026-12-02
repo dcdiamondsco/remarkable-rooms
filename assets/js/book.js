@@ -75,7 +75,7 @@
     btn.disabled = true; btn.textContent = "Sending…";
     const extra = {};
     if (design) {
-      const q = new URLSearchParams({ w: design.w, d: design.d, h: design.h, e: design.exterior || "", bd: design.boardDir || "", c: design.colour || "", dr: design.door || "", dp: design.doorPos || "", fr: design.frame || "", fw: design.frontWin || "", rw: design.rightWin || "", lw: design.leftWin || "", bw: design.backWin || "", u: design.use || "", f: design.flooring || "", m: (design.modules || []).join("."), b: design.budget || "", uo: design.useOther || "", ch: design.customHex || "", pn: design.paintNote || "" });
+      const q = new URLSearchParams({ w: design.w, d: design.d, h: design.h, e: design.exterior || "", bd: design.boardDir || "", c: design.colour || "", fr: design.frame || "", o: (design.openings || []).map((o) => [o.wall[0], o.type, o.x, o.w, o.y, o.h].join("_")).join("~"), u: design.use || "", f: design.flooring || "", b: design.budget || "", ch: design.customHex || "", pn: design.paintNote || "" });
       extra.design_link = location.href.replace(/book\.html.*$/, "design.html?") + q.toString();
     }
     try {

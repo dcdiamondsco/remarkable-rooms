@@ -186,14 +186,18 @@ RC.pricing = {
     cedar: [0, 0], larch: [0, 500], reclaimed: [1500, 3000], charred: [2500, 4000],
     shiplap: [500, 1200], boardbatten: [700, 1500], millboard: [3000, 5500]
   },
-  doors: {
-    single: [0, 0], single_side: [600, 1000], french: [800, 1400], french_sides: [1600, 2600],
-    sliding2: [2000, 3200], sliding3: [3200, 4800], bifold3: [3200, 4800], bifold4: [4200, 6200], glasswall: [6000, 9500]
-  },
   frames: { anthracite: [0, 0], black: [0, 0], white: [0, 0], bronze: [400, 800] },
-  frontWindows: { none: [0, 0], one: [500, 900], two: [1000, 1800], picture: [1200, 2200], fullheight: [900, 1500], strip: [800, 1400] },
-  sideWindows: { none: [0, 0], small: [400, 700], standard: [500, 900], tall: [700, 1200], panel: [1200, 2200], strip: [700, 1200], door: [1200, 2000] },
-  backWindows: { none: [0, 0], strip: [700, 1200], standard: [500, 900], two: [1000, 1800] },
+  // Doors and windows from the wall editor. fixed + perM (per metre of width) + perM2 (per m² of glass).
+  openings: {
+    door:    { fixed: [900, 1500] },
+    french:  { fixed: [1700, 2800] },
+    sliding: { perM: [1300, 2000] },
+    bifold:  { perM: [1500, 2300] },
+    window:  { fixed: [200, 350], perM2: [450, 750] },
+    panel:   { perM: [900, 1500] },
+    strip:   { perM: [450, 750] }
+  },
+  openingAllowance: [900, 1500],   // one standard door is included in the base price
   flooring: {
     oak: [1800, 3000], engineered: [0, 0], tile: [1500, 2800], rubber: [600, 1200]
   },

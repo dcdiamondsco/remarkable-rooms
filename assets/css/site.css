@@ -579,3 +579,21 @@ img.range-art { display: block; width: 100%; height: auto; pointer-events: none;
 .opt.unavailable:hover { border-color: var(--line); }
 .layout-note { margin: 14px 0 0; padding: 10px 14px; border-left: 2px solid var(--timber, #a8714a); background: rgba(168,113,74,.07); font-size: 14px; }
 .subhead .hint { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--stone); font-size: 13px; margin-left: 6px; }
+
+/* Design my room: wall editor */
+.wall-editor .wall-tabs { margin-bottom: 10px; }
+.wall-svg { display: block; width: 100%; height: auto; background: #f4f1ea; border: 1px solid var(--line); touch-action: none; user-select: none; -webkit-user-select: none; }
+.wall-svg .op { cursor: grab; outline: none; }
+.wall-svg .op:active { cursor: grabbing; }
+.wall-svg .op:focus-visible rect:first-child { stroke: #a8714a; }
+.wall-svg .hdl { fill: #fff; stroke: #a8714a; stroke-width: 2; cursor: ew-resize; }
+.wall-svg .hdl[data-h="t"], .wall-svg .hdl[data-h="b"] { cursor: ns-resize; }
+.wall-svg .lbl { font: 600 13px/1 var(--sans, sans-serif); fill: #6b4528; }
+.wall-svg .dimtext text { font: 11px/1 var(--sans, sans-serif); letter-spacing: .14em; fill: #6f6a62; }
+.wall-note { font-size: 13.5px; margin: 0 0 10px; }
+.wall-hint { font-size: 14px; margin: 10px 0 0; }
+.wall-sel { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; padding: 10px 14px; border: 1px solid var(--line); background: var(--white, #fff); }
+.wall-sel div { display: flex; flex-direction: column; gap: 2px; }
+.wall-sel span { font-size: 13.5px; color: var(--stone); }
+.wall-sel .back-link { color: #9b3d2a; }
+.add-row button { text-transform: none; letter-spacing: .02em; font-size: 13px; }

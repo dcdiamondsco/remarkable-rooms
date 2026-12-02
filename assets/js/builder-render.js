@@ -3,7 +3,7 @@
    Draws the room as an SVG from the client's selections: real width, depth
    and height, the chosen cladding, and every door and window placed to scale.
    It starts as a plain building and fills in as choices are made.
-   builder.js only calls RC.renderRoom(state) and RC.frontLayout(state).
+   builder.js calls RC.renderRoom(state) and uses the opening helpers below.
    ========================================================================== */
 (function () {
   const RC = window.RC;
@@ -20,83 +20,32 @@
   const FLOORS = { oak: "#c79c6c", engineered: "#9c7552", tile: "#cbc4b8", rubber: "#2e2f30" };
   const FRAMES = { anthracite: "#3a3d40", black: "#1f2122", white: "#f1ede4", bronze: "#5b4636" };
 
-  /* ---------- door and window geometry (metres) ---------- */
-  const MARGIN = 0.25, GAP = 0.3;
-  // Each door type returns panes relative to its own left edge.
-  const DOOR_PANES = {
-    single:       () => [{ x: 0, w: 0.9, door: true, handle: "r" }],
-    single_side:  () => [{ x: 0, w: 0.9, door: true, handle: "r" }, { x: 0.9, w: 0.55 }],
-    french:       () => [{ x: 0, w: 0.8, door: true, handle: "r" }, { x: 0.8, w: 0.8, door: true, handle: "l" }],
-    french_sides: () => [{ x: 0, w: 0.55 }, { x: 0.55, w: 0.8, door: true, handle: "r" }, { x: 1.35, w: 0.8, door: true, handle: "l" }, { x: 2.15, w: 0.55 }],
-    sliding2:     () => [0, 1].map((i) => ({ x: i * 1.2, w: 1.2, door: true, slide: true })),
-    sliding3:     () => [0, 1, 2].map((i) => ({ x: i * 1.2, w: 1.2, door: true, slide: true })),
-    bifold3:      () => [0, 1, 2].map((i) => ({ x: i * 0.9, w: 0.9, door: true, fold: true })),
-    bifold4:      () => [0, 1, 2, 3].map((i) => ({ x: i * 0.9, w: 0.9, door: true, fold: true })),
-    glasswall:    (w) => { const tw = w - MARGIN * 2, n = Math.max(2, Math.round(tw / 1.15)); return Array.from({ length: n }, (_, i) => ({ x: (tw / n) * i, w: tw / n, door: true, slide: true })); }
+  /* ---------- doors and windows (metres) ----------
+     Each opening: { wall: front|right|left|back, type, x, w, y, h }
+     x is measured from the left end of the wall as seen from outside,
+     y is the sill height above the floor. */
+  RC.doorHead = (h) => +Math.min(2.1, h - 0.5).toFixed(2);
+  RC.windowTop = (h) => +(h - 0.45).toFixed(2);
+  RC.OPENING_TYPES = {
+    door:    { name: "Door",            door: true, w: 0.9, min: 0.75, max: 1.1 },
+    french:  { name: "French doors",    door: true, w: 1.6, min: 1.2, max: 2.0 },
+    sliding: { name: "Sliding doors",   door: true, w: 2.4, min: 1.6, max: 6.0 },
+    bifold:  { name: "Bi-fold doors",   door: true, w: 2.7, min: 1.8, max: 6.0 },
+    window:  { name: "Window",          w: 0.9, h: 1.1, min: 0.4, max: 3.0, minH: 0.4, sill: 0.9 },
+    panel:   { name: "Full-height glass", w: 0.6, min: 0.3, max: 4.0, full: true },
+    strip:   { name: "Strip window",    w: 1.8, h: 0.35, min: 0.6, max: 5.0, minH: 0.25, top: true }
   };
-  const doorWidth = (type, w) => { const p = DOOR_PANES[type](w); const l = p[p.length - 1]; return l.x + l.w; };
-  RC.doorMinWidth = (type) => type === "glasswall" ? 2.4 : +(doorWidth(type, 8) + MARGIN * 2).toFixed(1);
-
-  // Lay out the front wall. Returns panes in metres from the left corner,
-  // plus a note when the chosen windows don't fit.
-  RC.frontLayout = function (s) {
-    const w = s.w, h = s.h;
-    const dh = Math.min(2.1, h - 0.5);           // door head height
-    const panes = [];
-    let note = "";
-    let segs = [[MARGIN, w - MARGIN]];
-    if (s.door) {
-      const tw = doorWidth(s.door, w);
-      if (tw > w - MARGIN * 2 + 0.001) {
-        note = `These doors need a room at least ${RC.doorMinWidth(s.door)}m wide.`;
-      } else {
-        const pos = s.door === "glasswall" ? "centre" : (s.doorPos || "centre");
-        const x = pos === "left" ? Math.min(0.4, (w - tw) / 2) : pos === "right" ? w - Math.min(0.4, (w - tw) / 2) - tw : (w - tw) / 2;
-        DOOR_PANES[s.door](w).forEach((p) => panes.push({ ...p, x: x + p.x, y: 0, h: dh }));
-        segs = [[MARGIN, x - GAP], [x + tw + GAP, w - MARGIN]].filter(([a, b]) => b - a > 0.4);
-      }
-    }
-    const fw = s.frontWin || "none";
-    if (fw !== "none") {
-      const spec = {
-        one:        { w: 1.0, sill: 0.9 },
-        two:        { w: 0.8, sill: 0.9, n: 2 },
-        picture:    { w: 1.8, sill: 0.55, flex: true, min: 1.2 },
-        fullheight: { w: 0.6, sill: 0, n: 2 },
-        strip:      { w: 2.4, sill: dh - 0.4, flex: true }
-      }[fw];
-      const wins = [];
-      const fit = (seg, ww) => seg[1] - seg[0] >= ww;
-      const sorted = [...segs].sort((a, b) => (b[1] - b[0]) - (a[1] - a[0]));
-      const n = spec.n || 1;
-      if (n === 2 && sorted.length >= 2 && fit(sorted[0], spec.w) && fit(sorted[1], spec.w)) {
-        sorted.slice(0, 2).forEach((sg) => wins.push({ x: (sg[0] + sg[1] - spec.w) / 2, w: spec.w }));
-      } else if (sorted.length) {
-        const sg = sorted[0], len = sg[1] - sg[0];
-        if (spec.flex) { const ww = Math.min(spec.w, len - 0.1); if (ww >= (spec.min || 0.8)) wins.push({ x: (sg[0] + sg[1] - ww) / 2, w: ww }); }
-        else if (n === 2 && len >= spec.w * 2 + GAP) { const st = (sg[0] + sg[1] - (spec.w * 2 + GAP)) / 2; wins.push({ x: st, w: spec.w }, { x: st + spec.w + GAP, w: spec.w }); }
-        else if (fit(sg, spec.w)) wins.push({ x: (sg[0] + sg[1] - spec.w) / 2, w: spec.w });
-      }
-      if (!wins.length) note = note || "There isn't enough wall left for these windows. Try a wider room or different doors.";
-      else if (n === 2 && wins.length === 1) note = note || "Only one window fits beside these doors at this width.";
-      wins.forEach((p) => panes.push({ ...p, y: spec.sill, h: dh - spec.sill }));
-    }
-    return { panes, note, dh };
-  };
-
-  // Side wall windows, in metres from the front corner.
-  RC.sideLayout = function (type, d, dh) {
-    if (!type || type === "none") return [];
-    const spec = {
-      small:    { w: 0.6, sill: dh - 0.6 },
-      standard: { w: 0.9, sill: dh - 1.1 },
-      tall:     { w: 0.6, sill: 0.3 },
-      panel:    { w: Math.min(1.6, d - 0.6), sill: 0 },
-      strip:    { w: Math.min(2.4, d - 0.6), sill: dh - 0.35 },
-      door:     { w: 0.9, sill: 0, door: true }
-    }[type];
-    if (!spec || spec.w > d - 0.4) return [];
-    return [{ x: (d - spec.w) / 2, w: spec.w, y: spec.sill, h: dh - spec.sill, door: !!spec.door }];
+  // Split one opening into the glass panes that are drawn.
+  RC.openingPanes = function (o) {
+    const t = RC.OPENING_TYPES[o.type];
+    if (!t) return [];
+    const base = { y: o.y, h: o.h };
+    const split = (n, extra) => Array.from({ length: n }, (_, i) => ({ ...base, x: o.x + (o.w / n) * i, w: o.w / n, door: true, ...extra }));
+    if (o.type === "door") return [{ ...base, x: o.x, w: o.w, door: true, handle: "r" }];
+    if (o.type === "french") return [{ ...base, x: o.x, w: o.w / 2, door: true, handle: "r" }, { ...base, x: o.x + o.w / 2, w: o.w / 2, door: true, handle: "l" }];
+    if (o.type === "sliding") return split(Math.max(2, Math.round(o.w / 1.2)), { slide: true });
+    if (o.type === "bifold") return split(Math.max(2, Math.round(o.w / 0.9)), { fold: true });
+    return [{ ...base, x: o.x, w: o.w }];
   };
 
   const boards = (cols, bw, grainCol) => cols.map((c, i) => `<rect x="${i * bw}" width="${bw}" height="400" fill="${c}"/><rect x="${i * bw + bw - .8}" width=".8" height="400" fill="${grainCol}" opacity=".55"/>`).join("");
@@ -239,10 +188,10 @@
     o += `<rect y="470" width="${VW}" height="${VH - 470}" fill="url(#lawn)"/>`;
     o += `<ellipse cx="${x0 + (W + dx) / 2 + 20}" cy="${yb + 6}" rx="${(W + dx) * 0.62}" ry="${18 + dy * 0.2}" fill="url(#shadow)"/>`;
 
-    const lay = RC.frontLayout(s);
-    const dh = lay.dh;
+    const dh = RC.doorHead(h);
+    const ops = s.openings || [];
     const toPx = (p) => ({ x: x0 + p.x * sc, w: p.w * sc, y: yb - plinth - (p.y + p.h) * sc, h: p.h * sc, door: p.door, handle: p.handle, slide: p.slide, fold: p.fold });
-    const panes = lay.panes.map(toPx);
+    const panes = ops.filter((o) => o.wall === "front").flatMap(RC.openingPanes).map(toPx);
     const doors = panes.filter((p) => p.door);
 
     /* patio in front of the doors */
@@ -255,13 +204,13 @@
 
     /* side face (skewed): local x runs front to back, kx px per metre */
     const skew = -dy / dx, kx = dx / d;
-    const side = RC.sideLayout(s.rightWin, d, dh);
+    const side = ops.filter((o) => o.wall === "right").flatMap(RC.openingPanes);
     o += `<g transform="matrix(1 ${skew} 0 1 ${x1} 0)">
         <rect x="0" y="${top}" width="${dx}" height="${Hh}" fill="${clad}"/>
         <rect x="0" y="${top}" width="${dx}" height="${Hh}" fill="#000" opacity=".22"/>
         <rect x="0" y="${yb - plinth}" width="${dx}" height="${plinth}" fill="#2a2b2c"/>
         ${side.map((p) => { const X = p.x * kx, Wd = p.w * kx, Y = yb - plinth - (p.y + p.h) * sc, Hp = p.h * sc, f = Math.max(2, 4 * kx / sc * 1.4);
-          return `<rect x="${X}" y="${Y}" width="${Wd}" height="${Hp}" fill="${frame}"/><rect x="${X + f}" y="${Y + 4}" width="${Wd - f * 2}" height="${Hp - 8}" fill="#6f7d80" opacity=".75"/><path d="M${X + Wd * 0.2} ${Y + 4}l${Wd * 0.25} 0l${-Wd * 0.35} ${Hp * 0.6}l${-Wd * 0.1} 0z" fill="#fff" opacity=".14"/>${p.door ? `<rect x="${X + Wd - f - 3}" y="${Y + Hp * 0.5}" width="2" height="14" fill="#9a9a9a"/>` : ""}`; }).join("")}
+          return `<rect x="${X}" y="${Y}" width="${Wd}" height="${Hp}" fill="${frame}"/><rect x="${X + f}" y="${Y + 4}" width="${Wd - f * 2}" height="${Hp - 8}" fill="#6f7d80" opacity=".75"/><path d="M${X + Wd * 0.2} ${Y + 4}l${Wd * 0.25} 0l${-Wd * 0.35} ${Hp * 0.6}l${-Wd * 0.1} 0z" fill="#fff" opacity=".14"/>${p.handle ? `<rect x="${X + Wd - f - 3}" y="${Y + Hp * 0.5}" width="2" height="14" fill="#9a9a9a"/>` : ""}`; }).join("")}
       </g>`;
 
     /* front face */
