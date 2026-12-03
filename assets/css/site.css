@@ -34,6 +34,8 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
+/* clip, unlike hidden, doesn't stop sticky elements (the builder drawing) from staying pinned on iPhone */
+@supports (overflow: clip) { html, body { overflow-x: clip; } }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -449,9 +451,11 @@ body.builder-page { background: var(--paper); }
 @media (max-width: 1000px) {
   .builder { grid-template-columns: 1fr; }
   .stage { position: sticky; top: 64px; height: auto; z-index: 5; box-shadow: 0 8px 20px rgba(0,0,0,.06); }
-  .stage-top { display: none; }
-  .stage-view { height: 34vh; padding: 8px 4%; }
-  .stage-foot { padding: 12px 20px; grid-template-columns: 1fr; }
+  .stage-top { padding: 10px 20px; font-size: 11px; letter-spacing: .14em; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .stage-top > span:first-child { display: none; }
+  .stage-top #stageSize { color: var(--ink); font-weight: 500; margin: 0 auto; }
+  .stage-view { height: 32vh; padding: 6px 4%; }
+  .stage-foot { display: none; }
   .chips { display: none; }
   .est-value { font-size: 24px; }
   .site-header.solid .bar, body:not(.has-hero) .site-header .bar { height: 64px; }

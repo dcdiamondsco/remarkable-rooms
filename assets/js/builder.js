@@ -15,10 +15,9 @@
     cedar:       { name: "Western red cedar",     note: "Warm and fragrant. Weathers to a soft silver-grey.", sw: "linear-gradient(180deg,#b9824f 0 16%,#a8703f 0 33%,#c48e5a 0 50%,#9f683b 0 66%,#b37a48 0 83%,#c99760 0)", dir: "horizontal" },
     larch:       { name: "Siberian larch",        note: "Tight-grained, golden and very hard-wearing.",        sw: "linear-gradient(180deg,#c9a46e 0 16%,#b8925c 0 33%,#d4b07a 0 50%,#ae8650 0 66%,#c29c64 0 83%,#d8b884 0)", dir: "horizontal" },
     reclaimed:   { name: "Reclaimed boards",      note: "Characterful timber with a story to tell.",           sw: "linear-gradient(180deg,#8c7b68 0 25%,#6f6255 0 50%,#a39280 0 75%,#7a6a59 0)", dir: "horizontal" },
-    charred:     { name: "Shou sugi ban",         note: "Charred timber. Dramatic, deep black and very durable.", sw: "repeating-linear-gradient(90deg,#1d1c1b 0 14px,#0c0c0b 14px 15px)", dir: "vertical" },
-    shiplap:     { name: "Painted shiplap",       note: "Crisp horizontal boards in the colour of your choice.", sw: "repeating-linear-gradient(180deg,#2f4a3a 0 13px,#1f3328 13px 15px)", paint: true },
-    boardbatten: { name: "Painted board and batten", note: "Vertical boards with cover strips. A classic barn look.", sw: "repeating-linear-gradient(90deg,#8f9c86 0 24px,#9ba890 24px 30px,#5f6a58 30px 31px)", paint: true },
-    millboard:   { name: "Millboard composite",   note: "Looks like timber with almost no upkeep. Paul is a certified installer.", sw: "repeating-linear-gradient(180deg,#746a5f 0 17px,#2e2a26 17px 18px)" }
+    charred:     { name: "Shou sugi ban",         note: "Charred timber. Dramatic, deep black and very durable.", sw: "repeating-linear-gradient(180deg,#1d1c1b 0 14px,#0c0c0b 14px 15px)" },
+    shiplap:     { name: "Shiplap",               note: "Crisp, clean boards. Left natural, or painted in the colour of your choice.", sw: "repeating-linear-gradient(180deg,#c9a272 0 13px,#a07a4c 13px 15px)" },
+    millboard:   { name: "Millboard Envello",     note: "Looks like timber with almost no upkeep. Ten colours. Paul is a certified installer.", sw: "repeating-linear-gradient(180deg,#a8743f 0 17px,#5a3a20 17px 18px)" }
   };
   const FRAMES = {
     anthracite: { name: "Anthracite grey", sw: "#3a3d40" },
@@ -67,7 +66,7 @@
 
   /* ---------- state ---------- */
   // Starts plain: no cladding, doors or windows until the client picks them.
-  const DEFAULT = { w: 4, d: 3, h: 2.5, exterior: null, boardDir: "horizontal", colour: "forest", frame: "anthracite",
+  const DEFAULT = { w: 4, d: 3, h: 2.5, exterior: null, boardDir: "horizontal", mb: "golden", shipFinish: "natural", colour: "forest", frame: "anthracite",
     openings: [], wallTab: "front", sel: -1, use: null, flooring: "engineered", budget: null,
     customHex: "#6a7f8c", hue: 205, shade: 48, paintNote: "", paintTab: "signature" };
   const OT = RC.OPENING_TYPES;
@@ -79,14 +78,14 @@
   let S = { ...DEFAULT };
   const KEY = "rc-design-v2";
   const clampNum = (v, [lo, hi, st]) => { const n = parseFloat(v); if (isNaN(n)) return null; return +(Math.round(Math.min(hi, Math.max(lo, n)) / st) * st).toFixed(2); };
-  const encode = () => new URLSearchParams({ w: S.w, d: S.d, h: S.h, e: S.exterior || "", bd: S.boardDir, c: S.colour, fr: S.frame,
+  const encode = () => new URLSearchParams({ w: S.w, d: S.d, h: S.h, e: S.exterior || "", bd: S.boardDir, mb: S.mb, sf: S.shipFinish, c: S.colour, fr: S.frame,
     o: encodeOpenings(), u: S.use || "", f: S.flooring, b: S.budget || "", ch: S.customHex || "", pn: S.paintNote || "" }).toString();
   const decode = (str) => {
     const q = new URLSearchParams(str);
     const pick = (k, set, fb) => (q.get(k) && set[q.get(k)] ? q.get(k) : fb);
     return {
       w: clampNum(q.get("w"), LIMITS.w) ?? S.w, d: clampNum(q.get("d"), LIMITS.d) ?? S.d, h: clampNum(q.get("h"), LIMITS.h) ?? S.h,
-      exterior: pick("e", EXTERIOR, null), boardDir: q.get("bd") === "vertical" ? "vertical" : "horizontal", colour: pick("c", RC.PAINTS, S.colour),
+      exterior: pick("e", EXTERIOR, null), boardDir: q.get("bd") === "vertical" ? "vertical" : "horizontal", mb: pick("mb", RC.MILLBOARD, "golden"), shipFinish: q.get("sf") === "painted" ? "painted" : "natural", colour: pick("c", RC.PAINTS, S.colour),
       frame: pick("fr", FRAMES, "anthracite"), openings: decodeOpenings(q.get("o")), sel: -1,
       use: pick("u", USES, null), flooring: pick("f", FLOORING, S.flooring),
       budget: pick("b", BUDGETS, S.budget),
@@ -100,6 +99,10 @@
   if (params.has("w")) { S = { ...S, ...decode(location.search) }; startStep = 5; }
   else if (params.get("use") === "sauna") { S.use = "sauna"; S.w = 2.5; S.d = 2; S.h = 2.3; S.flooring = "tile"; }
   if (!USES[S.use]) S.use = null;
+  if (S.exterior === "boardbatten") { S.exterior = "shiplap"; S.shipFinish = "painted"; S.boardDir = "vertical"; }
+  if (S.exterior && !EXTERIOR[S.exterior]) S.exterior = null;
+  if (!RC.MILLBOARD[S.mb]) S.mb = "golden";
+  if (S.shipFinish !== "painted") S.shipFinish = "natural";
   if (!Array.isArray(S.openings)) S.openings = [];
   ["door", "doorPos", "frontWin", "rightWin", "leftWin", "backWin", "modules", "useOther", "touchedMods"].forEach((k) => delete S[k]);
   if (S.budget && !BUDGETS[S.budget]) S.budget = null;
@@ -160,9 +163,14 @@
     { id: "openings", nav: "Doors & windows", title: "Add doors and windows.", intro: "Pick a wall, add a door or window, then drag it into place. Drag the handles on its edges to make it wider, narrower, taller or shorter.",
       body: () => RC.wallEditorHTML(S), check: () => hasDoor() || "Please add at least one door." },
     { id: "exterior", nav: "Cladding", title: "Choose your cladding and colours.", intro: "Now the finishing touches: the outside of your room, then the colour of your door and window frames.",
-      body: () => `<div class="opts">${Object.entries(EXTERIOR).map(([k, o]) => card("exterior", k, o, `<span class="sw" style="background:${o.sw}"></span>`)).join("")}</div>
-        <div ${S.exterior && EXTERIOR[S.exterior].dir ? "" : "hidden"}><div class="subhead">Board direction</div>${seg("boardDir", { horizontal: "Horizontal", vertical: "Vertical" })}</div>
-        <div id="paintBlock" ${S.exterior && EXTERIOR[S.exterior].paint ? "" : "hidden"}>
+      body: () => `<div class="subhead" style="margin-top:0">Board direction</div>${seg("boardDir", { horizontal: "Horizontal", vertical: "Vertical" })}
+        <div class="subhead">Cladding</div>
+        <div class="opts">${Object.entries(EXTERIOR).map(([k, o]) => card("exterior", k, o, `<span class="sw" style="background:${swatch(k, o)}"></span>`)).join("")}</div>
+        <div ${S.exterior === "millboard" ? "" : "hidden"}><div class="subhead">Millboard colour</div>
+          <div class="colour-opts">${Object.entries(RC.MILLBOARD).map(([k, c]) => card("mb", k, { name: c.name }, `<span class="sw" style="background:${c.hex}"></span>`)).join("")}</div>
+          <p class="muted" style="font-size:13.5px;margin-top:10px">Colours on screen are a guide. Paul will bring real Millboard samples to your consultation.</p></div>
+        <div ${S.exterior === "shiplap" ? "" : "hidden"}><div class="subhead">Shiplap finish</div>${seg("shipFinish", { natural: "Natural timber", painted: "Painted" })}</div>
+        <div id="paintBlock" ${isPainted() ? "" : "hidden"}>
           <div class="subhead">Paint colour</div>
           ${paintHTML()}
         </div>
@@ -178,6 +186,14 @@
       body: () => sendHTML() }
   ];
 
+  function isPainted() { return S.exterior === "shiplap" && S.shipFinish === "painted"; }
+  // Swatches follow the chosen board direction and colours.
+  function swatch(k, o) {
+    let sw = o.sw;
+    if (k === "millboard") { const c = (RC.MILLBOARD[S.mb] || RC.MILLBOARD.golden).hex; sw = `repeating-linear-gradient(180deg,${c} 0 17px,rgba(0,0,0,.45) 17px 18px),${c}`; }
+    if (k === "shiplap" && S.shipFinish === "painted") { const c = S.colour === "custom" ? S.customHex : RC.PAINTS[S.colour].hex; sw = `repeating-linear-gradient(180deg,${c} 0 13px,rgba(0,0,0,.35) 13px 15px),${c}`; }
+    return S.boardDir === "vertical" ? sw.replace(/(\d+)deg/, (m0, a) => `${(+a + 90) % 360}deg`) : sw;
+  }
   function paintHTML() {
     const tab = S.paintTab || (RC.PAINTS[S.colour] && RC.PAINTS[S.colour].family) || "signature";
     const tabs = [...Object.entries(PAINT_FAMILIES).map(([k, f]) => [k, f.name]), ["custom", "Pick any colour"]];
@@ -204,7 +220,8 @@
   function claddingText() {
     if (!S.exterior) return "Not chosen";
     const e = EXTERIOR[S.exterior];
-    return e.name + (e.dir ? `, ${S.boardDir} boards` : "") + (e.paint ? `, ${paintName()}${S.paintNote ? ` (paint in mind: ${S.paintNote})` : ""}` : "");
+    const finish = S.exterior === "millboard" ? `, ${(RC.MILLBOARD[S.mb] || RC.MILLBOARD.golden).name}` : S.exterior === "shiplap" ? (isPainted() ? `, painted ${paintName()}${S.paintNote ? ` (paint in mind: ${S.paintNote})` : ""}` : ", natural timber") : "";
+    return `${e.name}${finish}, ${S.boardDir} boards`;
   }
   function specRows() {
     return [
@@ -269,13 +286,40 @@
   let cur = Math.min(startStep, STEPS.length - 1);
   let maxReached = cur;
 
+  /* The drawing turns to face whichever wall is being edited. */
+  const ORDER = ["front", "right", "back", "left"];
+  const viewState = (v) => {
+    if (v === "front") return S;
+    const i = ORDER.indexOf(v), side = ORDER[(i + 1) % 4], map = { [v]: "front", [side]: "right" }, swap = v === "right" || v === "left";
+    return { ...S, w: swap ? S.d : S.w, d: swap ? S.w : S.d, dimLabels: swap ? ["DEEP", "WIDE"] : null,
+      openings: S.openings.filter((o) => map[o.wall]).map((o) => ({ ...o, wall: map[o.wall] })) };
+  };
+  const reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let shownView = "front", spinning = null;
+  function drawRoom() {
+    const v = STEPS[cur] && STEPS[cur].id === "openings" ? (S.wallTab || "front") : "front";
+    const el = document.getElementById("stageView"), html = RC.renderRoom(viewState(v));
+    if (spinning) { spinning.html = html; return; }
+    const old = el.querySelector("svg .room");
+    if (v === shownView || reduceMotion || !old || !old.animate) { el.innerHTML = html; shownView = v; return; }
+    // A turntable-style turn: the room narrows as it swings away, then the next side swings in.
+    const delta = (ORDER.indexOf(v) - ORDER.indexOf(shownView) + 4) % 4, sgn = delta === 3 ? 1 : -1, turns = delta === 2 ? 1.6 : 1;
+    shownView = v; spinning = { html };
+    const out = old.animate([{ transform: "none", opacity: 1 }, { transform: `translateX(${sgn * 60}px) scaleX(0.04) skewY(${sgn * 6}deg)`, opacity: 0.85 }], { duration: 230 * turns, easing: "ease-in" });
+    out.onfinish = () => {
+      el.innerHTML = spinning.html; spinning = null;
+      const nu = el.querySelector("svg .room");
+      if (nu) nu.animate([{ transform: `translateX(${-sgn * 60}px) scaleX(0.04) skewY(${-sgn * 6}deg)`, opacity: 0.85 }, { transform: "none", opacity: 1 }], { duration: 300 * turns, easing: "ease-out" });
+    };
+  }
+
   function renderStage() {
-    document.getElementById("stageView").innerHTML = RC.renderRoom(S);
+    drawRoom();
     document.getElementById("estValue").textContent = `${m(S.w)} × ${m(S.d)} · ${area()}m²`;
     document.getElementById("stageTitle").textContent = S.use ? USES[S.use].name : "Your garden room";
-    document.getElementById("stageSize").textContent = dims();
+    document.getElementById("stageSize").textContent = `${dims()} · ${area()}m²`;
     const chips = [];
-    if (S.exterior) chips.push(EXTERIOR[S.exterior].name + (EXTERIOR[S.exterior].paint ? ` · ${paintName()}` : ""));
+    if (S.exterior) chips.push(EXTERIOR[S.exterior].name + (S.exterior === "millboard" ? ` · ${(RC.MILLBOARD[S.mb] || RC.MILLBOARD.golden).name}` : isPainted() ? ` · ${paintName()}` : ""));
     const nd = S.openings.filter((o) => OT[o.type].door).length, nw = S.openings.length - nd;
     if (nd) chips.push(`${nd} door${nd > 1 ? "s" : ""}`);
     if (nw) chips.push(`${nw} window${nw > 1 ? "s" : ""}`);
@@ -298,6 +342,7 @@
         </div>`}
     </div>`;
     if (st.id === "openings") { RC.fitOpenings(S); }
+    drawRoom();
     if (st.id === "send") wireSend();
     if (st.id === "review") wireReview();
   }
@@ -335,7 +380,6 @@
     if (b.dataset.g) {
       const g = b.dataset.g, k = b.dataset.k;
       S[g] = k;
-      if (g === "exterior" && EXTERIOR[k].dir) S.boardDir = EXTERIOR[k].dir;
       rerender();
       update();
     }

@@ -184,7 +184,7 @@ RC.pricing = {
   },
   exterior: {
     cedar: [0, 0], larch: [0, 500], reclaimed: [1500, 3000], charred: [2500, 4000],
-    shiplap: [500, 1200], boardbatten: [700, 1500], millboard: [3000, 5500]
+    shiplap: [500, 1200], millboard: [3000, 5500]
   },
   frames: { anthracite: [0, 0], black: [0, 0], white: [0, 0], bronze: [400, 800] },
   // Doors and windows from the wall editor. fixed + perM (per metre of width) + perM2 (per m² of glass).

@@ -49,7 +49,7 @@
   };
 
   const boards = (cols, bw, grainCol) => cols.map((c, i) => `<rect x="${i * bw}" width="${bw}" height="400" fill="${c}"/><rect x="${i * bw + bw - .8}" width=".8" height="400" fill="${grainCol}" opacity=".55"/>`).join("");
-  function defs(paint) {
+  function defs(paint, mb, ship) {
     const p = paint;
     const rot = (id, body, w, h) => `<pattern id="${id}-v" width="${w}" height="${h}" patternUnits="userSpaceOnUse">${body}</pattern><pattern id="${id}-h" width="${w}" height="${h}" patternUnits="userSpaceOnUse" patternTransform="rotate(90)">${body}</pattern>`;
     return `<defs>
@@ -66,9 +66,8 @@
       ${rot("clad-reclaimed", [[0, 0, 180, "#8c7b68"], [180, 0, 140, "#6f6255"], [320, 0, 184, "#9a8a75"], [0, 17, 120, "#7a6a59"], [120, 17, 240, "#a39280"], [360, 17, 144, "#685b4f"], [0, 34, 220, "#958470"], [220, 34, 160, "#75685a"], [380, 34, 124, "#a08d78"], [0, 51, 150, "#6b5e52"], [150, 51, 190, "#8f7f6b"], [340, 51, 164, "#7d6e5e"]]
           .map(([x, y, w, c]) => `<rect x="${y}" y="${x}" width="17" height="${w}" fill="${c}"/><rect x="${y + 16}" y="${x}" width="1" height="${w}" fill="#3e352d" opacity=".6"/><rect x="${y}" y="${x + w - 0.8}" width="17" height=".8" fill="#3e352d" opacity=".5"/>`).join(""), 68, 504)}
       ${rot("clad-charred", `<rect width="60" height="44" fill="#1d1c1b"/><path d="M2 6h9M16 4h7M30 8h11M46 5h10M5 15h6M18 17h12M37 14h8M50 18h8M3 27h12M22 25h6M33 29h10M49 26h7M8 37h8M21 39h11M39 36h6M52 40h6" stroke="#36332f" stroke-width="1.1"/><rect x="14.4" width=".9" height="44" fill="#0c0c0b"/><rect x="29.4" width=".9" height="44" fill="#0c0c0b"/><rect x="44.4" width=".9" height="44" fill="#0c0c0b"/><rect x="59.2" width=".8" height="44" fill="#0c0c0b"/>`, 60, 44)}
-      <pattern id="clad-shiplap" width="400" height="15" patternUnits="userSpaceOnUse"><rect width="400" height="15" fill="${p}"/><rect y="0" width="400" height="2" fill="${shade(p, -0.32)}"/><rect y="2" width="400" height="1" fill="${shade(p, 0.08)}"/></pattern>
-      <pattern id="clad-boardbatten" width="34" height="400" patternUnits="userSpaceOnUse"><rect width="34" height="400" fill="${p}"/><rect x="27" width="6" height="400" fill="${shade(p, 0.07)}"/><rect x="33" width="1.2" height="400" fill="${shade(p, -0.38)}" opacity=".8"/></pattern>
-      <pattern id="clad-millboard" width="300" height="20" patternUnits="userSpaceOnUse"><rect width="300" height="20" fill="#6d645a"/><rect x="0" width="140" height="20" fill="#746a5f"/><rect x="200" width="100" height="20" fill="#685f56"/><path d="M10 7h60M90 12h40M160 6h70M240 13h45" stroke="#5c544b" stroke-width=".8" opacity=".6"/><rect y="19" width="300" height="1" fill="#2e2a26" opacity=".7"/></pattern>
+      ${rot("clad-shiplap", `<rect width="15" height="400" fill="${ship}"/><rect width="2" height="400" fill="${shade(ship, -0.32)}"/><rect x="2" width="1" height="400" fill="${shade(ship, 0.08)}"/>`, 15, 400)}
+${rot("clad-millboard", boards([mb, shade(mb, 0.06), shade(mb, -0.05), shade(mb, 0.03), shade(mb, -0.08)], 13, shade(mb, -0.5)) + `<path d="M4 30v70M17 160v50M30 60v90M43 250v60M56 120v40" stroke="${shade(mb, -0.15)}" stroke-width=".7" opacity=".5"/>`, 65, 400)}
       <pattern id="floor-oak" width="120" height="18" patternUnits="userSpaceOnUse"><rect width="120" height="18" fill="${FLOORS.oak}"/><path d="M0 6h120M0 12h120M40 0v6M95 6v6M20 12v6M70 12v6" stroke="${shade(FLOORS.oak, -0.25)}" stroke-width=".7"/></pattern>
       <pattern id="floor-engineered" width="140" height="18" patternUnits="userSpaceOnUse"><rect width="140" height="18" fill="${FLOORS.engineered}"/><path d="M0 6h140M0 12h140M60 0v6M110 6v6M30 12v6M90 12v6" stroke="${shade(FLOORS.engineered, -0.3)}" stroke-width=".7"/></pattern>
       <pattern id="floor-tile" width="30" height="12" patternUnits="userSpaceOnUse"><rect width="30" height="12" fill="${FLOORS.tile}"/><path d="M0 0h30M0 0v12" stroke="${shade(FLOORS.tile, -0.2)}" stroke-width=".8"/></pattern>
@@ -161,6 +160,19 @@
   const USE_W = { gym: 70, music: 110, cinema: 130, guest: 120, studio: 60, workshop: 110, playroom: 102, office: 44 };
 
   /* ---------- main ---------- */
+  /* Millboard Envello cladding colours. Screen colours are approximate; Paul brings real samples. */
+  RC.MILLBOARD = {
+    limed:    { name: "Limed Oak",    hex: "#b6aa95" },
+    golden:   { name: "Golden Oak",   hex: "#a8743f" },
+    antique:  { name: "Antique Oak",  hex: "#7d5a3c" },
+    coppered: { name: "Coppered Oak", hex: "#8a5233" },
+    jarrah:   { name: "Jarrah",       hex: "#6b3a2a" },
+    smoked:   { name: "Smoked Oak",   hex: "#5a4a3e" },
+    burnt:    { name: "Burnt Cedar",  hex: "#2d2723" },
+    anthracite: { name: "Anthracite", hex: "#3a3b3d" },
+    saltblue: { name: "Salt Blue",    hex: "#6f8590" },
+    sage:     { name: "Sage Green",   hex: "#7d8a72" }
+  };
   RC.renderRoom = function (s) {
     const paint = s.colour === "custom" ? (s.customHex || "#6a7f8c") : (RC.PAINTS[s.colour] || RC.PAINTS.forest).hex;
     const VW = 1000, VH = 620;
@@ -175,11 +187,13 @@
 
     const ext = s.exterior;
     const dir = s.boardDir === "vertical" ? "v" : "h";
-    const clad = !ext ? "url(#clad-plain)" : ["shiplap", "boardbatten", "millboard"].includes(ext) ? `url(#clad-${ext})` : `url(#clad-${ext}-${dir})`;
+    const clad = !ext ? "url(#clad-plain)" : `url(#clad-${ext}-${dir})`;
+    const mb = (RC.MILLBOARD[s.mb] || RC.MILLBOARD.golden).hex;
+    const ship = s.shipFinish === "painted" ? paint : "#c9a272";
     const frame = FRAMES[s.frame] || FRAMES.anthracite;
 
     let o = `<svg viewBox="0 0 ${VW} ${VH}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Concept view of your garden room">`;
-    o += defs(paint);
+    o += defs(paint, mb, ship);
 
     /* sky, distant range, trees, lawn */
     o += `<rect width="${VW}" height="${VH}" fill="url(#sky)"/>`;
@@ -187,6 +201,7 @@
     o += `<g fill="#5d6d4a" opacity=".35"><ellipse cx="70" cy="420" rx="90" ry="110"/><ellipse cx="160" cy="445" rx="70" ry="80"/><ellipse cx="920" cy="410" rx="100" ry="120"/><ellipse cx="840" cy="450" rx="60" ry="70"/></g>`;
     o += `<rect y="470" width="${VW}" height="${VH - 470}" fill="url(#lawn)"/>`;
     o += `<ellipse cx="${x0 + (W + dx) / 2 + 20}" cy="${yb + 6}" rx="${(W + dx) * 0.62}" ry="${18 + dy * 0.2}" fill="url(#shadow)"/>`;
+    o += `<g class="room" style="transform-box:fill-box;transform-origin:50% 100%">`;
 
     const dh = RC.doorHead(h);
     const ops = s.openings || [];
@@ -274,14 +289,14 @@
     const dimY = yb + 62, hx = x0 - 34;
     o += `<g stroke="#3b3b3b" stroke-width="1" fill="#3b3b3b" font-family="Jost, sans-serif" font-size="13" letter-spacing="1.5">
       <path d="M${x0} ${dimY}H${x1}M${x0} ${dimY - 6}V${dimY + 6}M${x1} ${dimY - 6}V${dimY + 6}"/>
-      <text x="${x0 + W / 2}" y="${dimY - 8}" text-anchor="middle" stroke="none">${w.toFixed(1)} M WIDE</text>
+      <text x="${x0 + W / 2}" y="${dimY - 8}" text-anchor="middle" stroke="none">${w.toFixed(1)} M ${(s.dimLabels || ["WIDE"])[0]}</text>
       <path d="M${x1 + 14} ${dimY - 4}L${x1 + 14 + dx} ${dimY - 4 - dy}"/>
-      <text x="${x1 + 22 + dx / 2}" y="${dimY - 10 - dy / 2}" stroke="none">${d.toFixed(1)} M DEEP</text>
+      <text x="${x1 + 22 + dx / 2}" y="${dimY - 10 - dy / 2}" stroke="none">${d.toFixed(1)} M ${(s.dimLabels || [0, "DEEP"])[1]}</text>
       <path d="M${hx} ${top - fasc}V${yb}M${hx - 6} ${top - fasc}H${hx + 6}M${hx - 6} ${yb}H${hx + 6}"/>
       <text x="${hx - 10}" y="${(top - fasc + yb) / 2}" text-anchor="middle" stroke="none" transform="rotate(-90 ${hx - 10} ${(top - fasc + yb) / 2})">${h.toFixed(2)} M HIGH</text>
     </g>`;
 
-    o += `</svg>`;
+    o += `</g></svg>`;
     return o;
   };
 })();
