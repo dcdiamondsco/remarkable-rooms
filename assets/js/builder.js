@@ -160,7 +160,7 @@
       body: () => `<div class="dim-sliders">${slider("w", "Width")}${slider("d", "Depth")}${slider("h", "Height")}</div>
         <div class="dim-area" id="dimArea">Floor area ${area()}m²</div>
         <div id="planNote">${planningNote()}</div>` },
-    { id: "openings", nav: "Doors & windows", title: "Add doors and windows.", intro: "Pick a wall, add a door or window, then drag it into place. Drag the handles on its edges to make it wider, narrower, taller or shorter.",
+    { id: "openings", nav: "Doors & windows", title: "Add doors and windows.", intro: "Choose a wall and the drawing turns to face it. Add a door or window, then drag it into place on the drawing. Drag the white handles to make it wider, narrower, taller or shorter.",
       body: () => RC.wallEditorHTML(S), check: () => hasDoor() || "Please add at least one door." },
     { id: "exterior", nav: "Cladding", title: "Choose your cladding and colours.", intro: "Now the finishing touches: the outside of your room, then the colour of your door and window frames.",
       body: () => `<div class="subhead" style="margin-top:0">Board direction</div>${seg("boardDir", { horizontal: "Horizontal", vertical: "Vertical" })}
@@ -289,10 +289,10 @@
   /* The drawing turns to face whichever wall is being edited. */
   const ORDER = ["front", "right", "back", "left"];
   const viewState = (v) => {
-    if (v === "front") return S;
+    const editing = STEPS[cur] && STEPS[cur].id === "openings";
     const i = ORDER.indexOf(v), side = ORDER[(i + 1) % 4], map = { [v]: "front", [side]: "right" }, swap = v === "right" || v === "left";
-    return { ...S, w: swap ? S.d : S.w, d: swap ? S.w : S.d, dimLabels: swap ? ["DEEP", "WIDE"] : null,
-      openings: S.openings.filter((o) => map[o.wall]).map((o) => ({ ...o, wall: map[o.wall] })) };
+    return { ...S, editing, w: swap ? S.d : S.w, d: swap ? S.w : S.d, dimLabels: swap ? ["DEEP", "WIDE"] : null,
+      openings: S.openings.map((o, idx) => ({ ...o, idx })).filter((o) => map[o.wall]).map((o) => ({ ...o, wall: map[o.wall] })) };
   };
   const reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   let shownView = "front", spinning = null;

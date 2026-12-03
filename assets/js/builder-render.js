@@ -177,7 +177,8 @@ ${rot("clad-millboard", boards([mb, shade(mb, 0.06), shade(mb, -0.05), shade(mb,
     const paint = s.colour === "custom" ? (s.customHex || "#6a7f8c") : (RC.PAINTS[s.colour] || RC.PAINTS.forest).hex;
     const VW = 1000, VH = 620;
     const w = s.w, d = s.d, h = s.h;
-    const sc = Math.min(110, 820 / (w + d * 0.42), 390 / (h + 0.3 + d * 0.24));   // px per metre
+    // One fixed scale (fits the largest room, 8m × 6m × 3.5m), so only the dimension being changed moves.
+    const sc = Math.min(820 / (8 + 6 * 0.42), 390 / (3.5 + 0.3 + 6 * 0.24));   // px per metre
     const fasc = 0.22 * sc, plinth = 0.12 * sc, over = 0.08 * sc;
     const W = w * sc, D = d * sc, Hh = h * sc - fasc;   // h is the overall height, roof included
     const dx = D * 0.42, dy = D * 0.24;
@@ -192,7 +193,7 @@ ${rot("clad-millboard", boards([mb, shade(mb, 0.06), shade(mb, -0.05), shade(mb,
     const ship = s.shipFinish === "painted" ? paint : "#c9a272";
     const frame = FRAMES[s.frame] || FRAMES.anthracite;
 
-    let o = `<svg viewBox="0 0 ${VW} ${VH}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Concept view of your garden room">`;
+    let o = `<svg viewBox="0 0 ${VW} ${VH}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Concept view of your garden room" data-k="${sc}"${s.editing ? ' class="editing"' : ""}>`;
     o += defs(paint, mb, ship);
 
     /* sky, distant range, trees, lawn */
@@ -296,6 +297,25 @@ ${rot("clad-millboard", boards([mb, shade(mb, 0.06), shade(mb, -0.05), shade(mb,
       <text x="${hx - 10}" y="${(top - fasc + yb) / 2}" text-anchor="middle" stroke="none" transform="rotate(-90 ${hx - 10} ${(top - fasc + yb) / 2})">${h.toFixed(2)} M HIGH</text>
     </g>`;
 
+    /* edit layer: drag doors and windows on the wall facing you */
+    if (s.editing) {
+      ops.forEach((op, j) => {
+        if (op.wall !== "front") return;
+        const i = op.idx ?? j, t = RC.OPENING_TYPES[op.type], sel = i === s.sel;
+        const X = x0 + op.x * sc, Y = yb - plinth - (op.y + op.h) * sc, Wd = op.w * sc, H = op.h * sc;
+        o += `<rect class="op-hit" data-op="${i}" data-h="move" tabindex="0" role="button" aria-label="${RC.describeOpening ? RC.describeOpening(op) : t.name}" x="${X - 4}" y="${Y - 4}" width="${Wd + 8}" height="${H + 8}" fill="#fff" fill-opacity="0.01"${sel ? ' stroke="#a8714a" stroke-width="3" stroke-dasharray="9 7"' : ""}/>`;
+        if (!sel) return;
+        const hw = 26, hh = 54;
+        o += `<rect class="hdl" data-op="${i}" data-h="l" x="${X - hw / 2}" y="${Y + H / 2 - hh / 2}" width="${hw}" height="${hh}" rx="8"/>`;
+        o += `<rect class="hdl" data-op="${i}" data-h="r" x="${X + Wd - hw / 2}" y="${Y + H / 2 - hh / 2}" width="${hw}" height="${hh}" rx="8"/>`;
+        if (!t.door && !t.full) {
+          o += `<rect class="hdl ns" data-op="${i}" data-h="t" x="${X + Wd / 2 - hh / 2}" y="${Y - hw / 2}" width="${hh}" height="${hw}" rx="8"/>`;
+          o += `<rect class="hdl ns" data-op="${i}" data-h="b" x="${X + Wd / 2 - hh / 2}" y="${Y + H - hw / 2}" width="${hh}" height="${hw}" rx="8"/>`;
+        }
+        const lbl = `${op.w.toFixed(2)}m${t.door || t.full ? "" : ` × ${op.h.toFixed(2)}m`}`;
+        o += `<g class="op-lbl"><rect x="${X + Wd / 2 - 62}" y="${Y - 58}" width="124" height="30" rx="15" fill="#222"/><text x="${X + Wd / 2}" y="${Y - 37}" text-anchor="middle" fill="#fff" font-size="17" font-family="sans-serif">${lbl}</text></g>`;
+      });
+    }
     o += `</g></svg>`;
     return o;
   };

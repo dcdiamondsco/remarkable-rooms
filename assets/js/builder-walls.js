@@ -91,7 +91,7 @@
   const VW = 480, VH = 300, PAD = 34;
   function geom(S, wall) {
     const L = len(S, wall);
-    const k = Math.min((VW - PAD * 2) / L, (VH - 70) / S.h);
+    const k = Math.min((VW - PAD * 2) / 8, (VH - 70) / 3.5);   // fixed scale: the largest wall fills the box
     const x0 = (VW - L * k) / 2, gy = VH - 34;
     return { L, k, x0, gy, top: gy - S.h * k };
   }
@@ -135,7 +135,7 @@
     const op = S.openings[S.sel];
     if (!op || op.wall !== (S.wallTab || "front")) {
       const n = S.openings.filter((o) => o.wall === (S.wallTab || "front")).length;
-      return `<p class="muted wall-hint">${n ? "Tap a door or window to select it. Drag it to move it, or drag the handles on its edges to resize it." : "Add a door or window to this wall using the buttons below."}</p>`;
+      return `<p class="muted wall-hint">${n ? "Tap a door or window on the drawing to select it. Drag it to move it, or drag the white handles to resize it." : "This wall is facing you in the drawing. Add a door or window using the buttons below, then drag it into place."}</p>`;
     }
     return `<div class="wall-sel"><div><strong>${T[op.type].name}</strong><span>${RC.describeOpening(op).replace(T[op.type].name + " ", "")}</span></div>
       <button type="button" class="back-link" data-remove="${S.sel}">Remove</button></div>`;
@@ -144,38 +144,36 @@
     const wall = S.wallTab || "front";
     const count = (w) => S.openings.filter((o) => o.wall === w).length;
     return `<div class="wall-editor">
+      <div class="subhead" style="margin-top:0">Choose a wall</div>
       <div class="paint-tabs wall-tabs">${Object.entries(WALLS).map(([k, n]) => `<button type="button" data-wall="${k}" class="${k === wall ? "active" : ""}" aria-pressed="${k === wall}">${n}${count(k) ? ` (${count(k)})` : ""}</button>`).join("")}</div>
-      ${wall === "left" || wall === "back" ? `<p class="muted wall-note">This wall isn't visible in the drawing above, but everything you add here is included in your design.</p>` : ""}
-      <div id="wallSvgWrap">${svg(S)}</div>
       <div id="wallInfo">${info(S)}</div>
       <div class="subhead">Add to the ${WALLS[wall].toLowerCase()} wall</div>
       <div class="paint-tabs add-row">${Object.entries(T).map(([k, t]) => `<button type="button" data-add="${k}">+ ${t.name}</button>`).join("")}</div>
     </div>`;
   };
 
-  /* ---------- interaction ---------- */
+  /* ---------- interaction: drag on the main drawing ---------- */
   RC.wireWallEditor = function (root, S, onChange, toast) {
-    const wrap = () => root.querySelector("#wallSvgWrap");
-    const refresh = (full) => {
-      wrap().innerHTML = svg(S);
-      root.querySelector("#wallInfo").innerHTML = info(S);
-      onChange(full);
-    };
+    const stageSvg = () => document.querySelector("#stageView svg");
+    const refresh = (full) => { const el = root.querySelector("#wallInfo"); if (el) el.innerHTML = info(S); onChange(full); };
     let drag = null, raf = 0;
     const toM = (e) => {
-      const el = root.querySelector("#wallSvg"), pt = el.createSVGPoint();
+      const el = stageSvg(), pt = el.createSVGPoint();
       pt.x = e.clientX; pt.y = e.clientY;
-      const p = pt.matrixTransform(el.getScreenCTM().inverse());
-      return p;
+      return pt.matrixTransform(el.getScreenCTM().inverse());
     };
-    root.addEventListener("pointerdown", (e) => {
-      const t = e.target.closest("[data-op]");
-      if (!t || !root.querySelector("#wallSvg").contains(t)) return;
+    const hit = (e) => { const t = e.target.closest && e.target.closest("[data-op]"); const sv = stageSvg(); return t && sv && sv.contains(t) ? t : null; };
+    // iOS Safari ignores touch-action on SVG, so stop the page scrolling when a drag starts on an opening.
+    document.addEventListener("touchstart", (e) => { if (hit(e)) e.preventDefault(); }, { passive: false });
+    document.addEventListener("pointerdown", (e) => {
+      const t = hit(e);
+      if (!t) { return; }
       const i = +t.dataset.op;
+      if (!S.openings[i]) return;
       e.preventDefault();
+      const p = toM(e), k = parseFloat(stageSvg().dataset.k) || 60;
+      drag = { i, h: t.dataset.h, p0: p, o0: { ...S.openings[i] }, k, id: e.pointerId, moved: false };
       if (S.sel !== i) { S.sel = i; refresh(); }
-      const p = toM(e), g = geom(S, S.openings[i].wall);
-      drag = { i, h: t.dataset.h, p0: p, o0: { ...S.openings[i] }, k: g.k, id: e.pointerId };
     });
     window.addEventListener("pointermove", (e) => {
       if (!drag || e.pointerId !== drag.id) return;
@@ -204,8 +202,8 @@
     const end = (e) => { if (drag && e.pointerId === drag.id) { drag = null; refresh(); } };
     window.addEventListener("pointerup", end);
     window.addEventListener("pointercancel", end);
-    root.addEventListener("keydown", (e) => {
-      const t = e.target.closest("g[data-op]");
+    document.addEventListener("keydown", (e) => {
+      const t = hit(e);
       if (!t) return;
       const i = +t.dataset.op, o = S.openings[i], step = e.shiftKey ? 0.25 : SNAP;
       const [lo, hi] = bounds(S, i);
@@ -215,7 +213,7 @@
       else if (e.key === "Enter" || e.key === " ") { S.sel = i; }
       else return;
       e.preventDefault(); S.sel = i; refresh();
-      const again = root.querySelector(`g[data-op="${i}"]`); if (again) again.focus();
+      const again = document.querySelector(`#stageView [data-op="${i}"][data-h="move"]`); if (again) again.focus();
     });
     root.addEventListener("click", (e) => {
       const b = e.target.closest("button");

@@ -601,3 +601,9 @@ img.range-art { display: block; width: 100%; height: auto; pointer-events: none;
 .wall-sel span { font-size: 13.5px; color: var(--stone); }
 .wall-sel .back-link { color: #9b3d2a; }
 .add-row button { text-transform: none; letter-spacing: .02em; font-size: 13px; }
+.stage-view svg.editing .op-hit { cursor: grab; outline: none; }
+.stage-view svg.editing .op-hit:active { cursor: grabbing; }
+.stage-view svg.editing .hdl { fill: #fff; stroke: #a8714a; stroke-width: 3; cursor: ew-resize; }
+.stage-view svg.editing .hdl.ns { cursor: ns-resize; }
+.stage-view svg.editing .op-lbl { pointer-events: none; }
+.stage-view svg.editing { user-select: none; -webkit-user-select: none; }
