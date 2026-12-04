@@ -20,7 +20,7 @@
     const t = T[o.type], dh = RC.doorHead(S.h), top = RC.windowTop(S.h);
     if (t.door || t.full) { o.y = 0; o.h = dh; }
     else if (t.top) { o.h = Math.min(Math.max(o.h, t.minH), 0.8); o.y = Math.min(Math.max(o.y, 0.15), top - o.h); }
-    else { o.h = Math.min(Math.max(o.h, t.minH), top - 0.15); o.y = Math.min(Math.max(o.y, 0.15), top - o.h); }
+    else { o.h = Math.min(Math.max(o.h, t.minH), top); o.y = Math.min(Math.max(o.y, 0), top - o.h); }
     o.y = r2(o.y); o.h = r2(o.h);
     return o;
   }
@@ -148,7 +148,7 @@
       <div class="paint-tabs wall-tabs">${Object.entries(WALLS).map(([k, n]) => `<button type="button" data-wall="${k}" class="${k === wall ? "active" : ""}" aria-pressed="${k === wall}">${n}${count(k) ? ` (${count(k)})` : ""}</button>`).join("")}</div>
       <div id="wallInfo">${info(S)}</div>
       <div class="subhead">Add to the ${WALLS[wall].toLowerCase()} wall</div>
-      <div class="paint-tabs add-row">${Object.entries(T).map(([k, t]) => `<button type="button" data-add="${k}">+ ${t.name}</button>`).join("")}</div>
+      <div class="paint-tabs add-row">${Object.entries(T).filter(([, t]) => !t.hidden).map(([k, t]) => `<button type="button" data-add="${k}">+ ${t.name}</button>`).join("")}</div>
     </div>`;
   };
 
@@ -184,7 +184,7 @@
       const top = RC.windowTop(S.h);
       if (drag.h === "move") {
         o.x = Math.min(Math.max(snap(o0.x + dx), lo), hi - o.w);
-        if (!t.door && !t.full) o.y = Math.min(Math.max(snap(o0.y + dy), 0.15), top - o.h);
+        if (!t.door && !t.full) o.y = Math.min(Math.max(snap(o0.y + dy), t.top ? 0.15 : 0), top - o.h);
       } else if (drag.h === "l") {
         const nx = Math.min(Math.max(snap(o0.x + dx), lo, o0.x + o0.w - t.max), o0.x + o0.w - t.min);
         o.w = o0.x + o0.w - nx; o.x = nx;
@@ -193,7 +193,7 @@
       } else if (drag.h === "t") {
         o.h = Math.min(Math.max(snap(o0.h + dy), t.minH), top - o0.y, t.top ? 0.8 : 9);
       } else if (drag.h === "b") {
-        const ny = Math.min(Math.max(snap(o0.y + dy), 0.15), o0.y + o0.h - t.minH);
+        const ny = Math.min(Math.max(snap(o0.y + dy), t.top ? 0.15 : 0), o0.y + o0.h - t.minH);
         o.h = o0.y + o0.h - ny; o.y = ny;
       }
       ["x", "w", "y", "h"].forEach((k) => { o[k] = r2(o[k]); });

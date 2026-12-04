@@ -300,17 +300,25 @@
     const v = STEPS[cur] && STEPS[cur].id === "openings" ? (S.wallTab || "front") : "front";
     const el = document.getElementById("stageView"), html = RC.renderRoom(viewState(v));
     if (spinning) { spinning.html = html; return; }
-    const old = el.querySelector("svg .room");
-    if (v === shownView || reduceMotion || !old || !old.animate) { el.innerHTML = html; shownView = v; return; }
-    // A turntable-style turn: the room narrows as it swings away, then the next side swings in.
-    const delta = (ORDER.indexOf(v) - ORDER.indexOf(shownView) + 4) % 4, sgn = delta === 3 ? 1 : -1, turns = delta === 2 ? 1.6 : 1;
+    const room = el.querySelector("svg .room");
+    if (v === shownView || reduceMotion || !room) { el.innerHTML = html; shownView = v; return; }
+    // Turn the room round the shortest way, then swap in the detailed drawing.
+    const ANG = { front: 0, right: -90, back: -180, left: 90 };
+    let a0 = ANG[shownView], delta = ANG[v] - a0;
+    while (delta > 180) delta -= 360;
+    while (delta <= -180) delta += 360;
+    const swapFrom = shownView === "right" || shownView === "left", swapTo = v === "right" || v === "left";
+    const cy0 = RC.turnCentreY(swapFrom ? S.w : S.d), cy1 = RC.turnCentreY(swapTo ? S.w : S.d);
     shownView = v; spinning = { html };
-    const out = old.animate([{ transform: "none", opacity: 1 }, { transform: `translateX(${sgn * 60}px) scaleX(0.04) skewY(${sgn * 6}deg)`, opacity: 0.85 }], { duration: 230 * turns, easing: "ease-in" });
-    out.onfinish = () => {
-      el.innerHTML = spinning.html; spinning = null;
-      const nu = el.querySelector("svg .room");
-      if (nu) nu.animate([{ transform: `translateX(${-sgn * 60}px) scaleX(0.04) skewY(${-sgn * 6}deg)`, opacity: 0.85 }, { transform: "none", opacity: 1 }], { duration: 300 * turns, easing: "ease-out" });
+    const dur = 420 + Math.abs(delta) * 3.2, t0 = performance.now();
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const frame = (now) => {
+      const t = Math.min(1, (now - t0) / dur), e = ease(t);
+      room.innerHTML = RC.turnFrame(S, a0 + delta * e, cy0 + (cy1 - cy0) * e);
+      if (t < 1) requestAnimationFrame(frame);
+      else { el.innerHTML = spinning.html; spinning = null; }
     };
+    requestAnimationFrame(frame);
   }
 
   function renderStage() {

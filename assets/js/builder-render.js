@@ -31,9 +31,9 @@
     french:  { name: "French doors",    door: true, w: 1.6, min: 1.2, max: 2.0 },
     sliding: { name: "Sliding doors",   door: true, w: 2.4, min: 1.6, max: 6.0 },
     bifold:  { name: "Bi-fold doors",   door: true, w: 2.7, min: 1.8, max: 6.0 },
-    window:  { name: "Window",          w: 0.9, h: 1.1, min: 0.4, max: 3.0, minH: 0.4, sill: 0.9 },
-    panel:   { name: "Full-height glass", w: 0.6, min: 0.3, max: 4.0, full: true },
-    strip:   { name: "Strip window",    w: 1.8, h: 0.35, min: 0.6, max: 5.0, minH: 0.25, top: true }
+    window:  { name: "Window",          w: 0.9, h: 1.1, min: 0.3, max: 5.0, minH: 0.25, sill: 0.9 },
+    panel:   { name: "Full-height glass", w: 0.6, min: 0.3, max: 4.0, full: true, hidden: true },
+    strip:   { name: "Strip window",    w: 1.8, h: 0.35, min: 0.6, max: 5.0, minH: 0.25, top: true, hidden: true }
   };
   // Split one opening into the glass panes that are drawn.
   RC.openingPanes = function (o) {
@@ -173,6 +173,50 @@ ${rot("clad-millboard", boards([mb, shade(mb, 0.06), shade(mb, -0.05), shade(mb,
     saltblue: { name: "Salt Blue",    hex: "#6f8590" },
     sage:     { name: "Sage Green",   hex: "#7d8a72" }
   };
+  /* ---------- turning animation ----------
+     A simple solid model of the room, drawn with the same oblique projection
+     as renderRoom, so the room can be turned smoothly to face any wall.
+     phi is the turn in degrees (0 = front facing, -90 = right side facing). */
+  RC.SCALE = Math.min(820 / (8 + 6 * 0.42), 390 / (3.5 + 0.3 + 6 * 0.24));
+  RC.turnCentreY = (d) => 515 - 0.24 * d * RC.SCALE / 2;
+  const BASE = { cedar: "#b37a48", larch: "#c29c64", reclaimed: "#8c7b68", charred: "#1d1c1b" };
+  RC.turnFrame = function (s, phi, cy) {
+    const sc = RC.SCALE, w = s.w, d = s.d, h = s.h, cx = 1000 / 2 + 10;
+    const paint = s.colour === "custom" ? (s.customHex || "#6a7f8c") : (RC.PAINTS[s.colour] || RC.PAINTS.forest).hex;
+    const base = s.exterior === "millboard" ? (RC.MILLBOARD[s.mb] || RC.MILLBOARD.golden).hex
+      : s.exterior === "shiplap" ? (s.shipFinish === "painted" ? paint : "#c9a272") : BASE[s.exterior] || "#c9a272";
+    const frame = FRAMES[s.frame] || FRAMES.anthracite;
+    const a = phi * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
+    const rot = (x, z) => { const X = x - w / 2, Z = z - d / 2; return [X * ca - Z * sa, X * sa + Z * ca]; };
+    const P = (x, y, z) => { const [X, Z] = rot(x, z); return `${(cx + (X + 0.42 * Z) * sc).toFixed(1)},${(cy - (y + 0.24 * Z) * sc).toFixed(1)}`; };
+    const poly = (pts, fill, extra = "") => `<polygon points="${pts.join(" ")}" fill="${fill}"${extra}/>`;
+    // wall k: start corner, direction along the wall (left to right seen from outside), outward normal
+    const WALLS = { front: [[0, 0], [1, 0], [0, -1], w], right: [[w, 0], [0, 1], [1, 0], d], back: [[w, d], [-1, 0], [0, 1], w], left: [[0, d], [0, -1], [-1, 0], d] };
+    const plinth = 0.12, fasc = 0.22, L = [-0.55, -0.83];
+    let o = "";
+    Object.entries(WALLS).forEach(([k, [[sx, sz], [ux, uz], [nx, nz], len]]) => {
+      const [NX, NZ] = [nx * ca - nz * sa, nx * sa + nz * ca];
+      if (NX * -0.42 + NZ * 1 >= -0.001) return;                    // facing away from us
+      const at = (t, y) => P(sx + ux * t, y, sz + uz * t);
+      const lit = 0.78 + 0.3 * (NX * L[0] + NZ * L[1]);
+      o += poly([at(0, 0), at(len, 0), at(len, h), at(0, h)], shade(base, lit - 1));
+      // boards
+      let lines = "";
+      if (s.boardDir === "vertical") for (let t = 0.15; t < len; t += 0.15) lines += `M${at(t, plinth)}L${at(t, h - fasc)}`;
+      else for (let y = plinth + 0.16; y < h - fasc; y += 0.16) lines += `M${at(0, y)}L${at(len, y)}`;
+      o += `<path d="${lines}" stroke="${shade(base, lit - 1.35)}" stroke-width="1" opacity=".45" fill="none"/>`;
+      o += poly([at(0, 0), at(len, 0), at(len, plinth), at(0, plinth)], "#2b2c2e");
+      o += poly([at(0, h - fasc), at(len, h - fasc), at(len, h), at(0, h)], shade("#2e2f31", lit - 1));
+      (s.openings || []).filter((op) => op.wall === k).forEach((op) => {
+        const y0 = plinth + op.y, y1 = y0 + op.h;
+        o += poly([at(op.x, y0), at(op.x + op.w, y0), at(op.x + op.w, y1), at(op.x, y1)], shade("#a9b6b8", lit - 1), ` stroke="${frame}" stroke-width="3" stroke-linejoin="round"`);
+        RC.openingPanes(op).slice(1).forEach((p) => { o += `<path d="M${at(p.x, y0)}L${at(p.x, y1)}" stroke="${frame}" stroke-width="2.5"/>`; });
+      });
+    });
+    o += poly([P(0, h, 0), P(w, h, 0), P(w, h, d), P(0, h, d)], "#4a4b4d");
+    return o;
+  };
+
   RC.renderRoom = function (s) {
     const paint = s.colour === "custom" ? (s.customHex || "#6a7f8c") : (RC.PAINTS[s.colour] || RC.PAINTS.forest).hex;
     const VW = 1000, VH = 620;
