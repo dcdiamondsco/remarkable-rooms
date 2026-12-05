@@ -98,11 +98,11 @@
     const x = span(p, .64, .8);         // hand over to the live drawing
     const zf = lerp(1 + p * .06, 1, m);
     photo.style.opacity = 1 - span(p, .22, .42);
-    photo.style.filter = `grayscale(${g}) brightness(${1 - g * .45})`;
+    photo.style.filter = "none";   // the photo keeps its own colours
     photo.style.transform = `scale(${1 + p * .06})`;
     svg.style.transform = `scale(${zf})`;
     svg.style.opacity = 1 - x;
-    shade.style.opacity = g;
+    shade.style.opacity = 0;
     hint.style.opacity = 1 - span(p, 0, .08);
     veil.style.opacity = 1 - span(p, .02, .2);
     // options panel: waits in place and fades in as the drawing settles
