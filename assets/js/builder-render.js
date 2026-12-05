@@ -242,7 +242,8 @@ ${rot("clad-millboard", boards([mb, shade(mb, 0.06), shade(mb, -0.05), shade(mb,
     const ship = s.shipFinish === "painted" ? paint : "#c9a272";
     const frame = FRAMES[s.frame] || FRAMES.anthracite;
 
-    let o = `<svg viewBox="0 0 ${VW} ${VH}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Concept view of your garden room" data-k="${sc}"${s.editing ? ' class="editing"' : ""}>`;
+    // line mode crops the margins so the room reads larger; the largest room (8m × 6m × 3.5m) still fits
+    let o = `<svg viewBox="${LINE ? "90 70 820 510" : `0 0 ${VW} ${VH}`}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Concept view of your garden room" data-k="${sc}"${s.editing ? ' class="editing"' : ""}>`;
     o += defs(paint, mb, ship);
 
     /* sky, distant range, trees, lawn */

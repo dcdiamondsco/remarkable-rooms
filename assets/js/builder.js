@@ -360,7 +360,7 @@
     maxReached = Math.max(maxReached, cur);
     renderStep();
     const panel = document.querySelector(".panel");
-    if (window.innerWidth <= 1000) window.scrollTo({ top: panel.offsetTop - 64 - document.querySelector(".stage").offsetHeight + 10, behavior: "smooth" });
+    if (window.innerWidth <= 1000) window.scrollTo({ top: panel.getBoundingClientRect().top + window.scrollY - 64 - document.querySelector(".stage").offsetHeight + 10, behavior: "smooth" });
     else window.scrollTo({ top: document.querySelector(".builder").getBoundingClientRect().top + window.scrollY, behavior: "smooth" });
   }
 
