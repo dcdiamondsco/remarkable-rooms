@@ -20,7 +20,7 @@
   const FLOORS = { oak: "#c79c6c", engineered: "#9c7552", tile: "#cbc4b8", rubber: "#2e2f30" };
   /* Line-art mode (design page): white lines on charcoal until real finishes are chosen */
   // line mode: a plain room in the home page photo's colours (cedar walls, charcoal roof edge), outlined in white
-  const LN = { fill: "#d08b50", roof: "#3a3b36", stroke: "#f3efe8", dim: "#cfc8bd" };
+  const LN = { fill: "#db9456", side: "#4c320e", roof: "#494b3f", stroke: "#f3efe8", dim: "#cfc8bd" };   // sampled from the photo
   const FRAMES = { anthracite: "#3a3d40", black: "#1f2122", white: "#f1ede4", bronze: "#5b4636" };
 
   /* ---------- doors and windows (metres) ----------
@@ -283,7 +283,7 @@ ${rot("clad-millboard", boards([mb, shade(mb, 0.06), shade(mb, -0.05), shade(mb,
     const sx0 = LINE ? -dx : 0;
     o += `<g transform="matrix(1 ${LINE ? -skew : skew} 0 1 ${LINE ? x0 : x1} 0)">
         <rect x="${sx0}" y="${top}" width="${dx}" height="${Hh}" fill="${clad}"/>
-        <rect x="${sx0}" y="${top}" width="${dx}" height="${Hh}" fill="#000" opacity="${LINE && !ext ? ".55" : ".22"}"/>
+        <rect x="${sx0}" y="${top}" width="${dx}" height="${Hh}" fill="${LINE && !ext ? LN.side : "#000"}" opacity="${LINE && !ext ? "1" : ".22"}"/>
         <rect x="${sx0}" y="${yb - plinth}" width="${dx}" height="${plinth}" fill="${LINE ? LN.roof : "#2a2b2c"}"/>
         ${side.map((p) => { const X = sx0 + p.x * kx, Wd = p.w * kx, Y = yb - plinth - (p.y + p.h) * sc, Hp = p.h * sc, f = Math.max(2, 4 * kx / sc * 1.4);
           return `<rect x="${X}" y="${Y}" width="${Wd}" height="${Hp}" fill="${frame}"/><rect x="${X + f}" y="${Y + 4}" width="${Wd - f * 2}" height="${Hp - 8}" fill="#6f7d80" opacity=".75"/><path d="M${X + Wd * 0.2} ${Y + 4}l${Wd * 0.25} 0l${-Wd * 0.35} ${Hp * 0.6}l${-Wd * 0.1} 0z" fill="#fff" opacity=".14"/>${p.handle ? `<rect x="${X + Wd - f - 3}" y="${Y + Hp * 0.5}" width="2" height="14" fill="#9a9a9a"/>` : ""}`; }).join("")}

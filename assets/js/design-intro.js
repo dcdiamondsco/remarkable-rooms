@@ -48,6 +48,16 @@
   /* ---------- svg ---------- */
   const svg = canvas.querySelector(".dintro-lines");
   const NS = "http://www.w3.org/2000/svg";
+  // solid faces in the photo's own colours (the same as the live drawing's), so the photo fades into them
+  const FILLS = [
+    { c: "#4c320e", p: [[125, 335], [W0, 256], [W0, 732], [125, 700]], e: () => [[T.x0 - T.dx, T.top - T.dy], [T.x0, T.top], [T.x0, T.yb], [T.x0 - T.dx, T.yb - T.dy]] },
+    { c: "#db9456", p: [[W0, 256], [W1, 318], [W1, 722], [W0, 732]], e: () => [[T.x0, T.top], [T.x1, T.top], [T.x1, T.yb], [T.x0, T.yb]] },
+    { c: "#494b3f", p: G[1].p, e: G[1].e },
+    { c: "#494b3f", p: G[0].p, e: G[0].e }
+  ];
+  const gFill = document.createElementNS(NS, "g");
+  svg.appendChild(gFill);
+  FILLS.forEach((f) => { f.el = document.createElementNS(NS, "path"); f.el.style.fill = f.c; f.el.style.stroke = "none"; f.el.style.strokeDasharray = "none"; gFill.appendChild(f.el); });
   const gLines = document.createElementNS(NS, "g");
   svg.appendChild(gLines);
   G.forEach((g, i) => {
@@ -94,14 +104,15 @@
   const draw = (p) => {
     const d = span(p, .03, .3);          // lines draw over the photo
     const g = span(p, .06, .35);          // photo dims and greys
-    const m = ease(span(p, .3, .62));   // straightens into the front view, on the live drawing
-    const x = span(p, .5, .66);        // hand over to the live drawing
+    const m = ease(span(p, .34, .64));   // straightens into the front view, on the live drawing
+    const x = span(p, .64, .72);        // hand over to the live drawing
     const zf = lerp(1 + p * .06, 1, m);
-    photo.style.opacity = 1 - span(p, .26, .5);
+    const fo = span(p, .18, .34);       // the photo fades into the coloured faces, in place
+    photo.style.opacity = 1 - fo;
     photo.style.filter = "none";   // the photo keeps its own colours
     photo.style.transform = `scale(${1 + p * .06})`;
     svg.style.transform = `scale(${zf})`;
-    svg.style.opacity = 1 - x;
+    svg.style.opacity = x >= 1 ? 0 : 1;   // the live drawing fades in on top of its identical twin, so nothing dips
     shade.style.opacity = 0;
     hint.style.opacity = 1 - span(p, 0, .08);
     veil.style.opacity = 1 - span(p, .02, .2);
@@ -113,13 +124,18 @@
     panel.style.pointerEvents = o > .5 ? "auto" : "none";
     stage.style.opacity = x;
     stage.style.pointerEvents = x > .5 ? "auto" : "none";
+    FILLS.forEach((f) => {
+      const e = f.e();
+      f.el.setAttribute("d", "M" + f.p.map((pt, j) => lerp(pt[0], e[j][0], m).toFixed(1) + " " + lerp(pt[1], e[j][1], m).toFixed(1)).join("L") + "Z");
+      f.el.style.opacity = fo;
+    });
     G.forEach((g) => {
       const e = g.e();
       const pts = g.p.map((pt, j) => [lerp(pt[0], e[j][0], m), lerp(pt[1], e[j][1], m)]);
       g.el.setAttribute("d", "M" + pts.map((q) => q[0].toFixed(1) + " " + q[1].toFixed(1)).join("L") + (g.z ? "Z" : ""));
       const dp = clamp((d - (g.i / N) * .55) / .45);
       g.el.style.strokeDashoffset = (1 - dp).toFixed(3);
-      g.el.style.opacity = g.side ? 1 - m : g.fade ? 1 - span(p, .45, .62) : 1;
+      g.el.style.opacity = g.side ? 1 - m : g.fade ? 1 - span(p, .2, .36) : 1;
     });
     lights.forEach((pt, j) => {
       lightEls[j].setAttribute("cx", lerp(pt[0], ex(pt[0]), m).toFixed(1));
