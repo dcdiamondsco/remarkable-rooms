@@ -62,7 +62,7 @@
         <stop offset=".5" stop-color="#ffffff" stop-opacity=".22"/><stop offset="1" stop-color="#ffffff" stop-opacity=".06"/>
       </linearGradient>
       <radialGradient id="shadow"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-      ${RC.lineMode ? `<pattern id="clad-plain" width="400" height="16" patternUnits="userSpaceOnUse"><rect width="400" height="16" fill="${LN.fill}"/><rect y="15.2" width="400" height=".8" fill="#fff" opacity=".42"/></pattern>` : ""}<pattern id="clad-plain${RC.lineMode ? "-old" : ""}" width="400" height="16" patternUnits="userSpaceOnUse"><rect width="400" height="16" fill="#c9a272"/><rect y="15" width="400" height="1" fill="#8f6a42" opacity=".55"/><path d="M20 6h90M150 10h70M260 5h110" stroke="#b48b5b" stroke-width=".7" opacity=".5"/></pattern>
+      ${RC.lineMode ? `<pattern id="clad-plain" width="400" height="16" patternUnits="userSpaceOnUse"><rect width="400" height="16" fill="${LN.fill}"/></pattern>` : ""}<pattern id="clad-plain${RC.lineMode ? "-old" : ""}" width="400" height="16" patternUnits="userSpaceOnUse"><rect width="400" height="16" fill="#c9a272"/><rect y="15" width="400" height="1" fill="#8f6a42" opacity=".55"/><path d="M20 6h90M150 10h70M260 5h110" stroke="#b48b5b" stroke-width=".7" opacity=".5"/></pattern>
       ${rot("clad-cedar", boards(["#b9824f", "#a8703f", "#c48e5a", "#9f683b", "#b37a48", "#c99760"], 11, "#5a3a20") + `<path d="M3 40c2 30-1 60 1 90M25 120c-2 40 2 80 0 120M47 20c2 50-1 90 1 140M58 210c-1 50 2 90 0 150" stroke="#7a4a26" stroke-width=".6" opacity=".35" fill="none"/>`, 66, 400)}
       ${rot("clad-larch", boards(["#c9a46e", "#b8925c", "#d4b07a", "#ae8650", "#c29c64", "#d8b884"], 11, "#7a5a32") + `<path d="M6 30c2 40-1 70 1 100M29 150c-2 40 2 70 0 110M50 40c2 40-1 80 1 120" stroke="#8a6a3c" stroke-width=".6" opacity=".35" fill="none"/>`, 66, 400)}
       ${rot("clad-reclaimed", [[0, 0, 180, "#8c7b68"], [180, 0, 140, "#6f6255"], [320, 0, 184, "#9a8a75"], [0, 17, 120, "#7a6a59"], [120, 17, 240, "#a39280"], [360, 17, 144, "#685b4f"], [0, 34, 220, "#958470"], [220, 34, 160, "#75685a"], [380, 34, 124, "#a08d78"], [0, 51, 150, "#6b5e52"], [150, 51, 190, "#8f7f6b"], [340, 51, 164, "#7d6e5e"]]
@@ -210,7 +210,7 @@ ${rot("clad-millboard", boards([mb, shade(mb, 0.06), shade(mb, -0.05), shade(mb,
       let lines = "";
       if (s.boardDir === "vertical") for (let t = 0.15; t < len; t += 0.15) lines += `M${at(t, plinth)}L${at(t, h - fasc)}`;
       else for (let y = plinth + 0.16; y < h - fasc; y += 0.16) lines += `M${at(0, y)}L${at(len, y)}`;
-      o += `<path d="${lines}" stroke="${bare ? "#fff" : shade(base, lit - 1.35)}" stroke-width="1" opacity="${bare ? ".42" : ".45"}" fill="none"/>`;
+      if (!bare) o += `<path d="${lines}" stroke="${shade(base, lit - 1.35)}" stroke-width="1" opacity=".45" fill="none"/>`;
       o += poly([at(0, 0), at(len, 0), at(len, plinth), at(0, plinth)], LINE ? LN.roof : "#2b2c2e", ol);
       o += poly([at(0, h - fasc), at(len, h - fasc), at(len, h), at(0, h)], LINE ? LN.roof : shade("#2e2f31", lit - 1), ol);
       (s.openings || []).filter((op) => op.wall === k).forEach((op) => {

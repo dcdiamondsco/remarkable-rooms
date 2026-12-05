@@ -42,20 +42,8 @@
   add([[510, 283], [1102, 320], [1102, 734], [510, 744]], () => [[ex(510), ey(.06)], [ex(1102), ey(.06)], [ex(1102), T.yb], [ex(510), T.yb]], { z: 1, k: "strong", fade: 1 });
   add([[830, 302], [830, 739]], () => [[(ex(510) + ex(1102)) / 2, ey(.06)], [(ex(510) + ex(1102)) / 2, T.yb]], { fade: 1 });
   add([[1215, 327], [1290, 331], [1292, 697], [1215, 700]], () => [[ex(1215), ey(.07)], [ex(1290), ey(.07)], [ex(1290), ey(.9)], [ex(1215), ey(.9)]], { z: 1, fade: 1 });
-  // cladding boards: broken around the openings on the photo, joined up on the blank room
-  const boards = 15;
-  const runs = [[W0 + 4, 506], [1106, 1211], [1294, W1 - 4]];
-  for (let i = 1; i < boards; i++) {
-    const t = i / boards;
-    runs.forEach(([a, b], j) => {
-      const pa = [a, lerp(frontTop(a), frontBot(a), t)], pb = [b, lerp(frontTop(b), frontBot(b), t)];
-      const e = j === 0 ? () => [[T.x0, ey(t)], [T.x1, ey(t)]] : () => [[T.x1, ey(t)], [T.x1, ey(t)]];
-      add([pa, pb], e, { k: "fine" });
-    });
-    add([[129, lerp(sideTop(129), sideBot(129), t)], [W0 - 4, lerp(sideTop(W0 - 4), sideBot(W0 - 4), t)]], () => [[T.x0 - T.dx, ey(t) - T.dy], [T.x0, ey(t)]], { k: "fine" });
-  }
   add([[612, 762], [700, 885], [1536, 812]], () => [[T.x0, T.yb], [T.x0, T.yb], [T.x1, T.yb]], { k: "fine", side: 1 });
-  const lights = [[598, 266], [760, 276], [935, 288], [1078, 297], [1268, 309]];
+  const lights = []; // outlines only
 
   /* ---------- svg ---------- */
   const svg = canvas.querySelector(".dintro-lines");
