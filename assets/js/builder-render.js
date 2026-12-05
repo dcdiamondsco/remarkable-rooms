@@ -252,7 +252,6 @@ ${rot("clad-millboard", boards([mb, shade(mb, 0.06), shade(mb, -0.05), shade(mb,
 
     /* sky, distant range, trees, lawn */
     if (LINE) {
-      o += `<image href="assets/img/range-white.png" x="300" y="74" width="400" height="97" opacity=".32" preserveAspectRatio="xMidYMax meet"/>`;
       o += `<path d="M20 ${yb}H${VW - 20}" stroke="${LN.stroke}" stroke-width="1" opacity=".55"/>`;
     } else {
     o += `<rect width="${VW}" height="${VH}" fill="url(#sky)"/>`;
@@ -366,7 +365,7 @@ ${rot("clad-millboard", boards([mb, shade(mb, 0.06), shade(mb, -0.05), shade(mb,
       <path d="M${x0} ${dimY}H${x1}M${x0} ${dimY - 6}V${dimY + 6}M${x1} ${dimY - 6}V${dimY + 6}"/>
       <text x="${x0 + W / 2}" y="${dimY - 8}" text-anchor="middle" stroke="none">${w.toFixed(1)} M ${(s.dimLabels || ["WIDE"])[0]}</text>
       <path d="${LINE ? `M${x0 - 14} ${dimY - 4}L${x0 - 14 - dx} ${dimY - 4 - dy}` : `M${x1 + 14} ${dimY - 4}L${x1 + 14 + dx} ${dimY - 4 - dy}`}"/>
-      <text x="${LINE ? x0 - 22 - dx / 2 : x1 + 22 + dx / 2}" y="${dimY - 10 - dy / 2}" stroke="none"${LINE ? ' text-anchor="end"' : ""}>${d.toFixed(1)} M ${(s.dimLabels || [0, "DEEP"])[1]}</text>
+      <text x="${LINE ? x0 - 30 - dx / 2 : x1 + 22 + dx / 2}" y="${LINE ? dimY - 14 - dy / 2 : dimY - 10 - dy / 2}" stroke="none"${LINE ? ' text-anchor="end"' : ""}>${d.toFixed(1)} M ${(s.dimLabels || [0, "DEEP"])[1]}</text>
       <path d="M${hx} ${top - fasc}V${yb}M${hx - 6} ${top - fasc}H${hx + 6}M${hx - 6} ${yb}H${hx + 6}"/>
       <text x="${LINE ? hx + 16 : hx - 10}" y="${(top - fasc + yb) / 2}" text-anchor="middle" stroke="none" transform="rotate(-90 ${LINE ? hx + 16 : hx - 10} ${(top - fasc + yb) / 2})">${h.toFixed(2)} M HIGH</text>
     </g>`;
