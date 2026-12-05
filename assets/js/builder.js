@@ -66,7 +66,7 @@
 
   /* ---------- state ---------- */
   // Starts plain: no cladding, doors or windows until the client picks them.
-  const DEFAULT = { w: 4, d: 3, h: 2.5, exterior: null, boardDir: "horizontal", mb: "golden", shipFinish: "natural", colour: "forest", frame: "anthracite",
+  const DEFAULT = { w: 5, d: 4, h: 2.8, exterior: null, boardDir: "horizontal", mb: "golden", shipFinish: "natural", colour: "forest", frame: "anthracite",
     openings: [], wallTab: "front", sel: -1, use: null, flooring: "engineered", budget: null,
     customHex: "#6a7f8c", hue: 205, shade: 48, paintNote: "", paintTab: "signature" };
   const OT = RC.OPENING_TYPES;
@@ -76,7 +76,7 @@
     .map((a) => ({ wall: WALL_KEYS[a[0]], type: a[1], x: +a[2] || 0, w: +a[3] || OT[a[1]].w, y: +a[4] || 0, h: +a[5] || 1 })).slice(0, 30);
   const hasDoor = () => S.openings.some((o) => OT[o.type].door);
   let S = { ...DEFAULT };
-  const KEY = "rc-design-v2";
+  const KEY = "rc-design-v3";
   const clampNum = (v, [lo, hi, st]) => { const n = parseFloat(v); if (isNaN(n)) return null; return +(Math.round(Math.min(hi, Math.max(lo, n)) / st) * st).toFixed(2); };
   const encode = () => new URLSearchParams({ w: S.w, d: S.d, h: S.h, e: S.exterior || "", bd: S.boardDir, mb: S.mb, sf: S.shipFinish, c: S.colour, fr: S.frame,
     o: encodeOpenings(), u: S.use || "", f: S.flooring, b: S.budget || "", ch: S.customHex || "", pn: S.paintNote || "" }).toString();
@@ -290,7 +290,8 @@
   const ORDER = ["front", "right", "back", "left"];
   const viewState = (v) => {
     const editing = STEPS[cur] && STEPS[cur].id === "openings";
-    const i = ORDER.indexOf(v), side = ORDER[(i + 1) % 4], map = { [v]: "front", [side]: "right" }, swap = v === "right" || v === "left";
+    // the side wall shown beside the front: the left one in the black and white drawing, else the right
+    const i = ORDER.indexOf(v), side = ORDER[(i + (RC.lineMode ? 3 : 1)) % 4], map = { [v]: "front", [side]: "right" }, swap = v === "right" || v === "left";
     return { ...S, editing, w: swap ? S.d : S.w, d: swap ? S.w : S.d, dimLabels: swap ? ["DEEP", "WIDE"] : null,
       openings: S.openings.map((o, idx) => ({ ...o, idx })).filter((o) => map[o.wall]).map((o) => ({ ...o, wall: map[o.wall] })) };
   };
@@ -308,7 +309,7 @@
     while (delta > 180) delta -= 360;
     while (delta <= -180) delta += 360;
     const swapFrom = shownView === "right" || shownView === "left", swapTo = v === "right" || v === "left";
-    const cy0 = RC.turnCentreY(swapFrom ? S.w : S.d), cy1 = RC.turnCentreY(swapTo ? S.w : S.d);
+    const cy0 = RC.turnCentreY(swapFrom ? S.w : S.d, S), cy1 = RC.turnCentreY(swapTo ? S.w : S.d, S);
     shownView = v; spinning = { html };
     const dur = 420 + Math.abs(delta) * 3.2, t0 = performance.now();
     const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -338,7 +339,7 @@
     const st = STEPS[cur];
     navEl.innerHTML = STEPS.map((x, i) => `<button type="button" title="${x.nav}" aria-label="Step ${i + 1}: ${x.nav}" class="${i < cur ? "done" : ""}${i === cur ? " current" : ""}" data-goto="${i}" ${i > maxReached ? "disabled" : ""}></button>`).join("");
     const isLast = cur === STEPS.length - 1;
-    stepsEl.innerHTML = `<div class="step active">
+    stepsEl.innerHTML = `<div class="step active" data-step="${st.id}">
       <div class="step-count">Step ${cur + 1} of ${STEPS.length} · ${st.nav}</div>
       <h2>${st.title}</h2>
       <p class="intro">${st.intro}</p>
@@ -360,8 +361,8 @@
     maxReached = Math.max(maxReached, cur);
     renderStep();
     const panel = document.querySelector(".panel");
-    if (window.innerWidth <= 1000) window.scrollTo({ top: panel.offsetTop - 64 - document.querySelector(".stage").offsetHeight + 10, behavior: "smooth" });
-    else window.scrollTo({ top: 0, behavior: "smooth" });
+    if (window.innerWidth <= 1000) window.scrollTo({ top: panel.getBoundingClientRect().top + window.scrollY - 64 - document.querySelector(".stage").offsetHeight + 10, behavior: "smooth" });
+    else window.scrollTo({ top: document.querySelector(".builder").getBoundingClientRect().top + window.scrollY, behavior: "smooth" });
   }
 
   function update() { save(); renderStage(); }

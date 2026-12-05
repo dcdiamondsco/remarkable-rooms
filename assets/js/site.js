@@ -136,7 +136,7 @@
       countEl.textContent = "01 / " + String(slides.length).padStart(2, "0");
     }
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduce) {
+    if (!reduce && slides.length > 1) {
       show(0);
       setInterval(() => show(i + 1), DUR);
     }
