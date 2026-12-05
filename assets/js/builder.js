@@ -66,7 +66,7 @@
 
   /* ---------- state ---------- */
   // Starts plain: no cladding, doors or windows until the client picks them.
-  const DEFAULT = { w: 4, d: 3, h: 2.5, exterior: null, boardDir: "horizontal", mb: "golden", shipFinish: "natural", colour: "forest", frame: "anthracite",
+  const DEFAULT = { w: 5, d: 4, h: 2.8, exterior: null, boardDir: "horizontal", mb: "golden", shipFinish: "natural", colour: "forest", frame: "anthracite",
     openings: [], wallTab: "front", sel: -1, use: null, flooring: "engineered", budget: null,
     customHex: "#6a7f8c", hue: 205, shade: 48, paintNote: "", paintTab: "signature" };
   const OT = RC.OPENING_TYPES;
@@ -76,7 +76,7 @@
     .map((a) => ({ wall: WALL_KEYS[a[0]], type: a[1], x: +a[2] || 0, w: +a[3] || OT[a[1]].w, y: +a[4] || 0, h: +a[5] || 1 })).slice(0, 30);
   const hasDoor = () => S.openings.some((o) => OT[o.type].door);
   let S = { ...DEFAULT };
-  const KEY = "rc-design-v2";
+  const KEY = "rc-design-v3";
   const clampNum = (v, [lo, hi, st]) => { const n = parseFloat(v); if (isNaN(n)) return null; return +(Math.round(Math.min(hi, Math.max(lo, n)) / st) * st).toFixed(2); };
   const encode = () => new URLSearchParams({ w: S.w, d: S.d, h: S.h, e: S.exterior || "", bd: S.boardDir, mb: S.mb, sf: S.shipFinish, c: S.colour, fr: S.frame,
     o: encodeOpenings(), u: S.use || "", f: S.flooring, b: S.budget || "", ch: S.customHex || "", pn: S.paintNote || "" }).toString();
