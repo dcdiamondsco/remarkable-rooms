@@ -18,6 +18,8 @@
 
   const ST = { sky: ["#e7e1d6", "#f6f2ea"], lawn: ["#8d9a63", "#6c7b4a"], wall: "#d8c9b2", night: false };
   const FLOORS = { oak: "#c79c6c", engineered: "#9c7552", tile: "#cbc4b8", rubber: "#2e2f30" };
+  /* Line-art mode (design page): white lines on charcoal until real finishes are chosen */
+  const LN = { fill: "#121415", roof: "#0e1011", stroke: "#f3efe8", dim: "#cfc8bd" };
   const FRAMES = { anthracite: "#3a3d40", black: "#1f2122", white: "#f1ede4", bronze: "#5b4636" };
 
   /* ---------- doors and windows (metres) ----------
@@ -60,7 +62,7 @@
         <stop offset=".5" stop-color="#ffffff" stop-opacity=".22"/><stop offset="1" stop-color="#ffffff" stop-opacity=".06"/>
       </linearGradient>
       <radialGradient id="shadow"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-      <pattern id="clad-plain" width="400" height="16" patternUnits="userSpaceOnUse"><rect width="400" height="16" fill="#c9a272"/><rect y="15" width="400" height="1" fill="#8f6a42" opacity=".55"/><path d="M20 6h90M150 10h70M260 5h110" stroke="#b48b5b" stroke-width=".7" opacity=".5"/></pattern>
+      ${RC.lineMode ? `<pattern id="clad-plain" width="400" height="16" patternUnits="userSpaceOnUse"><rect width="400" height="16" fill="${LN.fill}"/><rect y="15.2" width="400" height=".8" fill="#fff" opacity=".42"/></pattern>` : ""}<pattern id="clad-plain${RC.lineMode ? "-old" : ""}" width="400" height="16" patternUnits="userSpaceOnUse"><rect width="400" height="16" fill="#c9a272"/><rect y="15" width="400" height="1" fill="#8f6a42" opacity=".55"/><path d="M20 6h90M150 10h70M260 5h110" stroke="#b48b5b" stroke-width=".7" opacity=".5"/></pattern>
       ${rot("clad-cedar", boards(["#b9824f", "#a8703f", "#c48e5a", "#9f683b", "#b37a48", "#c99760"], 11, "#5a3a20") + `<path d="M3 40c2 30-1 60 1 90M25 120c-2 40 2 80 0 120M47 20c2 50-1 90 1 140M58 210c-1 50 2 90 0 150" stroke="#7a4a26" stroke-width=".6" opacity=".35" fill="none"/>`, 66, 400)}
       ${rot("clad-larch", boards(["#c9a46e", "#b8925c", "#d4b07a", "#ae8650", "#c29c64", "#d8b884"], 11, "#7a5a32") + `<path d="M6 30c2 40-1 70 1 100M29 150c-2 40 2 70 0 110M50 40c2 40-1 80 1 120" stroke="#8a6a3c" stroke-width=".6" opacity=".35" fill="none"/>`, 66, 400)}
       ${rot("clad-reclaimed", [[0, 0, 180, "#8c7b68"], [180, 0, 140, "#6f6255"], [320, 0, 184, "#9a8a75"], [0, 17, 120, "#7a6a59"], [120, 17, 240, "#a39280"], [360, 17, 144, "#685b4f"], [0, 34, 220, "#958470"], [220, 34, 160, "#75685a"], [380, 34, 124, "#a08d78"], [0, 51, 150, "#6b5e52"], [150, 51, 190, "#8f7f6b"], [340, 51, 164, "#7d6e5e"]]
@@ -186,6 +188,8 @@ ${rot("clad-millboard", boards([mb, shade(mb, 0.06), shade(mb, -0.05), shade(mb,
     const base = s.exterior === "millboard" ? (RC.MILLBOARD[s.mb] || RC.MILLBOARD.golden).hex
       : s.exterior === "shiplap" ? (s.shipFinish === "painted" ? paint : "#c9a272") : BASE[s.exterior] || "#c9a272";
     const frame = FRAMES[s.frame] || FRAMES.anthracite;
+    const LINE = !!RC.lineMode, bare = LINE && !s.exterior;
+    const ol = LINE ? ` stroke="${LN.stroke}" stroke-width="1.6" stroke-linejoin="round"` : "";
     const a = phi * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
     const rot = (x, z) => { const X = x - w / 2, Z = z - d / 2; return [X * ca - Z * sa, X * sa + Z * ca]; };
     const P = (x, y, z) => { const [X, Z] = rot(x, z); return `${(cx + (X + 0.42 * Z) * sc).toFixed(1)},${(cy - (y + 0.24 * Z) * sc).toFixed(1)}`; };
@@ -199,25 +203,26 @@ ${rot("clad-millboard", boards([mb, shade(mb, 0.06), shade(mb, -0.05), shade(mb,
       if (NX * -0.42 + NZ * 1 >= -0.001) return;                    // facing away from us
       const at = (t, y) => P(sx + ux * t, y, sz + uz * t);
       const lit = 0.78 + 0.3 * (NX * L[0] + NZ * L[1]);
-      o += poly([at(0, 0), at(len, 0), at(len, h), at(0, h)], shade(base, lit - 1));
+      o += poly([at(0, 0), at(len, 0), at(len, h), at(0, h)], bare ? LN.fill : shade(base, lit - 1), ol);
       // boards
       let lines = "";
       if (s.boardDir === "vertical") for (let t = 0.15; t < len; t += 0.15) lines += `M${at(t, plinth)}L${at(t, h - fasc)}`;
       else for (let y = plinth + 0.16; y < h - fasc; y += 0.16) lines += `M${at(0, y)}L${at(len, y)}`;
-      o += `<path d="${lines}" stroke="${shade(base, lit - 1.35)}" stroke-width="1" opacity=".45" fill="none"/>`;
-      o += poly([at(0, 0), at(len, 0), at(len, plinth), at(0, plinth)], "#2b2c2e");
-      o += poly([at(0, h - fasc), at(len, h - fasc), at(len, h), at(0, h)], shade("#2e2f31", lit - 1));
+      o += `<path d="${lines}" stroke="${bare ? "#fff" : shade(base, lit - 1.35)}" stroke-width="1" opacity="${bare ? ".42" : ".45"}" fill="none"/>`;
+      o += poly([at(0, 0), at(len, 0), at(len, plinth), at(0, plinth)], LINE ? LN.roof : "#2b2c2e", ol);
+      o += poly([at(0, h - fasc), at(len, h - fasc), at(len, h), at(0, h)], LINE ? LN.roof : shade("#2e2f31", lit - 1), ol);
       (s.openings || []).filter((op) => op.wall === k).forEach((op) => {
         const y0 = plinth + op.y, y1 = y0 + op.h;
         o += poly([at(op.x, y0), at(op.x + op.w, y0), at(op.x + op.w, y1), at(op.x, y1)], shade("#a9b6b8", lit - 1), ` stroke="${frame}" stroke-width="3" stroke-linejoin="round"`);
         RC.openingPanes(op).slice(1).forEach((p) => { o += `<path d="M${at(p.x, y0)}L${at(p.x, y1)}" stroke="${frame}" stroke-width="2.5"/>`; });
       });
     });
-    o += poly([P(0, h, 0), P(w, h, 0), P(w, h, d), P(0, h, d)], "#4a4b4d");
+    o += poly([P(0, h, 0), P(w, h, 0), P(w, h, d), P(0, h, d)], LINE ? LN.roof : "#4a4b4d", ol);
     return o;
   };
 
   RC.renderRoom = function (s) {
+    const LINE = !!RC.lineMode;
     const paint = s.colour === "custom" ? (s.customHex || "#6a7f8c") : (RC.PAINTS[s.colour] || RC.PAINTS.forest).hex;
     const VW = 1000, VH = 620;
     const w = s.w, d = s.d, h = s.h;
@@ -241,11 +246,16 @@ ${rot("clad-millboard", boards([mb, shade(mb, 0.06), shade(mb, -0.05), shade(mb,
     o += defs(paint, mb, ship);
 
     /* sky, distant range, trees, lawn */
+    if (LINE) {
+      o += `<image href="assets/img/range-white.png" x="230" y="96" width="540" height="131" opacity=".32" preserveAspectRatio="xMidYMax meet"/>`;
+      o += `<path d="M20 ${yb}H${VW - 20}" stroke="${LN.stroke}" stroke-width="1" opacity=".55"/>`;
+    } else {
     o += `<rect width="${VW}" height="${VH}" fill="url(#sky)"/>`;
     o += `<image href="assets/img/range-dark.png" x="60" y="150" width="880" height="230" opacity=".08" preserveAspectRatio="xMidYMax meet"/>`;
     o += `<g fill="#5d6d4a" opacity=".35"><ellipse cx="70" cy="420" rx="90" ry="110"/><ellipse cx="160" cy="445" rx="70" ry="80"/><ellipse cx="920" cy="410" rx="100" ry="120"/><ellipse cx="840" cy="450" rx="60" ry="70"/></g>`;
     o += `<rect y="470" width="${VW}" height="${VH - 470}" fill="url(#lawn)"/>`;
     o += `<ellipse cx="${x0 + (W + dx) / 2 + 20}" cy="${yb + 6}" rx="${(W + dx) * 0.62}" ry="${18 + dy * 0.2}" fill="url(#shadow)"/>`;
+    }
     o += `<g class="room" style="transform-box:fill-box;transform-origin:50% 100%">`;
 
     const dh = RC.doorHead(h);
@@ -258,8 +268,8 @@ ${rot("clad-millboard", boards([mb, shade(mb, 0.06), shade(mb, -0.05), shade(mb,
     if (doors.length) {
       const l = Math.min(...doors.map((p) => p.x)), r = Math.max(...doors.map((p) => p.x + p.w));
       const px = l - 0.3 * sc, pw = r - l + 0.6 * sc;
-      o += `<path d="M${px - 20} ${yb + 44}H${px + pw + 20}L${px + pw} ${yb}H${px}Z" fill="#d8d2c5"/>`;
-      o += `<path d="M${px - 10} ${yb + 22}H${px + pw + 10}M${px + pw * 0.33} ${yb}l-6 44M${px + pw * 0.66} ${yb}l6 44" stroke="#c2bbad" stroke-width="1"/>`;
+      o += `<path d="M${px - 20} ${yb + 44}H${px + pw + 20}L${px + pw} ${yb}H${px}Z" fill="${LINE ? "none" : "#d8d2c5"}"${LINE ? ` stroke="${LN.stroke}" stroke-opacity=".6" stroke-width="1.2"` : ""}/>`;
+      o += `<path d="M${px - 10} ${yb + 22}H${px + pw + 10}M${px + pw * 0.33} ${yb}l-6 44M${px + pw * 0.66} ${yb}l6 44" stroke="${LINE ? "rgba(243,239,232,.3)" : "#c2bbad"}" stroke-width="1"/>`;
     }
 
     /* side face (skewed): local x runs front to back, kx px per metre */
@@ -267,7 +277,7 @@ ${rot("clad-millboard", boards([mb, shade(mb, 0.06), shade(mb, -0.05), shade(mb,
     const side = ops.filter((o) => o.wall === "right").flatMap(RC.openingPanes);
     o += `<g transform="matrix(1 ${skew} 0 1 ${x1} 0)">
         <rect x="0" y="${top}" width="${dx}" height="${Hh}" fill="${clad}"/>
-        <rect x="0" y="${top}" width="${dx}" height="${Hh}" fill="#000" opacity=".22"/>
+        <rect x="0" y="${top}" width="${dx}" height="${Hh}" fill="#000" opacity="${LINE && !ext ? ".12" : ".22"}"/>
         <rect x="0" y="${yb - plinth}" width="${dx}" height="${plinth}" fill="#2a2b2c"/>
         ${side.map((p) => { const X = p.x * kx, Wd = p.w * kx, Y = yb - plinth - (p.y + p.h) * sc, Hp = p.h * sc, f = Math.max(2, 4 * kx / sc * 1.4);
           return `<rect x="${X}" y="${Y}" width="${Wd}" height="${Hp}" fill="${frame}"/><rect x="${X + f}" y="${Y + 4}" width="${Wd - f * 2}" height="${Hp - 8}" fill="#6f7d80" opacity=".75"/><path d="M${X + Wd * 0.2} ${Y + 4}l${Wd * 0.25} 0l${-Wd * 0.35} ${Hp * 0.6}l${-Wd * 0.1} 0z" fill="#fff" opacity=".14"/>${p.handle ? `<rect x="${X + Wd - f - 3}" y="${Y + Hp * 0.5}" width="2" height="14" fill="#9a9a9a"/>` : ""}`; }).join("")}
@@ -275,12 +285,17 @@ ${rot("clad-millboard", boards([mb, shade(mb, 0.06), shade(mb, -0.05), shade(mb,
 
     /* front face */
     o += `<rect x="${x0}" y="${top}" width="${W}" height="${Hh}" fill="${clad}"/>`;
-    o += `<rect x="${x0}" y="${yb - plinth}" width="${W}" height="${plinth}" fill="#2a2b2c"/>`;
+    o += `<rect x="${x0}" y="${yb - plinth}" width="${W}" height="${plinth}" fill="${LINE ? LN.roof : "#2a2b2c"}"/>`;
 
     /* flat roof: top face, fascia, side edge */
-    o += `<path d="M${x0 - over} ${top - fasc}L${x0 - over + dx + over * 0.6} ${top - fasc - dy - over * 0.3}L${x1 + over + dx} ${top - fasc - dy - over * 0.3}L${x1 + over} ${top - fasc}Z" fill="#4a4b4d"/>`;
-    o += `<rect x="${x0 - over}" y="${top - fasc}" width="${W + over * 2}" height="${fasc}" fill="#262729"/>`;
-    o += `<path d="M${x1 + over} ${top - fasc}L${x1 + over + dx} ${top - fasc - dy - over * 0.3}V${top - dy - over * 0.3}L${x1 + over} ${top}Z" fill="#1b1c1d"/>`;
+    const LS = LINE ? ` stroke="${LN.stroke}" stroke-width="1.6" stroke-linejoin="round"` : "";
+    o += `<path d="M${x0 - over} ${top - fasc}L${x0 - over + dx + over * 0.6} ${top - fasc - dy - over * 0.3}L${x1 + over + dx} ${top - fasc - dy - over * 0.3}L${x1 + over} ${top - fasc}Z" fill="${LINE ? LN.roof : "#4a4b4d"}"${LS}/>`;
+    o += `<rect x="${x0 - over}" y="${top - fasc}" width="${W + over * 2}" height="${fasc}" fill="${LINE ? LN.roof : "#262729"}"${LS}/>`;
+    o += `<path d="M${x1 + over} ${top - fasc}L${x1 + over + dx} ${top - fasc - dy - over * 0.3}V${top - dy - over * 0.3}L${x1 + over} ${top}Z" fill="${LINE ? LN.roof : "#1b1c1d"}"${LS}/>`;
+    if (LINE) {
+      /* wall outlines: front face and the skewed side face */
+      o += `<path d="M${x0} ${top}V${yb}H${x1}V${top}M${x1} ${yb}L${x1 + dx} ${yb - dy}V${top - dy}M${x0} ${yb - plinth}H${x1}L${x1 + dx} ${yb - plinth - dy}" fill="none"${LS}/>`;
+    }
 
     if (panes.length) {
       const fw = 0.055 * sc;
@@ -327,12 +342,15 @@ ${rot("clad-millboard", boards([mb, shade(mb, 0.06), shade(mb, -0.05), shade(mb,
 
     /* planting */
     const shrub = (x, y, r, c) => `<g><circle cx="${x}" cy="${y - r * 0.6}" r="${r}" fill="${c}"/><circle cx="${x + r * 0.8}" cy="${y - r * 0.4}" r="${r * 0.75}" fill="${shade(c, -0.12)}"/><circle cx="${x - r * 0.8}" cy="${y - r * 0.35}" r="${r * 0.7}" fill="${shade(c, 0.08)}"/></g>`;
+    if (!LINE) {
     o += shrub(x0 - 18, yb + 10, 24, "#5f7a4a") + shrub(x0 + 26, yb + 16, 14, "#7a8f5a");
     o += shrub(x1 + dx * 0.55, yb - dy * 0.4 + 8, 20, "#7a8f5a") + shrub(x1 + 24, yb + 14, 16, "#5f7a4a");
+    }
 
     /* dimensions */
     const dimY = yb + 62, hx = x0 - 34;
-    o += `<g stroke="#3b3b3b" stroke-width="1" fill="#3b3b3b" font-family="Jost, sans-serif" font-size="13" letter-spacing="1.5">
+    const dc = LINE ? LN.dim : "#3b3b3b";
+    o += `<g stroke="${dc}" stroke-width="1" fill="${dc}" font-family="Jost, sans-serif" font-size="13" letter-spacing="1.5">
       <path d="M${x0} ${dimY}H${x1}M${x0} ${dimY - 6}V${dimY + 6}M${x1} ${dimY - 6}V${dimY + 6}"/>
       <text x="${x0 + W / 2}" y="${dimY - 8}" text-anchor="middle" stroke="none">${w.toFixed(1)} M ${(s.dimLabels || ["WIDE"])[0]}</text>
       <path d="M${x1 + 14} ${dimY - 4}L${x1 + 14 + dx} ${dimY - 4 - dy}"/>

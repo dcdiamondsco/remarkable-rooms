@@ -91,20 +91,9 @@ RC.consultation = {
    -------------------------------------------------------------------------- */
 const C = (slug) => ({ src: `assets/img/concepts/${slug}.jpg`, sm: `assets/img/concepts/${slug}-sm.jpg` });
 
+/* Home hero: one image, held. Design my room opens on the same photo before it turns into line art. */
 RC.hero = [
-  { label: "Garden Room",     ...C("cedar-studio-on-a-stone-terrace"),            own: false },
-  { label: "Garden Sauna",    ...C("serene-garden-sauna"),                        own: false },
-  { label: "Home Gym",        ...C("forest-green-garden-gym-studio-1"),           own: false },
-  { label: "Garden Studio",   ...C("charming-sage-garden-studio-2"),              own: false },
-  { label: "Outdoor Kitchen", ...C("refined-cedar-garden-room-outdoor-kitchen-1"), own: false },
-  { label: "Barrel Sauna",    ...C("barrel-sauna-garden-retreat"),                own: false },
-  { label: "Garden Office",   ...C("sunlit-cedar-garden-office-interior-1"),      own: false },
-  { label: "Compact Retreat", ...C("cosy-cedar-garden-retreat-1"),                own: false },
-  { label: "Creative Studio", ...C("terracotta-timber-garden-pottery-studio-1"),  own: false },
-  { label: "Cedar Sauna",     ...C("sunlit-cedar-garden-sauna"),                  own: false },
-  { label: "Guest Room",      ...C("weathered-cedar-guest-garden-pavilion"),      own: false },
-  { label: "Compact Studio",  ...C("modern-garden-studio-in-bloom-3"),            own: false },
-  { label: "Exterior Finishes", ...C("black-charred-timber-garden-pavilion"),     own: false }
+  { label: "Garden Room",     ...C("cedar-studio-on-a-stone-terrace"),            own: false }
 ];
 
 /* Gallery: exterior shots only (cats kept for reference) */
