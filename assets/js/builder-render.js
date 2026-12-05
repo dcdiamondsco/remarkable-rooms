@@ -20,7 +20,7 @@
   const FLOORS = { oak: "#c79c6c", engineered: "#9c7552", tile: "#cbc4b8", rubber: "#2e2f30" };
   /* Line-art mode (design page): white lines on charcoal until real finishes are chosen */
   // line mode: a plain room in the home page photo's colours (cedar walls, charcoal roof edge), outlined in white
-  const LN = { fill: "#db9456", side: "#4c320e", roof: "#494b3f", stroke: "#f3efe8", dim: "#cfc8bd" };   // sampled from the photo
+  const LN = { fill: "#db9456", alpha: .5, side: "#000", roof: "#494b3f", stroke: "#f3efe8", dim: "#cfc8bd" };   // sampled from the photo
   const FRAMES = { anthracite: "#3a3d40", black: "#1f2122", white: "#f1ede4", bronze: "#5b4636" };
 
   /* ---------- doors and windows (metres) ----------
@@ -63,7 +63,7 @@
         <stop offset=".5" stop-color="#ffffff" stop-opacity=".22"/><stop offset="1" stop-color="#ffffff" stop-opacity=".06"/>
       </linearGradient>
       <radialGradient id="shadow"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-      ${RC.lineMode ? `<pattern id="clad-plain" width="400" height="16" patternUnits="userSpaceOnUse"><rect width="400" height="16" fill="${LN.fill}"/></pattern>` : ""}<pattern id="clad-plain${RC.lineMode ? "-old" : ""}" width="400" height="16" patternUnits="userSpaceOnUse"><rect width="400" height="16" fill="#c9a272"/><rect y="15" width="400" height="1" fill="#8f6a42" opacity=".55"/><path d="M20 6h90M150 10h70M260 5h110" stroke="#b48b5b" stroke-width=".7" opacity=".5"/></pattern>
+      ${RC.lineMode ? `<pattern id="clad-plain" width="400" height="16" patternUnits="userSpaceOnUse"><rect width="400" height="16" fill="${LN.fill}" fill-opacity="${LN.alpha}"/></pattern>` : ""}<pattern id="clad-plain${RC.lineMode ? "-old" : ""}" width="400" height="16" patternUnits="userSpaceOnUse"><rect width="400" height="16" fill="#c9a272"/><rect y="15" width="400" height="1" fill="#8f6a42" opacity=".55"/><path d="M20 6h90M150 10h70M260 5h110" stroke="#b48b5b" stroke-width=".7" opacity=".5"/></pattern>
       ${rot("clad-cedar", boards(["#b9824f", "#a8703f", "#c48e5a", "#9f683b", "#b37a48", "#c99760"], 11, "#5a3a20") + `<path d="M3 40c2 30-1 60 1 90M25 120c-2 40 2 80 0 120M47 20c2 50-1 90 1 140M58 210c-1 50 2 90 0 150" stroke="#7a4a26" stroke-width=".6" opacity=".35" fill="none"/>`, 66, 400)}
       ${rot("clad-larch", boards(["#c9a46e", "#b8925c", "#d4b07a", "#ae8650", "#c29c64", "#d8b884"], 11, "#7a5a32") + `<path d="M6 30c2 40-1 70 1 100M29 150c-2 40 2 70 0 110M50 40c2 40-1 80 1 120" stroke="#8a6a3c" stroke-width=".6" opacity=".35" fill="none"/>`, 66, 400)}
       ${rot("clad-reclaimed", [[0, 0, 180, "#8c7b68"], [180, 0, 140, "#6f6255"], [320, 0, 184, "#9a8a75"], [0, 17, 120, "#7a6a59"], [120, 17, 240, "#a39280"], [360, 17, 144, "#685b4f"], [0, 34, 220, "#958470"], [220, 34, 160, "#75685a"], [380, 34, 124, "#a08d78"], [0, 51, 150, "#6b5e52"], [150, 51, 190, "#8f7f6b"], [340, 51, 164, "#7d6e5e"]]
@@ -206,7 +206,7 @@ ${rot("clad-millboard", boards([mb, shade(mb, 0.06), shade(mb, -0.05), shade(mb,
       if (NX * -0.42 * F + NZ * 1 >= -0.001) return;                    // facing away from us
       const at = (t, y) => P(sx + ux * t, y, sz + uz * t);
       const lit = 0.78 + 0.3 * (NX * L[0] + NZ * L[1]);
-      o += poly([at(0, 0), at(len, 0), at(len, h), at(0, h)], bare ? LN.fill : shade(base, lit - 1), ol);
+      o += poly([at(0, 0), at(len, 0), at(len, h), at(0, h)], bare ? LN.fill : shade(base, lit - 1), bare ? ol + ` fill-opacity="${LN.alpha}"` : ol);
       // boards
       let lines = "";
       if (s.boardDir === "vertical") for (let t = 0.15; t < len; t += 0.15) lines += `M${at(t, plinth)}L${at(t, h - fasc)}`;
@@ -283,7 +283,7 @@ ${rot("clad-millboard", boards([mb, shade(mb, 0.06), shade(mb, -0.05), shade(mb,
     const sx0 = LINE ? -dx : 0;
     o += `<g transform="matrix(1 ${LINE ? -skew : skew} 0 1 ${LINE ? x0 : x1} 0)">
         <rect x="${sx0}" y="${top}" width="${dx}" height="${Hh}" fill="${clad}"/>
-        <rect x="${sx0}" y="${top}" width="${dx}" height="${Hh}" fill="${LINE && !ext ? LN.side : "#000"}" opacity="${LINE && !ext ? "1" : ".22"}"/>
+        <rect x="${sx0}" y="${top}" width="${dx}" height="${Hh}" fill="#000" opacity="${LINE && !ext ? ".45" : ".22"}"/>
         <rect x="${sx0}" y="${yb - plinth}" width="${dx}" height="${plinth}" fill="${LINE ? LN.roof : "#2a2b2c"}"/>
         ${side.map((p) => { const X = sx0 + p.x * kx, Wd = p.w * kx, Y = yb - plinth - (p.y + p.h) * sc, Hp = p.h * sc, f = Math.max(2, 4 * kx / sc * 1.4);
           return `<rect x="${X}" y="${Y}" width="${Wd}" height="${Hp}" fill="${frame}"/><rect x="${X + f}" y="${Y + 4}" width="${Wd - f * 2}" height="${Hp - 8}" fill="#6f7d80" opacity=".75"/><path d="M${X + Wd * 0.2} ${Y + 4}l${Wd * 0.25} 0l${-Wd * 0.35} ${Hp * 0.6}l${-Wd * 0.1} 0z" fill="#fff" opacity=".14"/>${p.handle ? `<rect x="${X + Wd - f - 3}" y="${Y + Hp * 0.5}" width="2" height="14" fill="#9a9a9a"/>` : ""}`; }).join("")}

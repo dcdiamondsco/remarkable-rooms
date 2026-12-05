@@ -50,8 +50,8 @@
   const NS = "http://www.w3.org/2000/svg";
   // solid faces in the photo's own colours (the same as the live drawing's), so the photo fades into them
   const FILLS = [
-    { c: "#4c320e", p: [[125, 335], [W0, 256], [W0, 732], [125, 700]], e: () => [[T.x0 - T.dx, T.top - T.dy], [T.x0, T.top], [T.x0, T.yb], [T.x0 - T.dx, T.yb - T.dy]] },
-    { c: "#db9456", p: [[W0, 256], [W1, 318], [W1, 722], [W0, 732]], e: () => [[T.x0, T.top], [T.x1, T.top], [T.x1, T.yb], [T.x0, T.yb]] },
+    { c: "#402c1c", p: [[125, 335], [W0, 256], [W0, 732], [125, 700]], e: () => [[T.x0 - T.dx, T.top - T.dy], [T.x0, T.top], [T.x0, T.yb], [T.x0 - T.dx, T.yb - T.dy]] },
+    { c: "rgba(219,148,86,.5)", p: [[W0, 256], [W1, 318], [W1, 722], [W0, 732]], e: () => [[T.x0, T.top], [T.x1, T.top], [T.x1, T.yb], [T.x0, T.yb]] },
     { c: "#494b3f", p: G[1].p, e: G[1].e },
     { c: "#494b3f", p: G[0].p, e: G[0].e }
   ];
@@ -105,14 +105,14 @@
     const d = span(p, .03, .3);          // lines draw over the photo
     const g = span(p, .06, .35);          // photo dims and greys
     const m = ease(span(p, .34, .64));   // straightens into the front view, on the live drawing
-    const x = span(p, .64, .72);        // hand over to the live drawing
+    const x = p >= .645 ? 1 : 0;           // hand over to the live drawing
     const zf = lerp(1 + p * .06, 1, m);
     const fo = span(p, .18, .34);       // the photo fades into the coloured faces, in place
     photo.style.opacity = 1 - fo;
     photo.style.filter = "none";   // the photo keeps its own colours
     photo.style.transform = `scale(${1 + p * .06})`;
     svg.style.transform = `scale(${zf})`;
-    svg.style.opacity = x >= 1 ? 0 : 1;   // the live drawing fades in on top of its identical twin, so nothing dips
+    svg.style.opacity = 1 - x;   // swaps straight to its identical twin, the live drawing, once it has landed
     shade.style.opacity = 0;
     hint.style.opacity = 1 - span(p, 0, .08);
     veil.style.opacity = 1 - span(p, .02, .2);
