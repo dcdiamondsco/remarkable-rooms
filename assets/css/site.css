@@ -608,9 +608,10 @@ img.range-art { display: block; width: 100%; height: auto; pointer-events: none;
 .stage-view svg.editing .op-lbl { pointer-events: none; }
 .stage-view svg.editing { user-select: none; -webkit-user-select: none; }
 
-/* page to page: the home page photo carries straight into Design my room */
+/* page to page: Design my room opens on an identical screen, so swap it in place with no fade */
 @view-transition { navigation: auto; }
-.hero-slide.active img { view-transition-name: rg-photo; }
+::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+html.to-design, html.to-design body { background: #0e1011; }
 @media (max-width: 1000px) { .site-header .bar { height: 64px; } }
 
 /* down arrow: shown on the home hero after Design my room is pressed, and at the top of Design my room */

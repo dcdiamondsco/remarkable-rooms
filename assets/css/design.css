@@ -11,7 +11,7 @@
 :root { --band: calc(64px + 40vh); --left: 58vw; --head: 86px; }
 .dcanvas { position: fixed; inset: 0; z-index: 3; overflow: hidden; background: #0e1011; color: #fff; }
 .dintro-photo, .dintro-lines { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 50%; will-change: transform; pointer-events: none; }
-.dintro-photo { object-fit: cover; will-change: transform, opacity, filter; view-transition-name: rg-photo; }
+.dintro-photo { object-fit: cover; will-change: transform, opacity, filter; }
 .dintro-lines { overflow: visible; }
 .dintro-shade { position: absolute; inset: 0; pointer-events: none; background:
   linear-gradient(90deg, rgba(10,11,12,.55) 0%, rgba(10,11,12,.2) 45%, transparent 70%),
@@ -28,10 +28,9 @@
 .builder-page .builder { position: relative; z-index: 2; display: block; padding-top: var(--head); min-height: 100vh; margin-left: var(--left); background: none; }
 /* while the opening plays, the options panel waits in its final place and fades in */
 .builder.pre .panel { position: fixed; top: calc(var(--head) + 18px); left: var(--left); right: 18px; margin: 0; max-height: calc(100vh - var(--head) - 36px); overflow: hidden; }
-/* same veil as the home page hero, so the photo looks identical when the page changes */
+/* exactly the shading the home page hero shows (its side shade sits under the photo there), so the screen does not change */
 .dintro-veil { position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(90deg, rgba(10,11,12,.55) 0%, rgba(10,11,12,.2) 45%, transparent 70%),
-    linear-gradient(180deg, rgba(10,11,12,.55) 0%, rgba(10,11,12,.15) 35%, rgba(10,11,12,.35) 65%, rgba(10,11,12,.82) 100%); }
+  background: linear-gradient(180deg, rgba(10,11,12,.55) 0%, rgba(10,11,12,.15) 35%, rgba(10,11,12,.35) 65%, rgba(10,11,12,.82) 100%); }
 /* steady header: same height throughout, one fade to solid once the builder is in view */
 .builder-page .site-header, .builder-page .site-header.solid { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
 .builder-page .site-header .bar, .builder-page .site-header.solid .bar { height: var(--head); }

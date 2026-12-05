@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;350;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=202612051200">
+  <link rel="stylesheet" href="assets/css/site.css?v=202612051300">
   <link rel="icon" href="assets/img/mark-white.png">
   <!-- open Design my room instantly: it is prepared in the background -->
   <script type="speculationrules">{"prerender": [{"source": "list", "urls": ["design.html"]}]}</script>
@@ -178,7 +178,7 @@
     </div>
   </section>
 
-  <script src="assets/js/config.js?v=202612051200"></script>
+  <script src="assets/js/config.js?v=202612051300"></script>
   <script>
     // room-use tiles
     document.getElementById("usesGrid").innerHTML = RC.uses.map((u) => `
@@ -187,7 +187,7 @@
         <div class="txt"><h3>${u.name}</h3><p>${u.line}</p></div>
       </a>`).join("");
   </script>
-  <script src="assets/js/site.js?v=202612051200"></script>
+  <script src="assets/js/site.js?v=202612051300"></script>
   <script>
     // Design my room: the words and buttons fade away, the photo stays exactly as it is,
     // an arrow appears, and the (already prepared) Design page takes over the same screen.
@@ -196,9 +196,22 @@
       e.preventDefault();
       const hero = document.querySelector(".hero");
       hero.classList.add("leaving");
+      document.documentElement.classList.add("to-design");
       document.body.classList.add("to-design");
+      // the Design page has no menu highlight, so drop Home's now and nothing shifts at the swap
+      const cur = document.querySelector('.nav a[aria-current="page"]');
+      if (cur) cur.removeAttribute("aria-current");
       setTimeout(() => { location.href = a.href; }, 420);
     }));
+    // coming back with the Back button shows the home page as it was
+    addEventListener("pageshow", (e) => {
+      if (!e.persisted) return;
+      document.querySelector(".hero").classList.remove("leaving");
+      document.documentElement.classList.remove("to-design");
+      document.body.classList.remove("to-design");
+      const home = document.querySelector('.nav a[href="index.html"]');
+      if (home) home.setAttribute("aria-current", "page");
+    });
   </script>
   <script>
     // put the WhatsApp icon into the CTA button
