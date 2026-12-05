@@ -95,9 +95,9 @@
     const d = span(p, .03, .3);          // lines draw over the photo
     const g = span(p, .06, .35);          // photo dims and greys
     const m = ease(span(p, .3, .62));   // straightens into the front view, on the live drawing
-    const x = span(p, .64, .8);         // hand over to the live drawing
+    const x = span(p, .5, .66);        // hand over to the live drawing
     const zf = lerp(1 + p * .06, 1, m);
-    photo.style.opacity = 1 - span(p, .22, .42);
+    photo.style.opacity = 1 - span(p, .26, .5);
     photo.style.filter = "none";   // the photo keeps its own colours
     photo.style.transform = `scale(${1 + p * .06})`;
     svg.style.transform = `scale(${zf})`;
