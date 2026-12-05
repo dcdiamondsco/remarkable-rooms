@@ -8,7 +8,7 @@
    line art as you scroll down the runway, and the line art becomes the live room drawing.
    Desktop: the drawing settles on the left and the options panel scrolls up on the right.
    Phones: the drawing settles in a band at the top and the options scroll up beneath it. */
-:root { --band: calc(64px + 40vh); --left: 58vw; }
+:root { --band: calc(64px + 40vh); --left: 58vw; --head: 86px; }
 .dcanvas { position: fixed; inset: 0; z-index: 3; overflow: hidden; background: #0e1011; color: #fff; }
 .dintro-photo, .dintro-lines { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 50%; will-change: transform; pointer-events: none; }
 .dintro-photo { object-fit: cover; will-change: transform, opacity, filter; view-transition-name: rg-photo; }
@@ -21,7 +21,7 @@
 .dintro-lines path.fine { stroke-width: .9; stroke: rgba(255,255,255,.7); }
 .dintro-lines .light { fill: #fff; opacity: 0; filter: drop-shadow(0 0 6px rgba(255,255,255,.9)); }
 
-.dcanvas .stage { position: absolute; top: 72px; left: 0; width: var(--left); bottom: 0; height: auto; background: none; opacity: 0; display: flex; }
+.dcanvas .stage { position: absolute; top: var(--head); left: 0; width: var(--left); bottom: 0; height: auto; background: none; opacity: 0; display: flex; }
 .dcanvas .stage-view { flex: 1; padding: 2vh 4% 4vh; }
 
 .dintro-hint { position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: #fff; pointer-events: none; white-space: nowrap; }
@@ -30,15 +30,26 @@
 @keyframes hintDrop { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
 .dintro-note { position: absolute; left: var(--gutter); bottom: 18px; margin: 0; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.5); pointer-events: none; }
 
-.drunway { height: 195vh; }
-.builder-page .builder { position: relative; z-index: 2; display: block; padding-top: 72px; min-height: 100vh; margin-left: var(--left); background: none; }
+.drunway { height: 170vh; }
+.builder-page .builder { position: relative; z-index: 2; display: block; padding-top: var(--head); min-height: 100vh; margin-left: var(--left); background: none; }
+/* while the opening plays, the options panel waits in its final place and fades in */
+.builder.pre .panel { position: fixed; top: calc(var(--head) + 18px); left: var(--left); right: 18px; margin: 0; max-height: calc(100vh - var(--head) - 36px); overflow: hidden; }
+/* same veil as the home page hero, so the photo looks identical when the page changes */
+.dintro-veil { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(10,11,12,.55) 0%, rgba(10,11,12,.2) 45%, transparent 70%),
+    linear-gradient(180deg, rgba(10,11,12,.55) 0%, rgba(10,11,12,.15) 35%, rgba(10,11,12,.35) 65%, rgba(10,11,12,.82) 100%); }
+/* steady header: same height throughout, one fade to solid once the builder is in view */
+.builder-page .site-header, .builder-page .site-header.solid { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
+.builder-page .site-header .bar, .builder-page .site-header.solid .bar { height: var(--head); }
+.builder-page .site-header.rg-solid { background: rgba(14,16,17,.94); }
 
 @media (max-width: 1000px) {
-  :root { --left: 0px; }
+  :root { --left: 0px; --head: 64px; }
   .dcanvas .stage { top: 64px; width: 100%; bottom: auto; height: 40vh; }
   .dcanvas .stage-view { padding: 4px 3% 6px; }
   .builder-page .builder { padding-top: var(--band); }
-  .drunway { height: 180vh; }
+  .drunway { height: 150vh; }
+  .builder.pre .panel { top: calc(var(--band) + 14px); left: 10px; right: 10px; max-height: calc(100vh - var(--band) - 14px); }
 }
 /* reduced motion, or opened from a shared design link: straight to the builder */
 .intro-off .drunway { display: none; }
@@ -146,8 +157,6 @@ body.builder-page { background: #0e1011; }
   .dintro { display: none; }
   .panel { background: none; box-shadow: none; border: 0; }
 }
-/* keep the header readable over the photo */
-.dcanvas::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 170px; background: linear-gradient(rgba(10,11,12,.55), transparent); pointer-events: none; }
 /* size step: just the sliders, no title or explanation */
 .step[data-step="size"] .step-count, .step[data-step="size"] > h2, .step[data-step="size"] > .intro,
 .step[data-step="size"] .dim-area, .step[data-step="size"] .plan-note { display: none; }

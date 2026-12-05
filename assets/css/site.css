@@ -611,3 +611,4 @@ img.range-art { display: block; width: 100%; height: auto; pointer-events: none;
 /* page to page: the home page photo carries straight into Design my room */
 @view-transition { navigation: auto; }
 .hero-slide.active img { view-transition-name: rg-photo; }
+@media (max-width: 1000px) { .site-header .bar { height: 64px; } }

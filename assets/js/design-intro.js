@@ -67,6 +67,9 @@
   const shade = canvas.querySelector(".dintro-shade");
   const hint = canvas.querySelector(".dintro-hint");
   const note = canvas.querySelector(".dintro-note");
+  const veil = canvas.querySelector(".dintro-veil");
+  const builder = document.getElementById("builder");
+  const panel = builder.querySelector(".panel");
   const N = G.length;
 
   /* ---------- fit the front view onto the live drawing's front wall ---------- */
@@ -103,6 +106,13 @@
     shade.style.opacity = g;
     hint.style.opacity = 1 - span(p, 0, .08);
     note.style.opacity = 1 - span(p, .18, .3);
+    veil.style.opacity = 1 - span(p, .02, .2);
+    // options panel: waits in place and fades in as the drawing settles
+    const o = span(p, .55, .72);
+    builder.classList.toggle("pre", p < 1);
+    panel.style.opacity = o;
+    panel.style.transform = o < 1 ? `translateY(${((1 - o) * 24).toFixed(1)}px)` : "";
+    panel.style.pointerEvents = o > .5 ? "auto" : "none";
     stage.style.opacity = x;
     stage.style.pointerEvents = x > .5 ? "auto" : "none";
     G.forEach((g) => {
@@ -119,7 +129,7 @@
       lightEls[j].style.opacity = span(d, .6, 1) * (1 - span(p, .62, .8));
     });
     // free the space the options panel scrolls into
-    const c = span(p, .56, .68);
+    const c = span(p, .5, .62);
     canvas.style.clipPath = mobile
       ? `inset(0 0 ${(c * (window.innerHeight - (64 + window.innerHeight * .4))).toFixed(1)}px 0)`
       : `inset(0 ${(c * (window.innerWidth * .42)).toFixed(1)}px 0 0)`;
@@ -128,7 +138,7 @@
   const progress = () => {
     if (skip) return 1;
     // the last stretch of the runway is where the options panel rises into place
-    const run = runway.offsetHeight - window.innerHeight * .3;
+    const run = runway.offsetHeight;
     return run > 0 ? clamp(window.scrollY / run) : 1;
   };
   let ticking = false;
@@ -137,7 +147,7 @@
     const p = progress();
     draw(p);
     const h = header();
-    if (h) h.classList.toggle("solid", p >= .78);
+    if (h) h.classList.toggle("rg-solid", p >= 1 && window.scrollY > runway.offsetHeight + 4);
   };
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
   window.addEventListener("scroll", onScroll, { passive: true });
