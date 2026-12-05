@@ -339,7 +339,7 @@
     const st = STEPS[cur];
     navEl.innerHTML = STEPS.map((x, i) => `<button type="button" title="${x.nav}" aria-label="Step ${i + 1}: ${x.nav}" class="${i < cur ? "done" : ""}${i === cur ? " current" : ""}" data-goto="${i}" ${i > maxReached ? "disabled" : ""}></button>`).join("");
     const isLast = cur === STEPS.length - 1;
-    stepsEl.innerHTML = `<div class="step active">
+    stepsEl.innerHTML = `<div class="step active" data-step="${st.id}">
       <div class="step-count">Step ${cur + 1} of ${STEPS.length} · ${st.nav}</div>
       <h2>${st.title}</h2>
       <p class="intro">${st.intro}</p>

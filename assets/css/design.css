@@ -30,7 +30,7 @@
 @keyframes hintDrop { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
 .dintro-note { position: absolute; left: var(--gutter); bottom: 18px; margin: 0; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.5); pointer-events: none; }
 
-.drunway { height: 275vh; }
+.drunway { height: 195vh; }
 .builder-page .builder { position: relative; z-index: 2; display: block; padding-top: 72px; min-height: 100vh; margin-left: var(--left); background: none; }
 
 @media (max-width: 1000px) {
@@ -38,7 +38,7 @@
   .dcanvas .stage { top: 64px; width: 100%; bottom: auto; height: 40vh; }
   .dcanvas .stage-view { padding: 4px 3% 6px; }
   .builder-page .builder { padding-top: var(--band); }
-  .drunway { height: 245vh; }
+  .drunway { height: 180vh; }
 }
 /* reduced motion, or opened from a shared design link: straight to the builder */
 .intro-off .drunway { display: none; }
@@ -148,3 +148,7 @@ body.builder-page { background: #0e1011; }
 }
 /* keep the header readable over the photo */
 .dcanvas::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 170px; background: linear-gradient(rgba(10,11,12,.55), transparent); pointer-events: none; }
+/* size step: just the sliders, no title or explanation */
+.step[data-step="size"] .step-count, .step[data-step="size"] > h2, .step[data-step="size"] > .intro,
+.step[data-step="size"] .dim-area, .step[data-step="size"] .plan-note { display: none; }
+.step[data-step="size"] .dim-sliders { margin-top: 10px; }

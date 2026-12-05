@@ -361,7 +361,7 @@ ${rot("clad-millboard", boards([mb, shade(mb, 0.06), shade(mb, -0.05), shade(mb,
     /* dimensions */
     const dimY = yb + 62, hx = LINE ? x1 + 34 : x0 - 34;
     const dc = LINE ? LN.dim : "#3b3b3b";
-    o += `<g stroke="${dc}" stroke-width="1" fill="${dc}" font-family="Jost, sans-serif" font-size="13" letter-spacing="1.5">
+    if (!LINE) o += `<g stroke="${dc}" stroke-width="1" fill="${dc}" font-family="Jost, sans-serif" font-size="13" letter-spacing="1.5">
       <path d="M${x0} ${dimY}H${x1}M${x0} ${dimY - 6}V${dimY + 6}M${x1} ${dimY - 6}V${dimY + 6}"/>
       <text x="${x0 + W / 2}" y="${dimY - 8}" text-anchor="middle" stroke="none">${w.toFixed(1)} M ${(s.dimLabels || ["WIDE"])[0]}</text>
       <path d="${LINE ? `M${x0 - 14} ${dimY - 4}L${x0 - 14 - dx} ${dimY - 4 - dy}` : `M${x1 + 14} ${dimY - 4}L${x1 + 14 + dx} ${dimY - 4 - dy}`}"/>
