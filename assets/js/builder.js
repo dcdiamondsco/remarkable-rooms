@@ -290,7 +290,8 @@
   const ORDER = ["front", "right", "back", "left"];
   const viewState = (v) => {
     const editing = STEPS[cur] && STEPS[cur].id === "openings";
-    const i = ORDER.indexOf(v), side = ORDER[(i + 1) % 4], map = { [v]: "front", [side]: "right" }, swap = v === "right" || v === "left";
+    // the side wall shown beside the front: the left one in the black and white drawing, else the right
+    const i = ORDER.indexOf(v), side = ORDER[(i + (RC.lineMode ? 3 : 1)) % 4], map = { [v]: "front", [side]: "right" }, swap = v === "right" || v === "left";
     return { ...S, editing, w: swap ? S.d : S.w, d: swap ? S.w : S.d, dimLabels: swap ? ["DEEP", "WIDE"] : null,
       openings: S.openings.map((o, idx) => ({ ...o, idx })).filter((o) => map[o.wall]).map((o) => ({ ...o, wall: map[o.wall] })) };
   };
@@ -308,7 +309,7 @@
     while (delta > 180) delta -= 360;
     while (delta <= -180) delta += 360;
     const swapFrom = shownView === "right" || shownView === "left", swapTo = v === "right" || v === "left";
-    const cy0 = RC.turnCentreY(swapFrom ? S.w : S.d), cy1 = RC.turnCentreY(swapTo ? S.w : S.d);
+    const cy0 = RC.turnCentreY(swapFrom ? S.w : S.d, S), cy1 = RC.turnCentreY(swapTo ? S.w : S.d, S);
     shownView = v; spinning = { html };
     const dur = 420 + Math.abs(delta) * 3.2, t0 = performance.now();
     const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);

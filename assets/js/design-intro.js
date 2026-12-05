@@ -22,37 +22,39 @@
   const sideTop = (x) => lerp(335, 255, (x - 125) / (W0 - 125));
   const sideBot = (x) => lerp(700, 732, (x - 125) / (W0 - 125));
 
-  // E is replaced on measure(): wall left/right/top/bottom, fascia top, roof overhang
-  let E = { l: 288, r: 1248, t: 305, b: 745, f: 250, o: 20 };
-  const ex = (x) => E.l + (x - W0) * (E.r - E.l) / (W1 - W0);
-  const ey = (t) => lerp(E.t, E.b, t);
+  // T: the live drawing's corners in photo units, set by measure(). Starts as a rough guess.
+  let T = { x0: 500, x1: 1100, top: 420, yb: 760, dx: 150, dy: 86, fasc: 40, over: 14 };
+  const ex = (x) => T.x0 + (x - W0) * (T.x1 - T.x0) / (W1 - W0);
+  const ey = (t) => lerp(T.top, T.yb, t);
+  const ry = () => T.top - T.fasc - T.dy - T.over * .3;
 
-  const G = []; // p: points on the photo, e(): points on the front view, side: folds away, fade: openings that dissolve
+  const G = []; // p: points on the photo, e(): matching points on the live drawing, fade: photo openings that dissolve
   const add = (p, e, o = {}) => G.push({ p, e, ...o });
-  add([[335, 152], [1452, 243], [1452, 312], [335, 256]], () => [[E.l - E.o, E.f], [E.r + E.o, E.f], [E.r + E.o, E.t], [E.l - E.o, E.t]], { z: 1, k: "strong" });
-  add([[105, 283], [335, 152], [335, 256], [105, 335]], () => [[E.l - E.o, E.f], [E.l - E.o, E.f], [E.l - E.o, E.t], [E.l - E.o, E.t]], { z: 1, side: 1, k: "strong" });
-  add([[W0, 256], [W0, 732]], () => [[E.l, E.t], [E.l, E.b]], { k: "strong" });
-  add([[W1, 318], [W1, 722]], () => [[E.r, E.t], [E.r, E.b]], { k: "strong" });
-  add([[125, 335], [125, 700]], () => [[E.l, E.t], [E.l, E.b]], { side: 1, k: "strong" });
-  add([[125, 700], [W0, 732], [W1, 722]], () => [[E.l, E.b], [E.l, E.b], [E.r, E.b]], { k: "strong" });
+  // roof fascia, front then side
+  add([[335, 152], [1452, 243], [1452, 312], [335, 256]], () => [[T.x0 - T.over, T.top - T.fasc], [T.x1 + T.over, T.top - T.fasc], [T.x1 + T.over, T.top], [T.x0 - T.over, T.top]], { z: 1, k: "strong" });
+  add([[105, 283], [335, 152], [335, 256], [105, 335]], () => [[T.x0 - T.over - T.dx, ry()], [T.x0 - T.over, T.top - T.fasc], [T.x0 - T.over, T.top], [T.x0 - T.over - T.dx, ry() + T.fasc]], { z: 1, k: "strong" });
+  // wall edges
+  add([[W0, 256], [W0, 732]], () => [[T.x0, T.top], [T.x0, T.yb]], { k: "strong" });
+  add([[W1, 318], [W1, 722]], () => [[T.x1, T.top], [T.x1, T.yb]], { k: "strong" });
+  add([[125, 335], [125, 700]], () => [[T.x0 - T.dx, T.top - T.dy], [T.x0 - T.dx, T.yb - T.dy]], { k: "strong" });
+  add([[125, 700], [W0, 732], [W1, 722]], () => [[T.x0 - T.dx, T.yb - T.dy], [T.x0, T.yb], [T.x1, T.yb]], { k: "strong" });
   // the photo's sliding doors and window dissolve as the drawing becomes a blank room
-  add([[510, 283], [1100, 320], [1100, 734], [510, 744]], () => [[ex(510), ey(.06)], [ex(1100), ey(.06)], [ex(1100), E.b], [ex(510), E.b]], { z: 1, k: "strong", fade: 1 });
-  add([[830, 302], [830, 739]], () => [[(ex(510) + ex(1100)) / 2, ey(.06)], [(ex(510) + ex(1100)) / 2, E.b]], { fade: 1 });
-  add([[1207, 327], [1289, 331], [1292, 697], [1207, 700]], () => [[ex(1207), ey(.07)], [ex(1289), ey(.07)], [ex(1289), ey(.9)], [ex(1207), ey(.9)]], { z: 1, fade: 1 });
+  add([[510, 283], [1102, 320], [1102, 734], [510, 744]], () => [[ex(510), ey(.06)], [ex(1102), ey(.06)], [ex(1102), T.yb], [ex(510), T.yb]], { z: 1, k: "strong", fade: 1 });
+  add([[830, 302], [830, 739]], () => [[(ex(510) + ex(1102)) / 2, ey(.06)], [(ex(510) + ex(1102)) / 2, T.yb]], { fade: 1 });
+  add([[1215, 327], [1290, 331], [1292, 697], [1215, 700]], () => [[ex(1215), ey(.07)], [ex(1290), ey(.07)], [ex(1290), ey(.9)], [ex(1215), ey(.9)]], { z: 1, fade: 1 });
   // cladding boards: broken around the openings on the photo, joined up on the blank room
   const boards = 15;
-  const runs = [[W0 + 4, 506], [1104, 1203], [1293, W1 - 4]];
+  const runs = [[W0 + 4, 506], [1106, 1211], [1294, W1 - 4]];
   for (let i = 1; i < boards; i++) {
     const t = i / boards;
     runs.forEach(([a, b], j) => {
       const pa = [a, lerp(frontTop(a), frontBot(a), t)], pb = [b, lerp(frontTop(b), frontBot(b), t)];
-      // first run stretches to the full wall; the others shrink into its right end
-      const e = j === 0 ? () => [[E.l, ey(t)], [E.r, ey(t)]] : () => [[E.r, ey(t)], [E.r, ey(t)]];
+      const e = j === 0 ? () => [[T.x0, ey(t)], [T.x1, ey(t)]] : () => [[T.x1, ey(t)], [T.x1, ey(t)]];
       add([pa, pb], e, { k: "fine" });
     });
-    add([[129, lerp(sideTop(129), sideBot(129), t)], [W0 - 4, lerp(sideTop(W0 - 4), sideBot(W0 - 4), t)]], () => [[E.l, ey(t)], [E.l, ey(t)]], { k: "fine", side: 1 });
+    add([[129, lerp(sideTop(129), sideBot(129), t)], [W0 - 4, lerp(sideTop(W0 - 4), sideBot(W0 - 4), t)]], () => [[T.x0 - T.dx, ey(t) - T.dy], [T.x0, ey(t)]], { k: "fine" });
   }
-  add([[612, 762], [700, 885], [1536, 812]], () => [[E.l, E.b], [E.l, E.b], [E.r, E.b]], { k: "fine", side: 1 });
+  add([[612, 762], [700, 885], [1536, 812]], () => [[T.x0, T.yb], [T.x0, T.yb], [T.x1, T.yb]], { k: "fine", side: 1 });
   const lights = [[598, 266], [760, 276], [935, 288], [1078, 297], [1268, 309]];
 
   /* ---------- svg ---------- */
@@ -86,18 +88,13 @@
     mobile = vw <= 1000;
     K = Math.max(vw / 1536, vh / 1024);
     OX = (vw - 1536 * K) / 2; OY = (vh - 1024 * K) / 2;
-    const s = document.querySelector("#stageView svg");
-    if (!s) return;
-    const fronts = [...s.querySelectorAll('.room > rect[fill^="url(#clad"]')];
-    const wall = fronts[fronts.length - 1];
-    if (!wall) return;
-    const r = wall.getBoundingClientRect(), k = r.width / +wall.getAttribute("width");
-    const u = (x, y) => [(x - OX) / K, (y - OY) / K];
-    const [l, t] = u(r.left, r.top), [rr, b] = u(r.right, r.bottom);
-    const sc = +s.dataset.k || 74;                   // drawing px per metre
-    const fasc = .22 * sc * k / K, over = .08 * sc * k / K;
-    const plinth = .12 * sc * k / K;
-    E = { l, r: rr, t, b: b - plinth, f: t - fasc, o: over };
+    const s = document.querySelector("#stageView svg"), g = s && s.querySelector(".geo");
+    if (!g || !s.getScreenCTM()) return;
+    const M = s.getScreenCTM(), k = M.a / K;          // drawing units -> photo units
+    const at = (x, y) => [((M.a * x + M.c * y + M.e) - OX) / K, ((M.b * x + M.d * y + M.f) - OY) / K];
+    const v = (n) => +g.dataset[n];
+    const [x0, top] = at(v("x0"), v("top")), [x1, yb] = at(v("x1"), v("yb"));
+    T = { x0, x1, top, yb, dx: v("dx") * k, dy: v("dy") * k, fasc: v("fasc") * k, over: v("over") * k };
   };
 
   /* ---------- timeline ---------- */
@@ -130,13 +127,13 @@
     });
     lights.forEach((pt, j) => {
       lightEls[j].setAttribute("cx", lerp(pt[0], ex(pt[0]), m).toFixed(1));
-      lightEls[j].setAttribute("cy", lerp(pt[1], E.t + 6, m).toFixed(1));
+      lightEls[j].setAttribute("cy", lerp(pt[1], T.top + 6, m).toFixed(1));
       lightEls[j].style.opacity = span(d, .6, 1) * (1 - span(p, .62, .8));
     });
     // free the space the options panel scrolls into
     const c = span(p, .93, 1);
     canvas.style.clipPath = mobile
-      ? `inset(0 0 ${(c * (window.innerHeight - (64 + window.innerHeight * .36))).toFixed(1)}px 0)`
+      ? `inset(0 0 ${(c * (window.innerHeight - (64 + window.innerHeight * .4))).toFixed(1)}px 0)`
       : `inset(0 ${(c * (window.innerWidth * .42)).toFixed(1)}px 0 0)`;
   };
 

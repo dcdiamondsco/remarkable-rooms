@@ -180,10 +180,12 @@ ${rot("clad-millboard", boards([mb, shade(mb, 0.06), shade(mb, -0.05), shade(mb,
      as renderRoom, so the room can be turned smoothly to face any wall.
      phi is the turn in degrees (0 = front facing, -90 = right side facing). */
   RC.SCALE = Math.min(820 / (8 + 6 * 0.42), 390 / (3.5 + 0.3 + 6 * 0.24));
-  RC.turnCentreY = (d) => 515 - 0.24 * d * RC.SCALE / 2;
+  RC.lineScale = (s) => Math.min(108, 760 / (s.w + s.d * 0.42), 760 / (s.d + s.w * 0.42), 380 / (s.h + 0.3 + Math.max(s.w, s.d) * 0.24));
+  const turnScale = (s) => (RC.lineMode ? RC.lineScale(s) : RC.SCALE);
+  RC.turnCentreY = (d, s) => 515 - 0.24 * d * (s ? turnScale(s) : RC.SCALE) / 2;
   const BASE = { cedar: "#b37a48", larch: "#c29c64", reclaimed: "#8c7b68", charred: "#1d1c1b" };
   RC.turnFrame = function (s, phi, cy) {
-    const sc = RC.SCALE, w = s.w, d = s.d, h = s.h, cx = 1000 / 2 + 10;
+    const sc = turnScale(s), w = s.w, d = s.d, h = s.h, cx = 1000 / 2 + 10, F = RC.lineMode ? -1 : 1;
     const paint = s.colour === "custom" ? (s.customHex || "#6a7f8c") : (RC.PAINTS[s.colour] || RC.PAINTS.forest).hex;
     const base = s.exterior === "millboard" ? (RC.MILLBOARD[s.mb] || RC.MILLBOARD.golden).hex
       : s.exterior === "shiplap" ? (s.shipFinish === "painted" ? paint : "#c9a272") : BASE[s.exterior] || "#c9a272";
@@ -192,7 +194,7 @@ ${rot("clad-millboard", boards([mb, shade(mb, 0.06), shade(mb, -0.05), shade(mb,
     const ol = LINE ? ` stroke="${LN.stroke}" stroke-width="1.6" stroke-linejoin="round"` : "";
     const a = phi * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
     const rot = (x, z) => { const X = x - w / 2, Z = z - d / 2; return [X * ca - Z * sa, X * sa + Z * ca]; };
-    const P = (x, y, z) => { const [X, Z] = rot(x, z); return `${(cx + (X + 0.42 * Z) * sc).toFixed(1)},${(cy - (y + 0.24 * Z) * sc).toFixed(1)}`; };
+    const P = (x, y, z) => { const [X, Z] = rot(x, z); return `${(cx + (X + F * 0.42 * Z) * sc).toFixed(1)},${(cy - (y + 0.24 * Z) * sc).toFixed(1)}`; };
     const poly = (pts, fill, extra = "") => `<polygon points="${pts.join(" ")}" fill="${fill}"${extra}/>`;
     // wall k: start corner, direction along the wall (left to right seen from outside), outward normal
     const WALLS = { front: [[0, 0], [1, 0], [0, -1], w], right: [[w, 0], [0, 1], [1, 0], d], back: [[w, d], [-1, 0], [0, 1], w], left: [[0, d], [0, -1], [-1, 0], d] };
@@ -200,7 +202,7 @@ ${rot("clad-millboard", boards([mb, shade(mb, 0.06), shade(mb, -0.05), shade(mb,
     let o = "";
     Object.entries(WALLS).forEach(([k, [[sx, sz], [ux, uz], [nx, nz], len]]) => {
       const [NX, NZ] = [nx * ca - nz * sa, nx * sa + nz * ca];
-      if (NX * -0.42 + NZ * 1 >= -0.001) return;                    // facing away from us
+      if (NX * -0.42 * F + NZ * 1 >= -0.001) return;                    // facing away from us
       const at = (t, y) => P(sx + ux * t, y, sz + uz * t);
       const lit = 0.78 + 0.3 * (NX * L[0] + NZ * L[1]);
       o += poly([at(0, 0), at(len, 0), at(len, h), at(0, h)], bare ? LN.fill : shade(base, lit - 1), ol);
@@ -227,12 +229,14 @@ ${rot("clad-millboard", boards([mb, shade(mb, 0.06), shade(mb, -0.05), shade(mb,
     const VW = 1000, VH = 620;
     const w = s.w, d = s.d, h = s.h;
     // One fixed scale (fits the largest room, 8m × 6m × 3.5m), so only the dimension being changed moves.
-    const sc = Math.min(820 / (8 + 6 * 0.42), 390 / (3.5 + 0.3 + 6 * 0.24));   // px per metre
+    // Line mode draws larger, shrinking only for big rooms. The same scale either way round, so turning doesn't jump.
+    const sc = LINE ? RC.lineScale(s) : Math.min(820 / (8 + 6 * 0.42), 390 / (3.5 + 0.3 + 6 * 0.24));   // px per metre
     const fasc = 0.22 * sc, plinth = 0.12 * sc, over = 0.08 * sc;
     const W = w * sc, D = d * sc, Hh = h * sc - fasc;   // h is the overall height, roof included
     const dx = D * 0.42, dy = D * 0.24;
     const yb = 515;
-    const x0 = (VW - (W + dx)) / 2 + 10, x1 = x0 + W;
+    // line mode shows the left side wall (like the photo); otherwise the right
+    const x0 = LINE ? (VW - W + dx) / 2 + 10 : (VW - (W + dx)) / 2 + 10, x1 = x0 + W;
     const top = yb - Hh;
 
     const ext = s.exterior;
@@ -248,7 +252,7 @@ ${rot("clad-millboard", boards([mb, shade(mb, 0.06), shade(mb, -0.05), shade(mb,
 
     /* sky, distant range, trees, lawn */
     if (LINE) {
-      o += `<image href="assets/img/range-white.png" x="230" y="96" width="540" height="131" opacity=".32" preserveAspectRatio="xMidYMax meet"/>`;
+      o += `<image href="assets/img/range-white.png" x="300" y="74" width="400" height="97" opacity=".32" preserveAspectRatio="xMidYMax meet"/>`;
       o += `<path d="M20 ${yb}H${VW - 20}" stroke="${LN.stroke}" stroke-width="1" opacity=".55"/>`;
     } else {
     o += `<rect width="${VW}" height="${VH}" fill="url(#sky)"/>`;
@@ -276,11 +280,12 @@ ${rot("clad-millboard", boards([mb, shade(mb, 0.06), shade(mb, -0.05), shade(mb,
     /* side face (skewed): local x runs front to back, kx px per metre */
     const skew = -dy / dx, kx = dx / d;
     const side = ops.filter((o) => o.wall === "right").flatMap(RC.openingPanes);
-    o += `<g transform="matrix(1 ${skew} 0 1 ${x1} 0)">
-        <rect x="0" y="${top}" width="${dx}" height="${Hh}" fill="${clad}"/>
-        <rect x="0" y="${top}" width="${dx}" height="${Hh}" fill="#000" opacity="${LINE && !ext ? ".12" : ".22"}"/>
-        <rect x="0" y="${yb - plinth}" width="${dx}" height="${plinth}" fill="#2a2b2c"/>
-        ${side.map((p) => { const X = p.x * kx, Wd = p.w * kx, Y = yb - plinth - (p.y + p.h) * sc, Hp = p.h * sc, f = Math.max(2, 4 * kx / sc * 1.4);
+    const sx0 = LINE ? -dx : 0;
+    o += `<g transform="matrix(1 ${LINE ? -skew : skew} 0 1 ${LINE ? x0 : x1} 0)">
+        <rect x="${sx0}" y="${top}" width="${dx}" height="${Hh}" fill="${clad}"/>
+        <rect x="${sx0}" y="${top}" width="${dx}" height="${Hh}" fill="#000" opacity="${LINE && !ext ? ".12" : ".22"}"/>
+        <rect x="${sx0}" y="${yb - plinth}" width="${dx}" height="${plinth}" fill="${LINE ? LN.roof : "#2a2b2c"}"/>
+        ${side.map((p) => { const X = sx0 + p.x * kx, Wd = p.w * kx, Y = yb - plinth - (p.y + p.h) * sc, Hp = p.h * sc, f = Math.max(2, 4 * kx / sc * 1.4);
           return `<rect x="${X}" y="${Y}" width="${Wd}" height="${Hp}" fill="${frame}"/><rect x="${X + f}" y="${Y + 4}" width="${Wd - f * 2}" height="${Hp - 8}" fill="#6f7d80" opacity=".75"/><path d="M${X + Wd * 0.2} ${Y + 4}l${Wd * 0.25} 0l${-Wd * 0.35} ${Hp * 0.6}l${-Wd * 0.1} 0z" fill="#fff" opacity=".14"/>${p.handle ? `<rect x="${X + Wd - f - 3}" y="${Y + Hp * 0.5}" width="2" height="14" fill="#9a9a9a"/>` : ""}`; }).join("")}
       </g>`;
 
@@ -290,12 +295,18 @@ ${rot("clad-millboard", boards([mb, shade(mb, 0.06), shade(mb, -0.05), shade(mb,
 
     /* flat roof: top face, fascia, side edge */
     const LS = LINE ? ` stroke="${LN.stroke}" stroke-width="1.6" stroke-linejoin="round"` : "";
-    o += `<path d="M${x0 - over} ${top - fasc}L${x0 - over + dx + over * 0.6} ${top - fasc - dy - over * 0.3}L${x1 + over + dx} ${top - fasc - dy - over * 0.3}L${x1 + over} ${top - fasc}Z" fill="${LINE ? LN.roof : "#4a4b4d"}"${LS}/>`;
+    const ry = top - fasc - dy - over * 0.3;
+    o += LINE
+      ? `<path d="M${x1 + over} ${top - fasc}L${x1 + over - dx - over * 0.6} ${ry}L${x0 - over - dx} ${ry}L${x0 - over} ${top - fasc}Z" fill="${LN.roof}"${LS}/>`
+      : `<path d="M${x0 - over} ${top - fasc}L${x0 - over + dx + over * 0.6} ${ry}L${x1 + over + dx} ${ry}L${x1 + over} ${top - fasc}Z" fill="#4a4b4d"/>`;
     o += `<rect x="${x0 - over}" y="${top - fasc}" width="${W + over * 2}" height="${fasc}" fill="${LINE ? LN.roof : "#262729"}"${LS}/>`;
-    o += `<path d="M${x1 + over} ${top - fasc}L${x1 + over + dx} ${top - fasc - dy - over * 0.3}V${top - dy - over * 0.3}L${x1 + over} ${top}Z" fill="${LINE ? LN.roof : "#1b1c1d"}"${LS}/>`;
+    o += LINE
+      ? `<path d="M${x0 - over} ${top - fasc}L${x0 - over - dx} ${ry}V${ry + fasc}L${x0 - over} ${top}Z" fill="${LN.roof}"${LS}/>`
+      : `<path d="M${x1 + over} ${top - fasc}L${x1 + over + dx} ${ry}V${top - dy - over * 0.3}L${x1 + over} ${top}Z" fill="#1b1c1d"/>`;
     if (LINE) {
       /* wall outlines: front face and the skewed side face */
-      o += `<path d="M${x0} ${top}V${yb}H${x1}V${top}M${x1} ${yb}L${x1 + dx} ${yb - dy}V${top - dy}M${x0} ${yb - plinth}H${x1}L${x1 + dx} ${yb - plinth - dy}" fill="none"${LS}/>`;
+      o += `<path d="M${x1} ${top}V${yb}H${x0}V${top}M${x0} ${yb}L${x0 - dx} ${yb - dy}V${top - dy}M${x1} ${yb - plinth}H${x0}L${x0 - dx} ${yb - plinth - dy}" fill="none"${LS}/>`;
+      o += `<g class="geo" data-x0="${x0}" data-x1="${x1}" data-top="${top}" data-yb="${yb}" data-dx="${dx}" data-dy="${dy}" data-fasc="${fasc}" data-over="${over}" data-plinth="${plinth}"></g>`;
     }
 
     if (panes.length) {
@@ -349,15 +360,15 @@ ${rot("clad-millboard", boards([mb, shade(mb, 0.06), shade(mb, -0.05), shade(mb,
     }
 
     /* dimensions */
-    const dimY = yb + 62, hx = x0 - 34;
+    const dimY = yb + 62, hx = LINE ? x1 + 34 : x0 - 34;
     const dc = LINE ? LN.dim : "#3b3b3b";
     o += `<g stroke="${dc}" stroke-width="1" fill="${dc}" font-family="Jost, sans-serif" font-size="13" letter-spacing="1.5">
       <path d="M${x0} ${dimY}H${x1}M${x0} ${dimY - 6}V${dimY + 6}M${x1} ${dimY - 6}V${dimY + 6}"/>
       <text x="${x0 + W / 2}" y="${dimY - 8}" text-anchor="middle" stroke="none">${w.toFixed(1)} M ${(s.dimLabels || ["WIDE"])[0]}</text>
-      <path d="M${x1 + 14} ${dimY - 4}L${x1 + 14 + dx} ${dimY - 4 - dy}"/>
-      <text x="${x1 + 22 + dx / 2}" y="${dimY - 10 - dy / 2}" stroke="none">${d.toFixed(1)} M ${(s.dimLabels || [0, "DEEP"])[1]}</text>
+      <path d="${LINE ? `M${x0 - 14} ${dimY - 4}L${x0 - 14 - dx} ${dimY - 4 - dy}` : `M${x1 + 14} ${dimY - 4}L${x1 + 14 + dx} ${dimY - 4 - dy}`}"/>
+      <text x="${LINE ? x0 - 22 - dx / 2 : x1 + 22 + dx / 2}" y="${dimY - 10 - dy / 2}" stroke="none"${LINE ? ' text-anchor="end"' : ""}>${d.toFixed(1)} M ${(s.dimLabels || [0, "DEEP"])[1]}</text>
       <path d="M${hx} ${top - fasc}V${yb}M${hx - 6} ${top - fasc}H${hx + 6}M${hx - 6} ${yb}H${hx + 6}"/>
-      <text x="${hx - 10}" y="${(top - fasc + yb) / 2}" text-anchor="middle" stroke="none" transform="rotate(-90 ${hx - 10} ${(top - fasc + yb) / 2})">${h.toFixed(2)} M HIGH</text>
+      <text x="${LINE ? hx + 16 : hx - 10}" y="${(top - fasc + yb) / 2}" text-anchor="middle" stroke="none" transform="rotate(-90 ${LINE ? hx + 16 : hx - 10} ${(top - fasc + yb) / 2})">${h.toFixed(2)} M HIGH</text>
     </g>`;
 
     /* edit layer: drag doors and windows on the wall facing you */
