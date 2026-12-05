@@ -23,7 +23,7 @@
   const sideBot = (x) => lerp(700, 732, (x - 125) / (W0 - 125));
 
   // T: the live drawing's corners in photo units, set by measure(). Starts as a rough guess.
-  let T = { x0: 500, x1: 1100, top: 420, yb: 760, dx: 150, dy: 86, fasc: 40, over: 14 };
+  let T = { x0: 500, x1: 1100, top: 420, yb: 760, dx: 150, dy: 86, fasc: 40, over: 14, plinth: 12, board: 18 };
   const ex = (x) => T.x0 + (x - W0) * (T.x1 - T.x0) / (W1 - W0);
   const ey = (t) => lerp(T.top, T.yb, t);
   const ry = () => T.top - T.fasc - T.dy - T.over * .3;
@@ -52,12 +52,31 @@
   const FILLS = [
     { c: "#402c1c", p: [[125, 335], [W0, 256], [W0, 732], [125, 700]], e: () => [[T.x0 - T.dx, T.top - T.dy], [T.x0, T.top], [T.x0, T.yb], [T.x0 - T.dx, T.yb - T.dy]] },
     { c: "rgba(219,148,86,.5)", p: [[W0, 256], [W1, 318], [W1, 722], [W0, 732]], e: () => [[T.x0, T.top], [T.x1, T.top], [T.x1, T.yb], [T.x0, T.yb]] },
+    { c: "#494b3f", p: [[1452, 243], [1452, 243], [105, 283], [335, 152]], e: () => [[T.x1 + T.over, T.top - T.fasc], [T.x1 + T.over - T.dx - T.over * .6, ry()], [T.x0 - T.over - T.dx, ry()], [T.x0 - T.over, T.top - T.fasc]] },   // roof top, hidden in the photo
     { c: "#494b3f", p: G[1].p, e: G[1].e },
     { c: "#494b3f", p: G[0].p, e: G[0].e }
   ];
   const gFill = document.createElementNS(NS, "g");
   svg.appendChild(gFill);
   FILLS.forEach((f) => { f.el = document.createElementNS(NS, "path"); f.el.style.fill = f.c; f.el.style.stroke = "none"; f.el.style.strokeDasharray = "none"; gFill.appendChild(f.el); });
+  // cladding grooves: they form on the walls as the building takes shape, landing on the live drawing's boards
+  const gBoards = document.createElementNS(NS, "path");
+  gBoards.style.cssText = "fill:none;stroke:rgba(26,15,6,.6);stroke-width:1;stroke-dasharray:none;vector-effect:non-scaling-stroke";
+  svg.appendChild(gBoards);
+  const boardsPath = (m) => {
+    // fractions of the wall's height for each groove, taken from the live drawing
+    const H = T.yb - T.top, out = [];
+    for (let y = T.plinth + T.board; y < H - 2; y += T.board) out.push(y / H);
+    const L = (a, b, t) => lerp(a, b, t), seg = (pa, pb, ea, eb, f) => {
+      const p0 = [pa[0][0], L(pa[0][1], pa[1][1], 1 - f)], p1 = [pb[0][0], L(pb[0][1], pb[1][1], 1 - f)];
+      const e0 = [ea[0], L(ea[1], ea[2], 1 - f)], e1 = [eb[0], L(eb[1], eb[2], 1 - f)];
+      return `M${L(p0[0], e0[0], m).toFixed(1)} ${L(p0[1], e0[1], m).toFixed(1)}L${L(p1[0], e1[0], m).toFixed(1)} ${L(p1[1], e1[1], m).toFixed(1)}`;
+    };
+    return out.map((f) =>
+      // front: left edge to right edge; side: far edge to the corner
+      seg([[W0, 256], [W0, 732]], [[W1, 318], [W1, 722]], [T.x0, T.top, T.yb], [T.x1, T.top, T.yb], f) +
+      seg([[125, 335], [125, 700]], [[W0, 256], [W0, 732]], [T.x0 - T.dx, T.top - T.dy, T.yb - T.dy], [T.x0, T.top, T.yb], f)).join("");
+  };
   const gLines = document.createElementNS(NS, "g");
   svg.appendChild(gLines);
   G.forEach((g, i) => {
@@ -94,7 +113,7 @@
     const at = (x, y) => [((M.a * x + M.c * y + M.e) - OX) / K, ((M.b * x + M.d * y + M.f) - OY) / K];
     const v = (n) => +g.dataset[n];
     const [x0, top] = at(v("x0"), v("top")), [x1, yb] = at(v("x1"), v("yb"));
-    T = { x0, x1, top, yb, dx: v("dx") * k, dy: v("dy") * k, fasc: v("fasc") * k, over: v("over") * k };
+    T = { x0, x1, top, yb, dx: v("dx") * k, dy: v("dy") * k, fasc: v("fasc") * k, over: v("over") * k, plinth: v("plinth") * k, board: v("board") * k };
   };
 
   /* ---------- timeline ---------- */
@@ -129,6 +148,8 @@
       f.el.setAttribute("d", "M" + f.p.map((pt, j) => lerp(pt[0], e[j][0], m).toFixed(1) + " " + lerp(pt[1], e[j][1], m).toFixed(1)).join("L") + "Z");
       f.el.style.opacity = fo;
     });
+    gBoards.setAttribute("d", boardsPath(m));
+    gBoards.style.opacity = span(p, .34, .56);
     G.forEach((g) => {
       const e = g.e();
       const pts = g.p.map((pt, j) => [lerp(pt[0], e[j][0], m), lerp(pt[1], e[j][1], m)]);
