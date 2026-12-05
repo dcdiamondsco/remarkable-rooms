@@ -65,8 +65,7 @@
   });
   const photo = canvas.querySelector(".dintro-photo");
   const shade = canvas.querySelector(".dintro-shade");
-  const hint = canvas.querySelector(".dintro-hint");
-  const note = canvas.querySelector(".dintro-note");
+  const hint = canvas.querySelector(".scroll-arrow");
   const veil = canvas.querySelector(".dintro-veil");
   const builder = document.getElementById("builder");
   const panel = builder.querySelector(".panel");
@@ -105,7 +104,6 @@
     svg.style.opacity = 1 - x;
     shade.style.opacity = g;
     hint.style.opacity = 1 - span(p, 0, .08);
-    note.style.opacity = 1 - span(p, .18, .3);
     veil.style.opacity = 1 - span(p, .02, .2);
     // options panel: waits in place and fades in as the drawing settles
     const o = span(p, .55, .72);

@@ -612,3 +612,14 @@ img.range-art { display: block; width: 100%; height: auto; pointer-events: none;
 @view-transition { navigation: auto; }
 .hero-slide.active img { view-transition-name: rg-photo; }
 @media (max-width: 1000px) { .site-header .bar { height: 64px; } }
+
+/* down arrow: shown on the home hero after Design my room is pressed, and at the top of Design my room */
+.scroll-arrow { position: absolute; left: 50%; bottom: 30px; z-index: 3; width: 24px; margin-left: -12px; color: #fff; pointer-events: none; }
+.scroll-arrow svg { display: block; width: 24px; height: 40px; animation: arrowBob 2s var(--ease) infinite; }
+@keyframes arrowBob { 0%, 100% { transform: translateY(0); opacity: .75; } 50% { transform: translateY(8px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .scroll-arrow svg { animation: none; } }
+.hero .scroll-arrow { opacity: 0; transition: opacity .35s var(--ease); }
+.hero.leaving .scroll-arrow { opacity: 1; }
+.hero .hero-inner { transition: opacity .35s var(--ease); }
+.hero.leaving .hero-inner { opacity: 0; }
+@media (max-width: 600px) { .wa-float { transition: opacity .35s var(--ease); } .to-design .wa-float { opacity: 0; } }
