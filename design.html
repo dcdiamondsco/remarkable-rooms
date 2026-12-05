@@ -8,12 +8,52 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;350;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=202612040721">
+  <link rel="stylesheet" href="assets/css/site.css?v=202612050900">
+  <link rel="stylesheet" href="assets/css/design.css?v=202612050900">
+  <link rel="preload" as="image" href="assets/img/concepts/cedar-studio-on-a-stone-terrace.jpg" imagesrcset="assets/img/concepts/cedar-studio-on-a-stone-terrace-sm.jpg 800w, assets/img/concepts/cedar-studio-on-a-stone-terrace.jpg 1536w" imagesizes="100vw">
+  <script>if (/[?&]w=/.test(location.search)) document.documentElement.classList.add("intro-off");</script>
   <link rel="icon" href="assets/img/mark-white.png">
 </head>
-<body class="builder-page no-footer" data-page="design">
+<body class="builder-page has-hero no-footer" data-page="design">
 
-  <main class="builder">
+  <section class="dintro" id="dintro" aria-label="Design my room introduction">
+    <div class="dintro-pin">
+      <img class="dintro-photo" src="assets/img/concepts/cedar-studio-on-a-stone-terrace.jpg"
+        srcset="assets/img/concepts/cedar-studio-on-a-stone-terrace-sm.jpg 800w, assets/img/concepts/cedar-studio-on-a-stone-terrace.jpg 1536w" sizes="100vw"
+        alt="Concept image of a cedar clad garden room with a flat roof and wide sliding doors on a stone terrace" fetchpriority="high">
+      <div class="dintro-shade"></div>
+      <svg class="dintro-lines" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <image class="dintro-range" href="assets/img/range-white.png" x="438" y="88" width="660" height="161"/>
+        <g class="dims">
+          <path d="M288 800v-14M1248 800v-14M288 793H630M906 793H1248"/>
+          <text x="768" y="798" text-anchor="middle">MADE TO MEASURE</text>
+          <path d="M1290 305h14M1290 745h14M1297 305V470M1297 580V745"/>
+          <text x="1297" y="525" text-anchor="middle" transform="rotate(-90 1297 525)">YOUR HEIGHT</text>
+        </g>
+      </svg>
+
+      <div class="dintro-copy">
+        <p class="eyebrow light">Design my room</p>
+        <h1>See it first.<br><em>Then make it yours.</em></h1>
+        <p class="dintro-lede">Set the size, place your doors and windows and choose your finishes. It only takes a few minutes, and we will turn it into a tailored design for your garden.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#builder" data-intro-play>Start designing</a>
+        </div>
+      </div>
+
+      <div class="dintro-copy2">
+        <p class="eyebrow light">Every line, considered</p>
+        <h2>Now it's your turn.</h2>
+        <a class="btn btn-primary" href="#builder" data-intro-skip>Begin with the size</a>
+      </div>
+
+      <div class="dintro-hint" aria-hidden="true"><span>Scroll</span><i></i></div>
+      <p class="dintro-note">Concept image</p>
+      <button type="button" class="dintro-skip" data-intro-skip>Skip intro</button>
+    </div>
+  </section>
+
+  <main class="builder" id="builder">
     <section class="stage" aria-label="Your design">
       <div class="stage-top"><span>Your design · <strong id="stageTitle">Your garden room</strong></span><span id="stageSize"></span></div>
       <div class="stage-view" id="stageView"></div>
@@ -34,11 +74,12 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="assets/js/config.js?v=202612040721"></script>
-  <script src="assets/js/site.js?v=202612040721"></script>
-  <script src="assets/js/forms.js?v=202612040721"></script>
-  <script src="assets/js/builder-render.js?v=202612040721"></script>
-  <script src="assets/js/builder-walls.js?v=202612040721"></script>
-  <script src="assets/js/builder.js?v=202612040721"></script>
+  <script src="assets/js/config.js?v=202612050900"></script>
+  <script src="assets/js/site.js?v=202612050900"></script>
+  <script src="assets/js/forms.js?v=202612050900"></script>
+  <script src="assets/js/builder-render.js?v=202612050900"></script>
+  <script src="assets/js/builder-walls.js?v=202612050900"></script>
+  <script src="assets/js/builder.js?v=202612050900"></script>
+  <script src="assets/js/design-intro.js?v=202612050900"></script>
 </body>
 </html>
