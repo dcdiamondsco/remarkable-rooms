@@ -10,28 +10,18 @@
    Phones: the drawing settles in a band at the top and the options scroll up beneath it. */
 :root { --band: calc(64px + 40vh); --left: 58vw; --head: 86px; }
 .dcanvas { position: fixed; inset: 0; z-index: 3; overflow: hidden; background: #0e1011; color: #fff; }
-.dintro-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-/* photo space: 1536 x 1024, placed on screen by design-intro.js */
-.pspace, .rwrap .rr { position: absolute; left: 0; top: 0; width: 1536px; height: 1024px; transform-origin: 0 0; pointer-events: none; }
-.rwrap { position: absolute; inset: 0; pointer-events: none; transition: opacity .35s; }
-.pspace i { position: absolute; inset: 0; display: block; background: url(../img/concepts/cedar-studio-on-a-stone-terrace.jpg) 0 0/100% 100%; will-change: transform, opacity; }
-/* the realistic room: faces cut from the photo, each mapped into the photo's perspective */
-.rr-face { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; }
-.rr-face b, .rr-face i { position: absolute; display: block; }
-.rr-clad, .rr-tint, .rr-dim, .rr-glow { inset: 0; }
-.rr-tint { mix-blend-mode: multiply; }
-.rr-dim { background: rgba(12,9,6,.6); }
-.rr-glow { background: linear-gradient(180deg, rgba(18,10,4,.5), rgba(255,176,90,.14) 5%, transparent 16%), linear-gradient(0deg, rgba(0,0,0,.28), transparent 10%); }
-.rr-fascia { background: url(../img/real/fascia.jpg) 0 0/100% 100%; }
-.rr-fside { filter: brightness(.72); }
-.rr-soffit { background: #2b231b; overflow: visible; }
-.rr-soffit i { width: 16px; height: 9px; margin: -4px 0 0 -8px; border-radius: 50%; background: radial-gradient(#fff6dc 20%, #ffbf6a 50%, transparent 72%); box-shadow: 0 0 22px 8px rgba(255,178,92,.45); }
-.rr-ground { background: radial-gradient(closest-side, rgba(0,0,0,.6), rgba(0,0,0,.25) 70%, transparent); }
-/* doors and windows are placed on the black and white drawing; the realistic room steps aside */
-.dcanvas.editing .rwrap { opacity: 0; }
-.dcanvas:not(.editing) .stage { visibility: hidden; }
+.dintro-photo, .dintro-lines { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 50%; will-change: transform; pointer-events: none; }
+.dintro-photo { object-fit: cover; will-change: transform, opacity, filter; }
+.dintro-lines { overflow: visible; }
+.dintro-shade { position: absolute; inset: 0; pointer-events: none; background:
+  linear-gradient(90deg, rgba(10,11,12,.55) 0%, rgba(10,11,12,.2) 45%, transparent 70%),
+  radial-gradient(ellipse at 50% 55%, rgba(14,16,17,.55), rgba(14,16,17,.95)); opacity: 0; }
+.dintro-lines path { fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; vector-effect: non-scaling-stroke; }
+.dintro-lines path.strong { stroke-width: 2; }
+.dintro-lines path.fine { stroke-width: .9; stroke: rgba(255,255,255,.7); }
+.dintro-lines .light { fill: #fff; opacity: 0; filter: drop-shadow(0 0 6px rgba(255,255,255,.9)); }
 
-.dcanvas .stage { position: absolute; top: var(--head); left: 0; width: var(--left); bottom: 0; height: auto; background: none; display: flex; }
+.dcanvas .stage { position: absolute; top: var(--head); left: 0; width: var(--left); bottom: 0; height: auto; background: none; opacity: 0; display: flex; }
 .dcanvas .stage-view { flex: 1; padding: 2vh 4% 4vh; }
 
 .drunway { height: 170vh; }

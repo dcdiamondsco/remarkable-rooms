@@ -65,14 +65,9 @@
   RC.budgets.forEach((name, i) => { BUDGETS["k" + i] = { name }; });
 
   /* ---------- state ---------- */
-  // No cladding chosen until the client picks one.
-  // Starts as the building in the home page photo: 5.6m × 3.6m, sliding doors and a tall window.
-  const PHOTO_OPENINGS = () => [
-    { wall: "front", type: "sliding", x: 0.85, w: 3.15, y: 0, h: 2 },
-    { wall: "front", type: "window", x: 4.6, w: 0.5, y: 0.12, h: 1.9 }
-  ];
-  const DEFAULT = { w: 5.6, d: 3.6, h: 2.5, exterior: null, boardDir: "horizontal", mb: "golden", shipFinish: "natural", colour: "forest", frame: "anthracite",
-    openings: PHOTO_OPENINGS(), wallTab: "front", sel: -1, use: null, flooring: "engineered", budget: null,
+  // Starts plain: no cladding, doors or windows until the client picks them.
+  const DEFAULT = { w: 4, d: 3, h: 2.5, exterior: null, boardDir: "horizontal", mb: "golden", shipFinish: "natural", colour: "forest", frame: "anthracite",
+    openings: [], wallTab: "front", sel: -1, use: null, flooring: "engineered", budget: null,
     customHex: "#6a7f8c", hue: 205, shade: 48, paintNote: "", paintTab: "signature" };
   const OT = RC.OPENING_TYPES;
   const WALL_KEYS = { f: "front", r: "right", l: "left", b: "back" };
@@ -81,7 +76,7 @@
     .map((a) => ({ wall: WALL_KEYS[a[0]], type: a[1], x: +a[2] || 0, w: +a[3] || OT[a[1]].w, y: +a[4] || 0, h: +a[5] || 1 })).slice(0, 30);
   const hasDoor = () => S.openings.some((o) => OT[o.type].door);
   let S = { ...DEFAULT };
-  const KEY = "rc-design-v3";
+  const KEY = "rc-design-v2";
   const clampNum = (v, [lo, hi, st]) => { const n = parseFloat(v); if (isNaN(n)) return null; return +(Math.round(Math.min(hi, Math.max(lo, n)) / st) * st).toFixed(2); };
   const encode = () => new URLSearchParams({ w: S.w, d: S.d, h: S.h, e: S.exterior || "", bd: S.boardDir, mb: S.mb, sf: S.shipFinish, c: S.colour, fr: S.frame,
     o: encodeOpenings(), u: S.use || "", f: S.flooring, b: S.budget || "", ch: S.customHex || "", pn: S.paintNote || "" }).toString();
@@ -102,7 +97,7 @@
   let startStep = 0;
   try { const saved = localStorage.getItem(KEY); if (saved) S = { ...S, ...JSON.parse(saved) }; } catch (e) {}
   if (params.has("w")) { S = { ...S, ...decode(location.search) }; startStep = 5; }
-  else if (params.get("use") === "sauna") { S.use = "sauna"; S.w = 2.5; S.d = 2; S.h = 2.3; S.flooring = "tile"; S.openings = [{ wall: "front", type: "door", x: 0.8, w: 0.9, y: 0, h: 1.8 }]; }
+  else if (params.get("use") === "sauna") { S.use = "sauna"; S.w = 2.5; S.d = 2; S.h = 2.3; S.flooring = "tile"; }
   if (!USES[S.use]) S.use = null;
   if (S.exterior === "boardbatten") { S.exterior = "shiplap"; S.shipFinish = "painted"; S.boardDir = "vertical"; }
   if (S.exterior && !EXTERIOR[S.exterior]) S.exterior = null;
@@ -303,7 +298,6 @@
   const reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   let shownView = "front", spinning = null;
   function drawRoom() {
-    if (RC.onRoom) RC.onRoom(S, STEPS[cur] && STEPS[cur].id);
     const v = STEPS[cur] && STEPS[cur].id === "openings" ? (S.wallTab || "front") : "front";
     const el = document.getElementById("stageView"), html = RC.renderRoom(viewState(v));
     if (spinning) { spinning.html = html; return; }
@@ -437,7 +431,7 @@
       catch (e) { prompt("Copy this link to return to your design:", shareURL()); }
     };
     document.getElementById("printDesign").onclick = () => window.print();
-    document.getElementById("restart").onclick = () => { Object.keys(S).forEach((k) => delete S[k]); Object.assign(S, DEFAULT, { openings: PHOTO_OPENINGS() }); save(); maxReached = 0; renderStage(); go(0); };
+    document.getElementById("restart").onclick = () => { Object.keys(S).forEach((k) => delete S[k]); Object.assign(S, DEFAULT, { openings: [] }); save(); maxReached = 0; renderStage(); go(0); };
   }
 
   function wireSend() {
