@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Remarkable Garden Rooms | Bespoke garden rooms, Buckinghamshire</title>
+  <meta name="description" content="Bespoke garden rooms, garden saunas and fitted joinery, designed and built in Wingrave, Buckinghamshire. Covering Bucks, Oxfordshire and east Berkshire.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/mark-white.png">
+  <style>
+    :root { --ink: #141516; --charcoal: #222426; --paper: #f4f1ea; --stone: #6f6a62; --line: #ddd6c8; --timber: #a8714a; --white: #fff;
+      --serif: "Cormorant Garamond", Georgia, serif; --sans: "Jost", system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; overflow-x: clip; }
+    body { font: 350 17px/1.65 var(--sans); color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    h1, h2 { font-family: var(--serif); font-weight: 400; line-height: 1.08; margin: 0 0 18px; }
+    h1 { font-size: clamp(42px, 6.5vw, 78px); }
+    h2 { font-size: clamp(32px, 4.2vw, 50px); }
+    .eyebrow { display: block; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; margin-bottom: 18px; }
+    .lede { font-size: clamp(18px, 1.6vw, 21px); max-width: 620px; }
+    .muted { color: var(--stone); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 16px 28px; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; border: 1px solid transparent; cursor: pointer; font-family: var(--sans); }
+    .btn-primary { background: var(--timber); color: var(--white); }
+    .btn-ghost { border-color: rgba(255,255,255,.6); color: var(--white); }
+    .btn-dark { background: var(--ink); color: var(--white); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+
+    header { position: absolute; inset: 0 0 auto; z-index: 3; }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 14px; color: var(--white); text-decoration: none; }
+    .brand img { width: 96px; flex: none; }
+    .brand strong { font-weight: 500; font-size: 14px; letter-spacing: .26em; }
+    header nav a { color: var(--white); text-decoration: none; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; }
+
+    .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; color: var(--white); background: var(--charcoal); }
+    .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,.05) 35%, rgba(0,0,0,.65) 100%); }
+    .hero .wrap { position: relative; z-index: 2; padding-bottom: clamp(60px, 10vh, 110px); width: 100%; }
+
+    section.block { padding: clamp(70px, 9vw, 120px) 0; }
+    .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
+    .tile { margin: 0; }
+    .tile img { aspect-ratio: 4/3; object-fit: cover; width: 100%; }
+    .tile figcaption { padding: 14px 0 0; }
+    .tile strong { display: block; font-family: var(--serif); font-size: 26px; font-weight: 400; }
+    .tile span { color: var(--stone); font-size: 15.5px; }
+
+    .dark { background: var(--charcoal); color: #e8e1d5; }
+    .dark .muted { color: #bdb6ab; }
+    .points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 40px; }
+    .points h3 { font-family: var(--serif); font-weight: 400; font-size: 26px; margin: 0 0 8px; color: var(--white); }
+    .points p { margin: 0; }
+
+    .contact { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(30px, 6vw, 80px); align-items: start; }
+    .details p { margin: 0 0 10px; }
+    .details a { text-decoration: none; border-bottom: 1px solid var(--line); }
+    form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--stone); }
+    input, textarea, select { font: inherit; padding: 13px 14px; border: 1px solid var(--line); background: var(--white); color: var(--ink); border-radius: 0; }
+    textarea { min-height: 130px; resize: vertical; }
+    .hp { display: none !important; }
+    .form-foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .form-foot small { color: var(--stone); max-width: 380px; }
+    .done { display: none; padding: 30px; background: var(--white); border: 1px solid var(--line); }
+    .done.show { display: block; }
+
+    footer { background: var(--ink); color: #bdb6ab; padding: 40px 0; font-size: 14.5px; }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 860px) {
+      .tiles, .points, .contact { grid-template-columns: 1fr; }
+      form { grid-template-columns: 1fr; }
+      header nav { display: none; }
+      .brand img { width: 72px; }
+      .brand strong { font-size: 12px; letter-spacing: .2em; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="img/mark-white.png" alt=""><strong>REMARKABLE GARDEN ROOMS</strong></a>
+      <nav><a href="#contact">Get in touch</a></nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <img src="img/cedar-studio-on-a-stone-terrace.jpg" alt="Cedar-clad garden room on a stone terrace">
+    <div class="wrap">
+      <span class="eyebrow">Bespoke garden rooms · Buckinghamshire</span>
+      <h1>Build the room your home is missing.</h1>
+      <p class="lede">Garden offices, gyms, studios, saunas and guest rooms, designed around the way you live and built to last by a local craftsman.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#contact">Arrange a free consultation</a>
+        <a class="btn btn-ghost" href="tel:07833925686">Call 07833 925686</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <span class="eyebrow muted">What we build</span>
+      <h2>Made to measure, inside and out.</h2>
+      <p class="lede muted">Every room is designed for your garden and built to order: insulated, wired and finished to the standard of the rest of your home.</p>
+      <div class="tiles">
+        <figure class="tile"><img src="img/sunlit-cedar-garden-office-interior-1-sm.jpg" alt="Garden office interior with a desk facing the garden" loading="lazy"><figcaption><strong>Garden rooms</strong><span>Offices, studios, gyms and guest rooms.</span></figcaption></figure>
+        <figure class="tile"><img src="img/sunlit-cedar-garden-sauna-sm.jpg" alt="Cedar garden sauna in the sun" loading="lazy"><figcaption><strong>Garden saunas</strong><span>Cabin and barrel saunas, built for year-round use.</span></figcaption></figure>
+        <figure class="tile"><img src="img/forest-green-garden-gym-studio-1-sm.jpg" alt="Forest green garden gym studio" loading="lazy"><figcaption><strong>Finishes you choose</strong><span>Cedar, larch, charred timber, shiplap or Millboard.</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block dark">
+    <div class="wrap">
+      <span class="eyebrow">Why Remarkable Garden Rooms</span>
+      <h2 style="color:#fff">One craftsman, from first sketch to final fit.</h2>
+      <div class="points">
+        <div><h3>Designed with you</h3><p class="muted">A free consultation at your home, so we can see the garden, access and services before anything is drawn.</p></div>
+        <div><h3>Built properly</h3><p class="muted">Insulated floors, walls and roof, quality glazing and electrics, so the room is comfortable in every season.</p></div>
+        <div><h3>Millboard certified</h3><p class="muted">A certified Millboard installer, for cladding and decking that won't rot, splinter or need oiling.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap contact">
+      <div class="details">
+        <span class="eyebrow muted">Get in touch</span>
+        <h2>Tell us about your garden room.</h2>
+        <p class="muted" style="margin-bottom:24px">Based in Wingrave, covering Buckinghamshire, Oxfordshire and east Berkshire. Consultations are free, with no obligation.</p>
+        <p><a href="tel:07833925686">07833 925686</a></p>
+        <p><a href="https://wa.me/447833925686">Message on WhatsApp</a></p>
+        <p><a href="mailto:remarkablegardenrooms@gmail.com">remarkablegardenrooms@gmail.com</a></p>
+      </div>
+      <div>
+        <form id="enquiry" name="enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
+          <input type="hidden" name="form-name" value="enquiry">
+          <input type="hidden" name="subject" value="New enquiry from the website">
+          <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="postcode">Postcode</label><input id="postcode" name="postcode" autocomplete="postal-code" required></div>
+          <div class="field full"><label for="message">Your project</label><textarea id="message" name="message" placeholder="What you'd like the room for, rough size and timing" required></textarea></div>
+          <div class="form-foot">
+            <small>We usually reply within one working day. Your details are only used to reply to you.</small>
+            <button class="btn btn-dark" type="submit">Send enquiry</button>
+          </div>
+        </form>
+        <div class="done" id="done"><h2 style="font-size:32px">Thank you.</h2><p class="muted" id="doneText">Your enquiry is on its way. We'll be in touch soon.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap"><span>© 2026 Remarkable Garden Rooms · Wingrave, Buckinghamshire</span><span>Creating beautiful spaces</span></div>
+  </footer>
+
+  <script>
+    // On Netlify the form posts to Netlify Forms. On the github.io draft it opens an email instead, so nothing is sent by mistake.
+    const form = document.getElementById("enquiry");
+    const live = !/(github\.io|localhost|127\.0\.0\.1)$/.test(location.hostname);
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const fd = new FormData(form), btn = form.querySelector("button");
+      if (!live) {
+        const body = ["name", "phone", "email", "postcode", "message"].map((k) => `${k}: ${fd.get(k)}`).join("\n");
+        location.href = `mailto:remarkablegardenrooms@gmail.com?subject=${encodeURIComponent(fd.get("subject"))}&body=${encodeURIComponent(body)}`;
+        return;
+      }
+      btn.disabled = true; btn.textContent = "Sending…";
+      try {
+        const res = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(fd).toString() });
+        if (!res.ok) throw new Error(res.status);
+        form.hidden = true; document.getElementById("done").classList.add("show");
+      } catch (err) {
+        btn.disabled = false; btn.textContent = "Send enquiry";
+        alert("Sorry, that didn't send. Please call or WhatsApp 07833 925686.");
+      }
+    });
+  </script>
+</body>
+</html>
