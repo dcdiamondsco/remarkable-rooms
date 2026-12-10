@@ -345,16 +345,29 @@ p { margin: 0 0 1.1em; }
 .towns li span { color: var(--stone); font-size: 13px; font-variant-numeric: tabular-nums; }
 
 /* ---------- footer ---------- */
-.site-footer { background: var(--ink); color: #bdb6ab; padding: 90px 0 40px; font-size: 15px; position: relative; overflow: hidden; }
-.site-footer .range-art { color: rgba(255,255,255,.08); position: absolute; left: 0; right: 0; top: 0; pointer-events: none; }
-.foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; position: relative; }
-.foot-grid h5 { font-family: var(--sans); font-size: 11.5px; letter-spacing: .24em; text-transform: uppercase; color: #e8e1d5; margin: 0 0 18px; font-weight: 500; }
-.foot-grid a { text-decoration: none; display: block; padding: 3px 0; transition: color .3s; }
-.foot-grid a:hover { color: var(--white); }
-.foot-grid .brand { color: var(--white); margin-bottom: 20px; }
-.foot-base { margin-top: 70px; padding-top: 26px; border-top: 1px solid rgba(255,255,255,.1); display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; font-size: 13px; color: #8a847b; position: relative; }
-@media (max-width: 860px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 520px) { .foot-grid { grid-template-columns: 1fr; } }
+.site-footer {
+  background: #000;
+  color: #dfdfdf;
+  padding: 14px 0;
+  font-size: .8125rem;
+  line-height: 1.5;
+  text-align: center;
+}
+.foot-details {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 4px 18px;
+  margin-block: 0;
+  list-style: none;
+}
+.foot-details strong { color: #fff; }
+.foot-details a { color: inherit; text-underline-offset: .2em; overflow-wrap: anywhere; }
+.foot-details a:hover, .foot-details a:focus-visible { color: #fff; }
+@media (max-width: 600px) {
+  .foot-details { flex-direction: column; align-items: center; }
+}
 
 /* ---------- floating whatsapp ---------- */
 .wa-float {
@@ -478,7 +491,6 @@ img.range-art { display: block; width: 100%; height: auto; pointer-events: none;
 .cta-band img.range-art { opacity: .16; margin: 80px auto 0; max-width: 1100px; }
 .page-head img.range-art { position: absolute; right: -6%; bottom: -10%; width: 58%; opacity: .1; }
 .page-head .wrap { position: relative; z-index: 1; }
-.site-footer img.range-art { position: absolute; left: 50%; top: 30px; transform: translateX(-50%); width: min(1400px, 110%); opacity: .05; }
 .brand-mark { width: auto; height: 30px; }
 .site-header.solid .brand-mark { height: 26px; }
 .eyebrow.light { color: #e2c6a6; }

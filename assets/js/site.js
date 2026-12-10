@@ -51,35 +51,13 @@
     const footer = document.createElement("footer");
     footer.className = "site-footer";
     footer.innerHTML = `
-      <img class="range-art" src="assets/img/range-white.png" alt="" aria-hidden="true">
-      <div class="wrap">
-        <div class="foot-grid">
-          <div>
-            <a class="brand" href="index.html">
-              <img class="brand-mark" src="assets/img/mark-white.png" alt="">
-              <span class="brand-word"><strong>REMARKABLE GARDEN ROOMS</strong><span>Creating beautiful spaces</span></span>
-            </a>
-            <p>Bespoke garden rooms and fitted joinery, designed and built by ${c.owner}, ${c.baseVillage}, ${c.baseCounty}.</p>
-          </div>
-          <div>
-            <h5>Explore</h5>
-            <a href="index.html">Home</a><a href="gallery.html">Gallery</a><a href="design.html">Design my room</a><a href="book.html">Book a consultation</a><a href="contact.html">Contact</a>
-          </div>
-          <div>
-            <h5>Contact</h5>
-            <a href="tel:${c.phoneTel}">${c.phoneDisplay}</a>
-            <a href="${RC.waLink()}" target="_blank" rel="noopener">WhatsApp</a>
-            <a href="mailto:${c.email}">${c.email}</a>
-          </div>
-          <div>
-            <h5>Where we work</h5>
-            <p>${c.serviceAreaText}</p>
-          </div>
-        </div>
-        <div class="foot-base">
-          <span>© ${new Date().getFullYear()} Remarkable Garden Rooms</span>
-        </div>
-      </div>`;
+      <ul class="wrap foot-details" role="list">
+        <li>© 2026 <strong>Remarkable Garden Rooms</strong></li>
+        <li>Chiltern Road, Wingrave, HP22 4QQ</li>
+        <li>Company registration number *****</li>
+        <li><a href="mailto:${c.email}">${c.email}</a></li>
+        <li><a href="tel:${c.phoneTel}">${c.phoneDisplay}</a></li>
+      </ul>`;
     document.body.append(footer);
   }
 
