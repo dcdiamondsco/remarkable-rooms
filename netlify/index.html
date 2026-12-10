@@ -31,7 +31,7 @@
     .btn-dark { background: var(--ink); color: var(--white); }
     .btn-row { display: flex; flex-wrap: wrap; gap: 22px 16px; margin-top: 30px; }
 
-    header { position: absolute; inset: 0 0 auto; z-index: 3; background: rgba(20,21,22,.88); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    header { position: absolute; inset: 0 0 auto; z-index: 3; }
     header .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; gap: 20px; }
     /* Wordmark sits on top of a large black mountain range. */
     /* Clear background: the photo shows through. Black mountains with a thin white edge, white name on top. */
@@ -39,12 +39,12 @@
     header .wrap { justify-content: center; height: 140px; }
     .brand { position: relative; display: flex; align-items: flex-end; justify-content: center; color: var(--white); text-decoration: none; width: fit-content; max-width: 100%; height: 140px; padding-bottom: 30px; }
     .brand .range { position: absolute; left: 0; bottom: 8px; width: 100%; height: auto; opacity: .7; pointer-events: none; }
-    .brand strong { position: relative; font-weight: 500; font-size: 21px; letter-spacing: .3em; padding-left: .3em; white-space: nowrap; text-shadow: 0 1px 3px rgba(0,0,0,.55); }
+    .brand strong { position: relative; font-weight: 500; font-size: 21px; letter-spacing: .3em; padding-left: .3em; white-space: nowrap; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
     header nav a { color: var(--white); text-decoration: none; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; }
 
     .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; color: var(--white); background: var(--charcoal); }
     .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,.1) 30%, rgba(0,0,0,.65) 100%); }
+    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.18) 0%, rgba(0,0,0,.05) 30%, rgba(0,0,0,.6) 100%); }
     .hero .wrap { position: relative; z-index: 2; padding-bottom: clamp(120px, 24vh, 240px); width: 100%; }
 
     section.block { padding: clamp(70px, 9vw, 120px) 0; }
