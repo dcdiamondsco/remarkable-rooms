@@ -14,7 +14,7 @@ RC.contact = {
   phoneDisplay: "07833 925686",
   phoneTel: "+447833925686",          // used for the Call button
   whatsapp: "447833925686",           // international format, no + or spaces
-  email: "remarkablerooms@outlook.com",
+  email: "remarkablegardenrooms@gmail.com",
   baseVillage: "Wingrave",
   baseCounty: "Buckinghamshire",
   baseLatLng: [51.866, -0.742],
