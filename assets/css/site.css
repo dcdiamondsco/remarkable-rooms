@@ -607,3 +607,4 @@ img.range-art { display: block; width: 100%; height: auto; pointer-events: none;
 .stage-view svg.editing .hdl.ns { cursor: ns-resize; }
 .stage-view svg.editing .op-lbl { pointer-events: none; }
 .stage-view svg.editing { user-select: none; -webkit-user-select: none; }
+.hp { display: none !important; }

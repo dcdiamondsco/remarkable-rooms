@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;350;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=202612040721">
+  <link rel="stylesheet" href="assets/css/site.css?v=202612101402">
   <link rel="icon" href="assets/img/mark-white.png">
 </head>
 <body data-page="book">
@@ -32,8 +32,10 @@
         <div id="requestWrap" hidden>
           <h3 style="margin-bottom:6px">Request a consultation</h3>
           <p class="muted" style="margin-bottom:28px">Tell us when suits you and Paul will confirm a time by phone or email.</p>
-          <form id="bookForm" novalidate>
-            <input type="hidden" name="_subject" value="Consultation request from the website">
+          <form id="bookForm" name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+            <p class="hp" hidden><label>Leave this empty <input name="bot-field"></label></p>
+            <input type="hidden" name="design_link">
+            <input type="hidden" name="subject" value="Consultation request from the website">
             <div class="form-grid">
               <div class="field"><label for="k-name">Name</label><input id="k-name" name="name" autocomplete="name" required><div class="err">Please tell us your name.</div></div>
               <div class="field"><label for="k-email">Email</label><input id="k-email" name="email" type="email" autocomplete="email" required><div class="err">Please enter a valid email address.</div></div>
@@ -98,9 +100,9 @@
     </div>
   </section>
 
-  <script src="assets/js/config.js?v=202612101351"></script>
-  <script src="assets/js/site.js?v=202612040721"></script>
-  <script src="assets/js/forms.js?v=202612040721"></script>
-  <script src="assets/js/book.js?v=202612040721"></script>
+  <script src="assets/js/config.js?v=202612101402"></script>
+  <script src="assets/js/site.js?v=202612101402"></script>
+  <script src="assets/js/forms.js?v=202612101402"></script>
+  <script src="assets/js/book.js?v=202612101402"></script>
 </body>
 </html>
