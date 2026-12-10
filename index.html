@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;350;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=202612040721">
+  <link rel="stylesheet" href="assets/css/site.css?v=202612101400">
   <link rel="icon" href="assets/img/mark-white.png">
 </head>
 <body class="has-hero" data-page="home">
@@ -66,14 +66,14 @@
         </div>
         <div class="reveal">
           <p class="lede muted">Every room is designed around your garden, your plans for it and the way you live. Then it's built properly: a solid base, a well-insulated timber frame, quality glazing and a finish inside and out that will age well.</p>
-          <a class="btn btn-ghost" href="design.html" style="margin-top:12px">Design my room</a>
+          <div class="btn-row" style="margin-top:12px"><a class="btn btn-ghost" href="garden-rooms.html">Explore garden rooms</a><a class="btn btn-ghost" href="design.html" style="border-color:transparent">Design my room</a></div>
         </div>
       </div>
       <div class="spec-grid reveal">
         <div><h4>Made to measure</h4><p>Sized and laid out for your garden and how you'll use the room, not chosen from a catalogue.</p></div>
         <div><h4>Built for all seasons</h4><p>Insulated walls, floor and roof, so it's warm in January and comfortable in July.</p></div>
         <div><h4>Honest materials</h4><p>Cedar, oak, and other high quality finishes, chosen to look better with age.</p></div>
-        <div><h4>Finished inside</h4><p>Fitted desks, bars, bookcases and storage made in the same hand as the room itself.</p></div>
+        <div><h4>Finished inside</h4><p>Fitted desks, bars, bookcases and storage made in the same hand as the room itself. <a href="carpentry.html" style="color:#d8b896">See our carpentry</a></p></div>
       </div>
     </div>
     <img class="range-art" src="assets/img/range-white.png" alt="" aria-hidden="true">
@@ -114,6 +114,7 @@
       <div class="reveal">
         <p class="lede muted">Paul is a certified and recommended Millboard installer. Millboard gives the look of natural timber with very little upkeep, and we can build it into your project as cladding, the decking around your room, an outdoor kitchen and more.</p>
         <p class="muted">Unlike timber, it won't rot or splinter and never needs staining or oiling. Millboard decking comes with a 25 year residential warranty, and every board is fitted to Millboard's own standards.</p>
+        <a class="text-link" href="carpentry.html">Decks, cladding and bespoke carpentry</a>
       </div>
     </div>
   </section>
@@ -142,7 +143,7 @@
         <span class="eyebrow">Garden saunas</span>
         <h2>Your own sauna, a few steps from the back door.</h2>
         <p class="lede muted">We design and build outdoor saunas to suit your garden, from a compact cabin for two to a larger room with space to relax. Cedar lined, properly insulated and ventilated, with benches, lighting and the heater fitted, ready to use all year round.</p>
-        <div class="btn-row"><a class="btn btn-dark" href="design.html?use=sauna">Design your sauna</a><a class="btn btn-line" href="gallery.html">See the gallery</a></div>
+        <div class="btn-row"><a class="btn btn-dark" href="design.html?use=sauna">Design your sauna</a><a class="btn btn-line" href="saunas.html">More about saunas</a></div>
       </div>
     </div>
   </section>
@@ -175,16 +176,16 @@
     </div>
   </section>
 
-  <script src="assets/js/config.js?v=202612040721"></script>
+  <script src="assets/js/config.js?v=202612101400"></script>
   <script>
     // room-use tiles
     document.getElementById("usesGrid").innerHTML = RC.uses.map((u) => `
-      <a class="use-card reveal" href="${u.use ? "design.html?use=" + u.use : "contact.html"}">
+      <a class="use-card reveal" href="${u.use ? "design.html?use=" + u.use : "carpentry.html"}">
         <div class="ph"><img src="${u.sm}" alt="${u.name}" loading="lazy"></div>
         <div class="txt"><h3>${u.name}</h3><p>${u.line}</p></div>
       </a>`).join("");
   </script>
-  <script src="assets/js/site.js?v=202612040721"></script>
+  <script src="assets/js/site.js?v=202612101400"></script>
   <script>
     // put the WhatsApp icon into the CTA button
     document.querySelectorAll('.cta-band [data-c="wa"]').forEach((a) => a.innerHTML = RC.icons.whatsapp + "WhatsApp Paul");
