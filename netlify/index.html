@@ -84,14 +84,11 @@
     .done { display: none; padding: 30px; background: var(--white); border: 1px solid var(--line); }
     .done.show { display: block; }
 
-    footer { background: #000; color: #dfdfdf; padding: 14px 0; font-size: .8125rem; line-height: 1.5; text-align: center; }
-    footer .wrap { display: flex; justify-content: center; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; }
+    footer { background: #000; color: #dfdfdf; padding: 9px 16px; font-size: .8125rem; line-height: 1.45; text-align: center; }
+    footer p { margin: 0; }
     footer strong { color: #fff; }
     footer a { color: inherit; text-underline-offset: .2em; overflow-wrap: anywhere; }
     footer a:hover, footer a:focus-visible { color: #fff; }
-    @media (max-width: 600px) {
-      footer .wrap { flex-direction: column; align-items: center; }
-    }
 
     @media (max-width: 860px) {
       .tiles, .points, .contact { grid-template-columns: 1fr; }
@@ -184,13 +181,11 @@
   </section>
 
   <footer>
-    <div class="wrap">
-      <span>© 2026 <strong>Remarkable Garden Rooms</strong></span>
-      <span>Chiltern Road, Wingrave, HP22 4QQ</span>
-      <span>Company registration number *****</span>
-      <a href="mailto:remarkablegardenrooms@gmail.com">remarkablegardenrooms@gmail.com</a>
-      <a href="tel:+447833925686">07833 925686</a>
-    </div>
+    <p>© 2026 <strong>Remarkable Garden Rooms</strong> <span aria-hidden="true">·</span>
+      Chiltern Road, Wingrave, HP22 4QQ <span aria-hidden="true">·</span>
+      Company registration number ***** <span aria-hidden="true">·</span>
+      <a href="mailto:remarkablegardenrooms@gmail.com">remarkablegardenrooms@gmail.com</a> <span aria-hidden="true">·</span>
+      <a href="tel:+447833925686">07833 925686</a></p>
   </footer>
 
   <script>
