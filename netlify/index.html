@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="icon" href="img/mark-white.png">
+  <link rel="icon" href="img/mark-black-bold.png">
   <style>
     :root { --ink: #141516; --charcoal: #222426; --paper: #f4f1ea; --stone: #6f6a62; --line: #ddd6c8; --timber: #a8714a; --white: #fff;
       --serif: "Cormorant Garamond", Georgia, serif; --sans: "Jost", system-ui, sans-serif; }
@@ -34,8 +34,16 @@
     header { position: absolute; inset: 0 0 auto; z-index: 3; background: rgba(20,21,22,.88); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
     header .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; gap: 20px; }
     .brand { display: flex; align-items: center; gap: 14px; color: var(--white); text-decoration: none; }
-    .brand img { width: 132px; flex: none; filter: drop-shadow(0 1px 3px rgba(0,0,0,.55)); }
+    .brand img { width: 150px; flex: none; filter: drop-shadow(0 1px 3px rgba(0,0,0,.55)); }
     .brand strong { font-weight: 500; font-size: 14px; letter-spacing: .26em; }
+    /* Header options for David to compare: ?h=white (black logo on white) or ?h=navy (white logo on deep blue). */
+    .logo-light { display: none; }
+    html.h-white header { background: rgba(255,255,255,.96); box-shadow: 0 1px 0 var(--line); }
+    html.h-white .brand, html.h-white header nav a { color: var(--ink); }
+    html.h-white .logo-dark { display: none; }
+    html.h-white .logo-light { display: block; }
+    html.h-white .brand img { filter: none; }
+    html.h-navy header { background: rgba(12,24,40,.94); }
     header nav a { color: var(--white); text-decoration: none; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; }
 
     .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; color: var(--white); background: var(--charcoal); }
@@ -82,17 +90,17 @@
       .tile figcaption { order: -1; padding: 0 0 12px; }
       form { grid-template-columns: 1fr; }
       header nav { display: none; }
-      .brand img { width: 92px; }
+      .brand img { width: 100px; }
       .brand strong { font-size: 11.5px; letter-spacing: .17em; white-space: nowrap; }
       .brand { gap: 10px; }
     }
   </style>
 </head>
 <body>
+  <script>document.documentElement.classList.add(new URLSearchParams(location.search).get("h") === "navy" ? "h-navy" : "h-white");</script>
   <header>
     <div class="wrap">
-      <a class="brand" href="#top"><img src="img/mark-white-bold.png" alt=""><strong>REMARKABLE GARDEN ROOMS</strong></a>
-      <nav><a href="#contact">Get in touch</a></nav>
+      <a class="brand" href="#top"><img class="logo-dark" src="img/mark-white-bold.png" alt=""><img class="logo-light" src="img/mark-black-bold.png" alt=""><strong>REMARKABLE GARDEN ROOMS</strong></a>
     </div>
   </header>
 
