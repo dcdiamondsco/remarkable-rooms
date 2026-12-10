@@ -77,6 +77,9 @@
 
     @media (max-width: 860px) {
       .tiles, .points, .contact { grid-template-columns: 1fr; }
+      .tiles { gap: 34px; }
+      .tile { display: flex; flex-direction: column; }
+      .tile figcaption { order: -1; padding: 0 0 12px; }
       form { grid-template-columns: 1fr; }
       header nav { display: none; }
       .brand img { width: 72px; }
