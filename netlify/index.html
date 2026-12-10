@@ -35,11 +35,11 @@
     header .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; gap: 20px; }
     /* Wordmark sits on top of a large black mountain range. */
     /* Clear background: the photo shows through. Black mountains with a thin white edge, white name on top. */
-    header { background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 100%); }
+    header { background: none; }
     header .wrap { justify-content: center; height: 140px; }
-    .brand { position: relative; display: flex; align-items: flex-end; justify-content: center; color: var(--white); text-decoration: none; width: min(100%, 600px); height: 140px; padding-bottom: 30px; }
-    .brand .range { position: absolute; left: 4%; bottom: 8px; width: 92%; height: auto; opacity: 1; pointer-events: none; filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff); }
-    .brand strong { position: relative; font-weight: 500; font-size: 21px; letter-spacing: .3em; padding-left: .3em; white-space: nowrap; text-shadow: 0 1px 6px rgba(0,0,0,.9), 0 0 2px rgba(0,0,0,.8); }
+    .brand { position: relative; display: flex; align-items: flex-end; justify-content: center; color: var(--white); text-decoration: none; width: fit-content; max-width: 100%; height: 140px; padding-bottom: 30px; }
+    .brand .range { position: absolute; left: 0; bottom: 8px; width: 100%; height: auto; opacity: .7; pointer-events: none; }
+    .brand strong { position: relative; font-weight: 500; font-size: 21px; letter-spacing: .3em; padding-left: .3em; white-space: nowrap; text-shadow: 0 1px 3px rgba(0,0,0,.55); }
     header nav a { color: var(--white); text-decoration: none; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; }
 
     .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; color: var(--white); background: var(--charcoal); }
