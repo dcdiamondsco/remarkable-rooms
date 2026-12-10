@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;350;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=202612040721">
+  <link rel="stylesheet" href="assets/css/site.css?v=202612101400">
   <link rel="icon" href="assets/img/mark-white.png">
 </head>
 <body class="has-hero" data-page="home">
@@ -96,7 +96,7 @@
         <p>Today Paul designs and builds every room personally to your requirements. You deal with the person doing the work, from the first conversation to the day you get the keys.</p>
         <div class="facts">
           <div><strong>20+</strong><span>Years in construction</span></div>
-          <div><strong>Many</strong><span>Happy clients</span></div>
+          <div><strong>Millboard</strong><span>Certified installer</span></div>
           <div><strong>1</strong><span>Point of contact</span></div>
         </div>
         <div class="btn-row"><a class="btn btn-line" href="book.html">Book a consultation</a><a class="btn btn-line" href="contact.html" style="border-color:transparent">Contact us</a></div>
@@ -167,7 +167,7 @@
     <div class="wrap">
       <span class="eyebrow reveal">Start with an idea</span>
       <h2 class="reveal">Design your room in five minutes. We'll take it from there.</h2>
-      <p class="lede reveal">Choose a size, a use and your finishes, and see your room take shape as you go. No obligation, and no hard sell.</p>
+      <p class="lede reveal">Set the size, place your doors and windows, choose your cladding and flooring, and watch your room take shape as you go. No obligation, and no hard sell.</p>
       <div class="btn-row reveal">
         <a class="btn btn-primary" href="design.html">Design my room</a>
         <a class="btn btn-ghost" href="book.html">Book a consultation</a>
@@ -175,19 +175,19 @@
     </div>
   </section>
 
-  <script src="assets/js/config.js?v=202612040721"></script>
+  <script src="assets/js/config.js?v=202612101400"></script>
   <script>
     // room-use tiles
     document.getElementById("usesGrid").innerHTML = RC.uses.map((u) => `
-      <a class="use-card reveal" href="${u.use ? "design.html?use=" + u.use : "contact.html"}">
+      <a class="use-card reveal" href="${u.use ? "design.html" : "contact.html"}">
         <div class="ph"><img src="${u.sm}" alt="${u.name}" loading="lazy"></div>
         <div class="txt"><h3>${u.name}</h3><p>${u.line}</p></div>
       </a>`).join("");
   </script>
-  <script src="assets/js/site.js?v=202612040721"></script>
+  <script src="assets/js/site.js?v=202612101400"></script>
   <script>
     // put the WhatsApp icon into the CTA button
-    document.querySelectorAll('.cta-band [data-c="wa"]').forEach((a) => a.innerHTML = RC.icons.whatsapp + "WhatsApp Paul");
+    document.querySelectorAll('.cta-band [data-c="wa"]').forEach((a) => a.innerHTML = RC.icons.whatsapp + "WhatsApp us");
   </script>
 </body>
 </html>
