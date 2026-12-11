@@ -20,7 +20,7 @@ RC.contact = {
   baseLatLng: [51.866, -0.742],
   serviceRadiusMiles: 20,             // roughly a 30-minute drive
   serviceAreaText:
-    "Based in Wingrave, we cover Buckinghamshire, Oxfordshire and east Berkshire, including Aylesbury, Winslow, Wendover, Princes Risborough, Thame, Oxford, Kidlington, Witney, Abingdon, Didcot, High Wycombe, Beaconsfield, Amersham, Chesham, Marlow, Maidenhead, Slough and Windsor, plus many more locations.",
+    "Based in Wingrave, we cover Buckinghamshire, Oxfordshire and Berkshire, including Aylesbury, Winslow, Wendover, Princes Risborough, Thame, Oxford, Kidlington, Witney, Abingdon, Didcot, High Wycombe, Beaconsfield, Amersham, Chesham, Marlow, Maidenhead, Slough and Windsor, plus many more locations.",
   responseText: "Paul replies personally, usually within one working day.",
   hoursText: "Monday to Friday, 8am to 6pm",
   // label: which side of the dot the name sits on the map (left, right or below)
@@ -85,26 +85,28 @@ RC.consultation = {
    3. IMAGES
    These are design-concept images (not photographs of finished Remarkable
    Garden Rooms projects). Replace them with Paul's own photos as projects complete.
-   When Paul's own project photos are ready, drop them into assets/img/work/,
+   When Paul's own project photos are ready, drop them into ../assets/img/work/,
    point `src` at them and set `own: true` to remove the label.
    Each image has a full size (`src`) and a small version (`sm`) for grids.
    -------------------------------------------------------------------------- */
 const C = (slug) => ({ src: `../assets/img/concepts/${slug}.jpg`, sm: `../assets/img/concepts/${slug}-sm.jpg` });
+/* Hero slides also have a tall phone crop (`m`), so phones download ~100 KB per slide, not ~400 KB. */
+const H = (slug) => ({ ...C(slug), m: `../assets/img/concepts/${slug}-m.jpg` });
 
 RC.hero = [
-  { label: "Garden Room",     ...C("cedar-studio-on-a-stone-terrace"),            own: false },
-  { label: "Garden Sauna",    ...C("serene-garden-sauna"),                        own: false },
-  { label: "Home Gym",        ...C("forest-green-garden-gym-studio-1"),           own: false },
-  { label: "Garden Studio",   ...C("charming-sage-garden-studio-2"),              own: false },
-  { label: "Outdoor Kitchen", ...C("refined-cedar-garden-room-outdoor-kitchen-1"), own: false },
-  { label: "Barrel Sauna",    ...C("barrel-sauna-garden-retreat"),                own: false },
-  { label: "Garden Office",   ...C("sunlit-cedar-garden-office-interior-1"),      own: false },
-  { label: "Compact Retreat", ...C("cosy-cedar-garden-retreat-1"),                own: false },
-  { label: "Creative Studio", ...C("terracotta-timber-garden-pottery-studio-1"),  own: false },
-  { label: "Cedar Sauna",     ...C("sunlit-cedar-garden-sauna"),                  own: false },
-  { label: "Guest Room",      ...C("weathered-cedar-guest-garden-pavilion"),      own: false },
-  { label: "Compact Studio",  ...C("modern-garden-studio-in-bloom-3"),            own: false },
-  { label: "Exterior Finishes", ...C("black-charred-timber-garden-pavilion"),     own: false }
+  { label: "Garden Room",     ...H("cedar-studio-on-a-stone-terrace"),            own: false },
+  { label: "Garden Sauna",    ...H("serene-garden-sauna"),                        own: false },
+  { label: "Home Gym",        ...H("forest-green-garden-gym-studio-1"),           own: false },
+  { label: "Garden Studio",   ...H("charming-sage-garden-studio-2"),              own: false },
+  { label: "Outdoor Kitchen", ...H("refined-cedar-garden-room-outdoor-kitchen-1"), own: false },
+  { label: "Barrel Sauna",    ...H("barrel-sauna-garden-retreat"),                own: false },
+  { label: "Garden Office",   ...H("sunlit-cedar-garden-office-interior-1"),      own: false },
+  { label: "Compact Retreat", ...H("cosy-cedar-garden-retreat-1"),                own: false },
+  { label: "Creative Studio", ...H("terracotta-timber-garden-pottery-studio-1"),  own: false },
+  { label: "Cedar Sauna",     ...H("sunlit-cedar-garden-sauna"),                  own: false },
+  { label: "Guest Room",      ...H("weathered-cedar-guest-garden-pavilion"),      own: false },
+  { label: "Compact Studio",  ...H("modern-garden-studio-in-bloom-3"),            own: false },
+  { label: "Exterior Finishes", ...H("black-charred-timber-garden-pavilion"),     own: false }
 ];
 
 /* Gallery: exterior shots only (cats kept for reference) */

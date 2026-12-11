@@ -36,7 +36,7 @@
     lbImg.src = it.src;
     lbImg.alt = it.title;
     document.getElementById("lbTitle").textContent = it.title;
-    document.getElementById("lbCat").textContent = "";
+    document.getElementById("lbCat").textContent = "Design concept";
     document.getElementById("lbCount").textContent = `${vis.indexOf(cur) + 1} / ${vis.length}`;
   };
   const open = (i) => { cur = i; lastFocus = document.activeElement; render(); lb.classList.add("open"); document.body.style.overflow = "hidden"; document.getElementById("lbClose").focus(); };

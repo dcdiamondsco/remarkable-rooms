@@ -16,9 +16,7 @@
 
   /* --- header --- */
   const links = [
-    ["garden-rooms.html", "Garden rooms", "garden-rooms"],
-    ["saunas.html", "Saunas", "saunas"],
-    ["carpentry.html", "Carpentry", "carpentry"],
+    ["index.html", "Home", "home"],
     ["gallery.html", "Gallery", "gallery"],
     ["book.html", 'Book<span class="nav-long"> a consultation</span>', "book"],
     ["contact.html", "Contact", "contact"]
@@ -65,7 +63,7 @@
           </div>
           <div>
             <h5>Explore</h5>
-            <a href="index.html">Home</a><a href="garden-rooms.html">Garden rooms</a><a href="saunas.html">Garden saunas</a><a href="carpentry.html">Bespoke carpentry</a><a href="gallery.html">Gallery</a><a href="design.html">Design my room</a><a href="book.html">Book a consultation</a><a href="contact.html">Contact</a>
+            <a href="index.html">Home</a><a href="gallery.html">Gallery</a><a href="design.html">Design my room</a><a href="book.html">Book a consultation</a><a href="contact.html">Contact</a>
           </div>
           <div>
             <h5>Contact</h5>
@@ -80,6 +78,7 @@
         </div>
         <div class="foot-base">
           <span>© ${new Date().getFullYear()} Remarkable Garden Rooms</span>
+          <a href="privacy.html">Privacy</a>
         </div>
       </div>`;
     document.body.append(footer);
@@ -107,9 +106,16 @@
   if (hero && RC.hero && RC.hero.length) {
     const slidesEl = hero.querySelector(".hero-slides");
     slidesEl.innerHTML = RC.hero
-      .map((s, i) => `<div class="hero-slide${i === 0 ? " active" : ""}"><div class="ph"><img src="${s.src}" alt="${s.label}" ${i < 2 ? "" : 'loading="lazy"'}></div></div>`)
+      .map((s, i) => `<div class="hero-slide${i === 0 ? " active" : ""}"><div class="ph"><img alt="${s.label}"${i === 0 ? ' fetchpriority="high"' : ""}></div></div>`)
       .join("");
     const slides = [...slidesEl.children];
+    /* Only the first slide loads straight away; each later one loads just before it is shown.
+       Tall screens (phones) get the slim `m` crop, everything else the full image. */
+    const tall = window.matchMedia("(max-aspect-ratio: 3/4)").matches;
+    const heroSrc = (s) => (tall && s.m) || s.src;
+    const loadSlide = (n) => { const img = slides[n % slides.length].querySelector("img"); if (!img.src) img.src = heroSrc(RC.hero[n % slides.length]); };
+    loadSlide(0);
+    if (slides.length > 1) addEventListener("load", () => setTimeout(() => loadSlide(1), 1500));
     const nameEl = hero.querySelector(".hero-label .name");
     const countEl = hero.querySelector(".hero-label .count");
     const bar = hero.querySelector(".hero-progress");
@@ -118,7 +124,9 @@
     const show = (n) => {
       slides[i].classList.remove("active");
       i = (n + slides.length) % slides.length;
+      loadSlide(i);
       slides[i].classList.add("active");
+      setTimeout(() => loadSlide(i + 1), 2500);
       if (nameEl && countEl) {
         nameEl.style.opacity = 0;
         setTimeout(() => {

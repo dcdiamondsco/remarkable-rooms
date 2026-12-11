@@ -1,15 +1,29 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
-  <meta name="robots" content="noindex">
   <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <!-- Link previews (WhatsApp, Facebook, X, LinkedIn). Swap the address below for the live domain once it's set. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Remarkable Garden Rooms">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Book a consultation | Remarkable Garden Rooms">
+  <meta property="og:description" content="Book a free, no-obligation garden room consultation at your home in Buckinghamshire, Oxfordshire or Berkshire.">
+  <meta property="og:image" content="https://dcdiamondsco.github.io/remarkable-rooms/assets/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A cedar-clad garden room on a stone terrace">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Book a consultation | Remarkable Garden Rooms">
+  <meta name="twitter:description" content="Book a free, no-obligation garden room consultation at your home in Buckinghamshire, Oxfordshire or Berkshire.">
+  <meta name="twitter:image" content="https://dcdiamondsco.github.io/remarkable-rooms/assets/img/share.jpg">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Book a consultation | Remarkable Garden Rooms</title>
   <meta name="description" content="Book a free, no-obligation garden room consultation with Paul at your home in Buckinghamshire and the surrounding area.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;350;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=202612101400">
+  <link rel="stylesheet" href="assets/css/site.css?v=202612101402">
   <link rel="icon" href="../assets/img/mark-white.png">
 </head>
 <body data-page="book">
@@ -28,13 +42,16 @@
       <div>
         <!-- Live Cal.com calendar (shown when RC.bookingUrl is set) -->
         <div id="calWrap" class="cal-wrap" hidden></div>
+        <p id="calPrivacy" class="muted" style="font-size:13px;margin-top:14px" hidden>Bookings are handled by Cal.com. Read our <a href="privacy.html" style="text-decoration:underline">privacy notice</a> to see how we use your details.</p>
 
         <!-- Request form (shown until a Cal.com link is added) -->
         <div id="requestWrap" hidden>
           <h3 style="margin-bottom:6px">Request a consultation</h3>
           <p class="muted" style="margin-bottom:28px">Tell us when suits you and Paul will confirm a time by phone or email.</p>
-          <form id="bookForm" novalidate>
-            <input type="hidden" name="_subject" value="Consultation request from the website">
+          <form id="bookForm" name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+            <p class="hp" hidden><label>Leave this empty <input name="bot-field"></label></p>
+            <input type="hidden" name="design_link">
+            <input type="hidden" name="subject" value="Consultation request from the website">
             <div class="form-grid">
               <div class="field"><label for="k-name">Name</label><input id="k-name" name="name" autocomplete="name" required><div class="err">Please tell us your name.</div></div>
               <div class="field"><label for="k-email">Email</label><input id="k-email" name="email" type="email" autocomplete="email" required><div class="err">Please enter a valid email address.</div></div>
@@ -63,7 +80,7 @@
               <div class="field full" id="designNote" hidden><p class="muted" style="margin:0;font-size:14.5px">Your saved room design will be included with this request.</p></div>
             </div>
             <div class="form-foot">
-              <small>Your details are only used to arrange your consultation.</small>
+              <small>Your details are only used to arrange your consultation. Read our <a href="privacy.html">privacy notice</a>.</small>
               <button class="btn btn-dark" type="submit">Request my consultation</button>
             </div>
           </form>
@@ -100,8 +117,8 @@
   </section>
 
   <script src="assets/js/config.js?v=202612101855"></script>
-  <script src="assets/js/site.js?v=202612101400"></script>
-  <script src="assets/js/forms.js?v=202612101400"></script>
-  <script src="assets/js/book.js?v=202612101400"></script>
+  <script src="assets/js/site.js?v=202612101402"></script>
+  <script src="assets/js/forms.js?v=202612101402"></script>
+  <script src="assets/js/book.js?v=202612101402"></script>
 </body>
 </html>

@@ -250,7 +250,8 @@
   }
 
   function sendHTML() {
-    return `<form id="sendForm" novalidate>
+    return `<form id="sendForm" name="design" method="POST" novalidate>
+      <p class="hp" hidden><label>Leave this empty <input name="bot-field"></label></p>
       <div class="form-grid">
         <div class="field"><label for="b-name">Name</label><input id="b-name" name="name" autocomplete="name" required><div class="err">Please tell us your name.</div></div>
         <div class="field"><label for="b-email">Email</label><input id="b-email" name="email" type="email" autocomplete="email" required><div class="err">Please enter a valid email.</div></div>
@@ -269,7 +270,7 @@
         <div class="field full"><label for="b-notes">Anything else? <span class="hint">(optional)</span></label><textarea id="b-notes" name="requirements" placeholder="Other uses, timing, heating, a toilet or shower, access…"></textarea></div>
       </div>
       <div class="form-foot">
-        <small>${RC.contact.responseText} Your details are only used to reply to you.</small>
+        <small>${RC.contact.responseText} Your details are only used to reply to you. Read our <a href="privacy.html">privacy notice</a>.</small>
         <button class="btn btn-primary" type="submit">Submit my design</button>
       </div>
     </form>
@@ -444,7 +445,7 @@
       // Internal estimate for Paul only. Never added to the email fallback,
       // because that email is composed in the client's own mail app.
       const internal = {};
-      if (RC.formEndpoint) {
+      if (RC.onNetlify || RC.formEndpoint) {
         const est = estimate();
         internal.internal_estimate = `${gbp(est.lo)} to ${gbp(est.hi)}`;
         internal.internal_breakdown = est.lines.map(([l, a, b]) => `${l}: ${gbp(a)} to ${gbp(b)}`).join("\n");
