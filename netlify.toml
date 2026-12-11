@@ -1,0 +1,6 @@
+# Netlify hosts the live site. It publishes only the "live" branch, which is
+# updated when David approves a release. Day-to-day work and previews stay on
+# main, which GitHub Pages serves at dcdiamondsco.github.io/remarkable-rooms/.
+[build]
+  publish = "."
+  command = ""
