@@ -270,7 +270,7 @@
         <div class="field full"><label for="b-notes">Anything else? <span class="hint">(optional)</span></label><textarea id="b-notes" name="requirements" placeholder="Other uses, timing, heating, a toilet or shower, access…"></textarea></div>
       </div>
       <div class="form-foot">
-        <small>${RC.contact.responseText} Your details are only used to reply to you.</small>
+        <small>${RC.contact.responseText} Your details are only used to reply to you. Read our <a href="privacy.html">privacy notice</a>.</small>
         <button class="btn btn-primary" type="submit">Submit my design</button>
       </div>
     </form>
