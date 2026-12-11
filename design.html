@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;350;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=202612101400">
+  <link rel="stylesheet" href="assets/css/site.css?v=202612110724">
   <link rel="icon" href="assets/img/mark-white.png">
 </head>
 <body class="builder-page no-footer" data-page="design">
@@ -34,11 +34,18 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="assets/js/config.js?v=202612101400"></script>
-  <script src="assets/js/site.js?v=202612101400"></script>
-  <script src="assets/js/forms.js?v=202612101400"></script>
-  <script src="assets/js/builder-render.js?v=202612101400"></script>
-  <script src="assets/js/builder-walls.js?v=202612101400"></script>
-  <script src="assets/js/builder.js?v=202612101400"></script>
+  <!-- Netlify Forms reads this at deploy: it lists every field the builder's form sends. -->
+  <form name="design" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input name="bot-field"><input name="subject"><input name="name"><input name="email"><input name="phone"><input name="postcode">
+    <input type="file" name="photos" multiple><textarea name="requirements"></textarea><textarea name="specification"></textarea>
+    <input name="budget"><input name="internal_estimate"><textarea name="internal_breakdown"></textarea><input name="design_link">
+  </form>
+
+  <script src="assets/js/config.js?v=202612110724"></script>
+  <script src="assets/js/site.js?v=202612110724"></script>
+  <script src="assets/js/forms.js?v=202612110724"></script>
+  <script src="assets/js/builder-render.js?v=202612110724"></script>
+  <script src="assets/js/builder-walls.js?v=202612110724"></script>
+  <script src="assets/js/builder.js?v=202612110724"></script>
 </body>
 </html>

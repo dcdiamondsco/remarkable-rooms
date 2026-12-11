@@ -648,3 +648,4 @@ a.svc-card { text-decoration: none; color: inherit; display: block; }
 .svc-links strong { font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.1; }
 .svc-links span { font-size: 15px; color: #a9a39a; }
 @media (max-width: 760px) { .svc-links { grid-template-columns: 1fr; } }
+.hp { display: none !important; }

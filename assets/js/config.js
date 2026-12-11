@@ -14,13 +14,13 @@ RC.contact = {
   phoneDisplay: "07833 925686",
   phoneTel: "+447833925686",          // used for the Call button
   whatsapp: "447833925686",           // international format, no + or spaces
-  email: "remarkablerooms@outlook.com",
+  email: "remarkablegardenrooms@gmail.com",
   baseVillage: "Wingrave",
   baseCounty: "Buckinghamshire",
   baseLatLng: [51.866, -0.742],
   serviceRadiusMiles: 20,             // roughly a 30-minute drive
   serviceAreaText:
-    "Based in Wingrave, we cover Buckinghamshire, Oxfordshire and east Berkshire, including Aylesbury, Winslow, Wendover, Princes Risborough, Thame, Oxford, Kidlington, Witney, Abingdon, Didcot, High Wycombe, Beaconsfield, Amersham, Chesham, Marlow, Maidenhead, Slough and Windsor, plus many more locations.",
+    "Based in Wingrave, we cover Buckinghamshire, Oxfordshire and Berkshire, including Aylesbury, Winslow, Wendover, Princes Risborough, Thame, Oxford, Kidlington, Witney, Abingdon, Didcot, High Wycombe, Beaconsfield, Amersham, Chesham, Marlow, Maidenhead, Slough and Windsor, plus many more locations.",
   responseText: "Paul replies personally, usually within one working day.",
   hoursText: "Monday to Friday, 8am to 6pm",
   // label: which side of the dot the name sits on the map (left, right or below)
@@ -74,7 +74,7 @@ RC.formEndpoint = "";
    When set, the Book page shows Paul's live calendar so customers book a slot instantly.
    While empty, the Book page shows a "request a time" form instead.
    -------------------------------------------------------------------------- */
-RC.bookingUrl = "https://cal.com/remarkablerooms/consultation";
+RC.bookingUrl = "https://cal.com/remarkable-garden-rooms/consultation";
 RC.consultation = {
   length: "about an hour",
   where: "at your home, so we can see the garden, access and services",
