@@ -91,8 +91,8 @@
   wa.href = RC.waLink("Hello Paul, I'm interested in a garden room.");
   wa.target = "_blank";
   wa.rel = "noopener";
-  wa.setAttribute("aria-label", "Message Paul on WhatsApp");
-  wa.innerHTML = RC.icons.whatsapp + '<span class="tip">Message Paul on WhatsApp</span>';
+  wa.setAttribute("aria-label", "Message us on WhatsApp");
+  wa.innerHTML = RC.icons.whatsapp + '<span class="tip">Message us on WhatsApp</span>';
   document.body.append(wa);
 
   /* --- image helper: fills .ph frames, adds concept badge --- */
