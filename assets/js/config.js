@@ -93,20 +93,9 @@ const C = (slug) => ({ src: `assets/img/concepts/${slug}.jpg`, sm: `assets/img/c
 /* Hero slides also have a tall phone crop (`m`), so phones download ~100 KB per slide, not ~400 KB. */
 const H = (slug) => ({ ...C(slug), m: `assets/img/concepts/${slug}-m.jpg` });
 
+/* Home hero: one image, held. Design my room opens on the same photo before it turns into line art. */
 RC.hero = [
-  { label: "Garden Room",     ...H("cedar-studio-on-a-stone-terrace"),            own: false },
-  { label: "Garden Sauna",    ...H("serene-garden-sauna"),                        own: false },
-  { label: "Home Gym",        ...H("forest-green-garden-gym-studio-1"),           own: false },
-  { label: "Garden Studio",   ...H("charming-sage-garden-studio-2"),              own: false },
-  { label: "Outdoor Kitchen", ...H("refined-cedar-garden-room-outdoor-kitchen-1"), own: false },
-  { label: "Barrel Sauna",    ...H("barrel-sauna-garden-retreat"),                own: false },
-  { label: "Garden Office",   ...H("sunlit-cedar-garden-office-interior-1"),      own: false },
-  { label: "Compact Retreat", ...H("cosy-cedar-garden-retreat-1"),                own: false },
-  { label: "Creative Studio", ...H("terracotta-timber-garden-pottery-studio-1"),  own: false },
-  { label: "Cedar Sauna",     ...H("sunlit-cedar-garden-sauna"),                  own: false },
-  { label: "Guest Room",      ...H("weathered-cedar-guest-garden-pavilion"),      own: false },
-  { label: "Compact Studio",  ...H("modern-garden-studio-in-bloom-3"),            own: false },
-  { label: "Exterior Finishes", ...H("black-charred-timber-garden-pavilion"),     own: false }
+  { label: "Garden Room",     ...H("cedar-studio-on-a-stone-terrace"),            own: false }
 ];
 
 /* Gallery: exterior shots only (cats kept for reference) */

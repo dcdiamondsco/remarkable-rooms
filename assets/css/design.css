@@ -1,0 +1,158 @@
+/* ==========================================================================
+   Design my room: scroll intro + dark glass builder
+   Loaded on design.html only, after site.css.
+   ========================================================================== */
+
+/* ---------- intro canvas ----------
+   .dcanvas is fixed behind the page. It opens on the home page photo, which turns into
+   line art as you scroll down the runway, and the line art becomes the live room drawing.
+   Desktop: the drawing settles on the left and the options panel scrolls up on the right.
+   Phones: the drawing settles in a band at the top and the options scroll up beneath it. */
+:root { --band: calc(64px + 40vh); --left: 58vw; --head: 86px; }
+.dcanvas { position: fixed; inset: 0; z-index: 3; overflow: hidden; background: #0e1011; color: #fff; }
+.dintro-photo, .dintro-lines { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 50%; will-change: transform; pointer-events: none; }
+.dintro-photo { object-fit: cover; will-change: transform, opacity, filter; }
+.dintro-lines { overflow: visible; }
+.dintro-shade { position: absolute; inset: 0; pointer-events: none; background:
+  linear-gradient(90deg, rgba(10,11,12,.55) 0%, rgba(10,11,12,.2) 45%, transparent 70%),
+  radial-gradient(ellipse at 50% 55%, rgba(14,16,17,.55), rgba(14,16,17,.95)); opacity: 0; }
+.dintro-lines path { fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; vector-effect: non-scaling-stroke; }
+.dintro-lines path.strong { stroke-width: 2; }
+.dintro-lines path.fine { stroke-width: .9; stroke: rgba(255,255,255,.7); }
+.dintro-lines .light { fill: #fff; opacity: 0; filter: drop-shadow(0 0 6px rgba(255,255,255,.9)); }
+
+.dcanvas .stage { position: absolute; top: var(--head); left: 0; width: var(--left); bottom: 0; height: auto; background: none; opacity: 0; display: flex; }
+.dcanvas .stage-view { flex: 1; padding: 2vh 4% 4vh; }
+
+.drunway { height: 170vh; }
+.builder-page .builder { position: relative; z-index: 2; display: block; padding-top: var(--head); min-height: 100vh; margin-left: var(--left); background: none; }
+/* while the opening plays, the options panel waits in its final place and fades in */
+.builder.pre .panel { position: fixed; top: calc(var(--head) + 18px); left: var(--left); right: 18px; margin: 0; max-height: calc(100vh - var(--head) - 36px); overflow: hidden; }
+/* exactly the shading the home page hero shows (its side shade sits under the photo there), so the screen does not change */
+.dintro-veil { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(10,11,12,.55) 0%, rgba(10,11,12,.15) 35%, rgba(10,11,12,.35) 65%, rgba(10,11,12,.82) 100%); }
+/* steady header: same height throughout, one fade to solid once the builder is in view */
+.builder-page .site-header, .builder-page .site-header.solid { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
+.builder-page .site-header .bar, .builder-page .site-header.solid .bar { height: var(--head); }
+.builder-page .site-header.rg-solid { background: rgba(14,16,17,.94); }
+
+@media (max-width: 1000px) {
+  :root { --left: 0px; --head: 64px; }
+  .dcanvas .stage { top: 64px; width: 100%; bottom: auto; height: 40vh; }
+  .dcanvas .stage-view { padding: 4px 3% 6px; }
+  .builder-page .builder { padding-top: var(--band); }
+  .drunway { height: 150vh; }
+  .builder.pre .panel { top: calc(var(--band) + 14px); left: 10px; right: 10px; max-height: calc(100vh - var(--band) - 14px); }
+}
+/* reduced motion, or opened from a shared design link: straight to the builder */
+.intro-off .drunway { display: none; }
+@media (prefers-reduced-motion: reduce) { .drunway { display: none; }  }
+
+
+/* ---------- builder, dark glass ---------- */
+body.builder-page { background: #0e1011; }
+.builder {
+  --ink: #f3efe8;
+  --stone: #a9a297;
+  --line: rgba(255,255,255,.11);
+  --paper: transparent;
+  --paper-2: transparent;
+  --white: rgba(255,255,255,.045);
+  --timber-deep: #cfc8bd;
+  --glass: rgba(24,27,29,.62);
+  --accent: #f3efe8;
+  color: var(--ink);
+}
+.builder ::selection { background: #f3efe8; color: #141516; }
+
+/* the drawing stage */
+.est-value { color: var(--ink); }
+.chips span { background: rgba(255,255,255,.05); border-color: var(--line); color: #d9d3c9; backdrop-filter: blur(6px); }
+
+/* the options panel */
+.panel {
+  margin: 18px 18px 18px 0; padding: 30px clamp(22px, 2.6vw, 40px) 40px;
+  background: var(--glass); border: 1px solid rgba(255,255,255,.08); border-radius: 22px;
+  backdrop-filter: blur(22px) saturate(1.2); -webkit-backdrop-filter: blur(22px) saturate(1.2);
+  box-shadow: 0 30px 80px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.panel h2 { font-size: clamp(36px, 3.3vw, 50px); letter-spacing: -.01em; }
+.panel .intro { font-size: 16.5px; line-height: 1.6; }
+.step-count { color: var(--timber-deep); }
+.step { animation: stepIn2 .6s var(--ease); }
+@keyframes stepIn2 { from { opacity: 0; transform: translateY(16px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* step progress: numbered pills, current step named */
+.steps-nav { counter-reset: st; gap: 6px; margin-bottom: 30px; align-items: center; }
+.steps-nav button { counter-increment: st; flex: 0 0 auto; height: 32px; min-width: 32px; border-radius: 32px; border: 1px solid var(--line); color: var(--stone); background: rgba(255,255,255,.03); transition: all .45s var(--ease); display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 11px; }
+.steps-nav button::after { display: none; }
+.steps-nav button::before { content: counter(st); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.steps-nav button.done { color: var(--ink); border-color: rgba(243,239,232,.5); background: rgba(243,239,232,.14); }
+.steps-nav button.current { flex: 1 1 auto; justify-content: flex-start; padding: 0 14px; color: #141516; background: var(--ink); border-color: var(--ink); }
+.steps-nav button.current::before { content: counter(st) "\2002" attr(title); font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
+.steps-nav button:not(:disabled):not(.current):hover { border-color: rgba(255,255,255,.4); color: var(--ink); }
+.steps-nav button:disabled { opacity: .45; }
+
+/* option cards */
+.opt { background: rgba(255,255,255,.04); border-color: var(--line); border-radius: 14px; transition: border-color .3s, background .3s, box-shadow .3s, transform .3s var(--ease); }
+.opt:hover { border-color: rgba(255,255,255,.28); background: rgba(255,255,255,.07); transform: translateY(-2px); }
+.opt.selected { border-color: var(--accent); background: rgba(243,239,232,.12); box-shadow: inset 0 0 0 1px var(--accent), 0 10px 30px rgba(243,239,232,.15); }
+.opt.selected::after { background-color: #f3efe8; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23141516' stroke-width='2'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5'/%3E%3C/svg%3E"); }
+.opt .sw { border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.opt.unavailable:hover { transform: none; background: rgba(255,255,255,.04); }
+
+/* pills, sliders, inputs */
+.paint-tabs button { border-color: var(--line); background: rgba(255,255,255,.03); }
+.paint-tabs button:hover { border-color: rgba(255,255,255,.4); color: var(--ink); }
+.paint-tabs button.active { background: var(--ink); border-color: var(--ink); color: #141516; }
+.dim-row output { color: var(--ink); }
+.dim-range { background: rgba(255,255,255,.14); height: 3px; }
+.dim-range::-webkit-slider-thumb { background: #fff; border: 0; box-shadow: 0 0 0 6px rgba(243,239,232,.28), 0 4px 14px rgba(0,0,0,.4); }
+.dim-range::-moz-range-thumb { background: #fff; border: 0; box-shadow: 0 0 0 6px rgba(243,239,232,.28); }
+.custom-colour { background: rgba(255,255,255,.04); border-color: var(--line); border-radius: 14px; }
+.custom-colour input[type=range]::-webkit-slider-thumb { border-color: #141516; }
+.field label { color: var(--ink); }
+.field input, .field select, .field textarea { background: rgba(255,255,255,.05); border-color: var(--line); border-radius: 10px; color: var(--ink); }
+.field input::placeholder, .field textarea::placeholder { color: rgba(243,239,232,.4); }
+.field select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23f3efe8'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); }
+.field select option { background: #1d1f21; color: #f3efe8; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(243,239,232,.22); }
+.field .err, .field.invalid input, .field.invalid select { color: #f0937f; border-color: #e0806c; }
+.dropzone { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.25); border-radius: 14px; }
+.dropzone:hover, .dropzone.drag { background: rgba(243,239,232,.1); border-color: var(--accent); }
+.form-success { background: rgba(255,255,255,.05); border-color: var(--line); border-radius: 14px; }
+.layout-note { background: rgba(243,239,232,.1); border-left-color: var(--accent); border-radius: 0 10px 10px 0; }
+.wall-sel { background: rgba(255,255,255,.05); border-color: var(--line); border-radius: 12px; }
+.wall-sel .back-link { color: #f0937f; }
+.wall-svg { border-radius: 12px; }
+
+/* review and buttons */
+.spec { border-top-color: rgba(255,255,255,.4); }
+.estimate-box { background: linear-gradient(135deg, rgba(243,239,232,.18), rgba(255,255,255,.04)); border: 1px solid rgba(243,239,232,.35); border-radius: 16px; }
+.step-actions { border-top-color: var(--line); }
+.builder .btn { border-radius: 40px; }
+.builder .btn-dark, .builder .btn-primary { background: #f3efe8; color: #141516; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.builder .btn-dark:hover, .builder .btn-primary:hover { background: #fff; transform: translateY(-1px); }
+.builder .btn-line { border-color: rgba(255,255,255,.4); color: var(--ink); }
+.builder .btn-line:hover { background: var(--ink); color: #141516; }
+.small-actions button { color: var(--ink); }
+.toast { background: #f3efe8; color: #141516; border-radius: 40px; }
+
+@media (max-width: 1000px) {
+  .builder { grid-template-columns: minmax(0, 1fr); }
+  .panel { margin: 14px 10px 24px; border-radius: 18px; padding: 24px 18px 30px; min-width: 0; }
+  .steps-nav button { min-width: 28px; height: 28px; padding: 0 8px; }
+  .steps-nav button.current { padding: 0 12px; }
+}
+@media print {
+  body.builder-page, .builder { background: #fff; }
+  .builder { --ink: #141516; --stone: #6f6a62; --line: #d9d3c7; }
+  .dintro { display: none; }
+  .panel { background: none; box-shadow: none; border: 0; }
+}
+/* size step: just the sliders, no title or explanation */
+.step[data-step="size"] .step-count, .step[data-step="size"] > h2, .step[data-step="size"] > .intro,
+.step[data-step="size"] .dim-area, .step[data-step="size"] .plan-note { display: none; }
+.step[data-step="size"] .dim-sliders { margin-top: 10px; }
+/* no stages bar: just the options */
+.builder .steps-nav { display: none; }
