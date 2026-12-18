@@ -168,7 +168,7 @@
         <div class="opts">${Object.entries(EXTERIOR).map(([k, o]) => card("exterior", k, o, `<span class="sw" style="background:${swatch(k, o)}"></span>`)).join("")}</div>
         <div ${S.exterior === "millboard" ? "" : "hidden"}><div class="subhead">Millboard colour</div>
           <div class="colour-opts">${Object.entries(RC.MILLBOARD).map(([k, c]) => card("mb", k, { name: c.name }, `<span class="sw" style="background:${c.hex}"></span>`)).join("")}</div>
-          <p class="muted" style="font-size:13.5px;margin-top:10px">Colours on screen are a guide. Paul will bring real Millboard samples to your consultation.</p></div>
+          <p class="muted" style="font-size:13.5px;margin-top:10px">Colours on screen are a guide. We will bring real Millboard samples to your consultation.</p></div>
         <div ${S.exterior === "shiplap" ? "" : "hidden"}><div class="subhead">Shiplap finish</div>${seg("shipFinish", { natural: "Natural timber", painted: "Painted" })}</div>
         <div id="paintBlock" ${isPainted() ? "" : "hidden"}>
           <div class="subhead">Paint colour</div>
@@ -178,11 +178,11 @@
         <div class="opts four">${Object.entries(FRAMES).map(([k, o]) => card("frame", k, o, `<span class="sw" style="background:${o.sw}"></span>`)).join("")}</div>`, check: () => !!S.exterior || "Please choose a cladding." },
     { id: "flooring", nav: "Flooring", title: "Choose the flooring.", intro: "Laid over an insulated floor, so it's warm underfoot all year.",
       body: () => `<div class="opts">${Object.entries(FLOORING).map(([k, o]) => card("flooring", k, o, `<span class="sw" style="background:${o.sw}"></span>`)).join("")}</div>` },
-    { id: "budget", nav: "Budget", title: "What budget do you have in mind?", intro: "This helps Paul shape the design around what matters most to you. Every room is priced individually, so there are no wrong answers.",
+    { id: "budget", nav: "Budget", title: "What budget do you have in mind?", intro: "This helps us shape the design around what matters most to you. Every room is priced individually, so there are no wrong answers.",
       body: () => `<div class="opts">${Object.entries(BUDGETS).map(([k, o]) => card("budget", k, o)).join("")}</div>`, check: () => !!S.budget || "Please choose an option, or “Not sure yet”." },
     { id: "review", nav: "Review", title: "Your room, at a glance.", intro: "Here's your design and specification. Change anything you like, then submit it as the starting point for a conversation.",
       body: () => reviewHTML() },
-    { id: "send", nav: "Submit", title: "Submit my design.", intro: "Paul will look at your design, your photos and your notes, then get in touch to arrange a free consultation.",
+    { id: "send", nav: "Submit", title: "Submit my design.", intro: "We will look at your design, your photos and your notes, then get in touch to arrange a free consultation.",
       body: () => sendHTML() }
   ];
 
@@ -214,7 +214,7 @@
       ${body}
       <div class="field" style="margin-top:18px"><label for="paintNote">Have a specific paint in mind? <span class="hint">(optional)</span></label>
         <input id="paintNote" maxlength="120" placeholder="e.g. Farrow &amp; Ball Hague Blue" value="${(S.paintNote || "").replace(/"/g, "&quot;")}"></div>
-      <p class="muted" style="font-size:13.5px;margin-top:10px">Colours on screen are a guide. Paul will bring real samples to your consultation.</p>`;
+      <p class="muted" style="font-size:13.5px;margin-top:10px">Colours on screen are a guide. We will bring real samples to your consultation.</p>`;
   }
 
   function claddingText() {
@@ -250,7 +250,8 @@
   }
 
   function sendHTML() {
-    return `<form id="sendForm" novalidate>
+    return `<form id="sendForm" name="design" method="POST" novalidate>
+      <p class="hp" hidden><label>Leave this empty <input name="bot-field"></label></p>
       <div class="form-grid">
         <div class="field"><label for="b-name">Name</label><input id="b-name" name="name" autocomplete="name" required><div class="err">Please tell us your name.</div></div>
         <div class="field"><label for="b-email">Email</label><input id="b-email" name="email" type="email" autocomplete="email" required><div class="err">Please enter a valid email.</div></div>
@@ -445,7 +446,7 @@
       // Internal estimate for Paul only. Never added to the email fallback,
       // because that email is composed in the client's own mail app.
       const internal = {};
-      if (RC.formEndpoint) {
+      if (RC.onNetlify || RC.formEndpoint) {
         const est = estimate();
         internal.internal_estimate = `${gbp(est.lo)} to ${gbp(est.hi)}`;
         internal.internal_breakdown = est.lines.map(([l, a, b]) => `${l}: ${gbp(a)} to ${gbp(b)}`).join("\n");
