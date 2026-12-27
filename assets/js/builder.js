@@ -270,14 +270,14 @@
         <div class="field full"><label for="b-notes">Anything else? <span class="hint">(optional)</span></label><textarea id="b-notes" name="requirements" placeholder="Other uses, timing, heating, a toilet or shower, access…"></textarea></div>
       </div>
       <div class="form-foot">
-        <small>${RC.contact.responseText} Your details are only used to reply to you. Read our <a href="privacy.html">privacy notice</a>.</small>
+        <small>${RC.contact.responseText} Your details are only used to reply to you. Read our <a href="${RC.root}privacy/">privacy notice</a>.</small>
         <button class="btn btn-primary" type="submit">Submit my design</button>
       </div>
     </form>
     <div class="form-success" id="sendSuccess">
       <h3>Your design is on its way.</h3>
       <p class="muted" id="sendSuccessText"></p>
-      <div class="btn-row" style="justify-content:center"><a class="btn btn-primary" href="book.html">Book your consultation</a><a class="btn btn-line" href="gallery.html">Browse the gallery</a></div>
+      <div class="btn-row" style="justify-content:center"><a class="btn btn-primary" href="${RC.root}book/">Book your consultation</a><a class="btn btn-line" href="${RC.root}gallery/">Browse the gallery</a></div>
     </div>`;
   }
 

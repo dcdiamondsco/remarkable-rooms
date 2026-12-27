@@ -45,6 +45,7 @@
     return;
   }
 
+  document.getElementById("calWrap").hidden = document.getElementById("calPrivacy").hidden = true;
   const wrap = document.getElementById("requestWrap");
   wrap.hidden = false;
   const chips = (id, opts, hidden) => {
@@ -77,7 +78,7 @@
     const extra = {};
     if (design) {
       const q = new URLSearchParams({ w: design.w, d: design.d, h: design.h, e: design.exterior || "", bd: design.boardDir || "", mb: design.mb || "", sf: design.shipFinish || "", c: design.colour || "", fr: design.frame || "", o: (design.openings || []).map((o) => [o.wall[0], o.type, o.x, o.w, o.y, o.h].join("_")).join("~"), u: design.use || "", f: design.flooring || "", b: design.budget || "", ch: design.customHex || "", pn: design.paintNote || "" });
-      extra.design_link = location.href.replace(/book\.html.*$/, "design.html?") + q.toString();
+      extra.design_link = RC.root + "design/?" + q.toString();
     }
     try {
       const r = await RC.submitEnquiry(form, extra);

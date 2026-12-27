@@ -6,6 +6,9 @@
 
 window.RC = window.RC || {};
 
+/* The site's top folder, worked out from where this file sits, so pages in folders find their images and links. */
+RC.root = new URL("../../", document.currentScript.src).href;
+
 /* --------------------------------------------------------------------------
    1. CONTACT DETAILS
    -------------------------------------------------------------------------- */
@@ -20,7 +23,7 @@ RC.contact = {
   baseLatLng: [51.866, -0.742],
   serviceRadiusMiles: 20,             // roughly a 30-minute drive
   serviceAreaText:
-    "Based in Wingrave, we cover Buckinghamshire, Oxfordshire and Berkshire, including Aylesbury, Winslow, Wendover, Princes Risborough, Thame, Oxford, Kidlington, Witney, Abingdon, Didcot, High Wycombe, Beaconsfield, Amersham, Chesham, Marlow, Maidenhead, Slough and Windsor, plus many more locations.",
+    "Based in Wingrave, we cover Buckinghamshire, Oxfordshire and east Berkshire, including Aylesbury, Winslow, Wendover, Princes Risborough, Thame, Oxford, Kidlington, Witney, Abingdon, Didcot, High Wycombe, Beaconsfield, Amersham, Chesham, Marlow, Maidenhead, Slough and Windsor, plus many more locations.",
   responseText: "We reply personally, usually within one working day.",
   hoursText: "Monday to Friday, 8am to 6pm",
   // label: which side of the dot the name sits on the map (left, right or below)
@@ -89,9 +92,9 @@ RC.consultation = {
    point `src` at them and set `own: true` to remove the label.
    Each image has a full size (`src`) and a small version (`sm`) for grids.
    -------------------------------------------------------------------------- */
-const C = (slug) => ({ src: `assets/img/concepts/${slug}.jpg`, sm: `assets/img/concepts/${slug}-sm.jpg` });
+const C = (slug) => ({ src: `${RC.root}assets/img/concepts/${slug}.jpg`, sm: `${RC.root}assets/img/concepts/${slug}-sm.jpg` });
 /* Hero slides also have a tall phone crop (`m`), so phones download ~100 KB per slide, not ~400 KB. */
-const H = (slug) => ({ ...C(slug), m: `assets/img/concepts/${slug}-m.jpg` });
+const H = (slug) => ({ ...C(slug), m: `${RC.root}assets/img/concepts/${slug}-m.jpg` });
 
 /* Home hero: one image, held. Design my room opens on the same photo before it turns into line art. */
 RC.hero = [
