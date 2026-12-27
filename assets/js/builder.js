@@ -1,12 +1,10 @@
 /* ==========================================================================
    Design My Room - step flow, state, budget and hand-off to Paul
-   Prices from RC.pricing in config.js are NEVER shown to the client.
-   An internal estimate is only attached to enquiries sent through the
-   form service (RC.formEndpoint), which go to Paul alone.
+   There are no prices in the website's code, because anyone can read it.
+   The full specification is sent with each enquiry, so it can be priced privately.
    ========================================================================== */
 (function () {
   const RC = window.RC;
-  const P = RC.pricing;
 
   /* ---------- options ---------- */
   const LIMITS = { w: [2, 8, 0.1], d: [2, 6, 0.1], h: [2.2, 3.5, 0.05] };
@@ -113,31 +111,6 @@
   const area = () => +(S.w * S.d).toFixed(1);
   const m = (n, dp = 1) => `${(+n).toFixed(dp)}m`;
   const dims = () => `${m(S.w)} × ${m(S.d)} × ${m(S.h, 2)} high`;
-
-  /* ---------- pricing (internal only) ---------- */
-  const estimate = () => {
-    const lines = [];
-    const add = (label, r, mult = 1) => { if (r) lines.push([label, r[0] * mult, r[1] * mult]); };
-    const B = P.base;
-    add(`Room ${dims()}, ${area()}m² (base, structure, insulation, roof, electrics, labour)`, [B.fixed[0] + B.perM2[0] * area(), B.fixed[1] + B.perM2[1] * area()]);
-    const extra = Math.max(0, Math.round((S.h - 2.5) * 10));
-    if (extra) add(`Extra height: ${extra * 10}cm over 2.5m`, B.per10cmHeight, extra);
-    if (S.use) add(`Use: ${USES[S.use].name}`, P.uses[S.use]);
-    if (S.exterior) add(`Cladding: ${EXTERIOR[S.exterior].name}`, P.exterior[S.exterior]);
-    S.openings.forEach((o) => {
-      const c = P.openings[o.type]; if (!c) return;
-      const f = c.fixed || [0, 0], pm = c.perM || [0, 0], pa = c.perM2 || [0, 0], a = o.w * o.h;
-      add(`${RC.WALL_NAMES[o.wall]}: ${RC.describeOpening(o)}`, [f[0] + pm[0] * o.w + pa[0] * a, f[1] + pm[1] * o.w + pa[1] * a]);
-    });
-    if (hasDoor()) add("Allowance for one standard door in the base price", P.openingAllowance, -1);
-    add(`Frames: ${FRAMES[S.frame].name}`, P.frames[S.frame]);
-    add(`Flooring: ${FLOORING[S.flooring].name}`, P.flooring[S.flooring]);
-    const r = P.rounding || 500;
-    const lo = Math.floor(lines.reduce((a, l) => a + l[1], 0) / r) * r;
-    const hi = Math.ceil(lines.reduce((a, l) => a + l[2], 0) / r) * r;
-    return { lo, hi, lines };
-  };
-  const gbp = (n) => "£" + Math.round(n).toLocaleString("en-GB");
 
   /* ---------- step definitions ---------- */
   const card = (group, key, o, extra = "", disabledNote = "") =>
@@ -270,14 +243,14 @@
         <div class="field full"><label for="b-notes">Anything else? <span class="hint">(optional)</span></label><textarea id="b-notes" name="requirements" placeholder="Other uses, timing, heating, a toilet or shower, access…"></textarea></div>
       </div>
       <div class="form-foot">
-        <small>${RC.contact.responseText} Your details are only used to reply to you. Read our <a href="privacy.html">privacy notice</a>.</small>
+        <small>${RC.contact.responseText} Your details are only used to reply to you. Read our <a href="${RC.root}privacy/">privacy notice</a>.</small>
         <button class="btn btn-primary" type="submit">Submit my design</button>
       </div>
     </form>
     <div class="form-success" id="sendSuccess">
       <h3>Your design is on its way.</h3>
       <p class="muted" id="sendSuccessText"></p>
-      <div class="btn-row" style="justify-content:center"><a class="btn btn-primary" href="book.html">Book your consultation</a><a class="btn btn-line" href="gallery.html">Browse the gallery</a></div>
+      <div class="btn-row" style="justify-content:center"><a class="btn btn-primary" href="${RC.root}book/">Book your consultation</a><a class="btn btn-line" href="${RC.root}gallery/">Browse the gallery</a></div>
     </div>`;
   }
 
@@ -443,14 +416,6 @@
       e.preventDefault();
       if (!RC.validate(form)) return;
       const spec = specRows().map(([k, v]) => `${k}: ${v}`).join("\n");
-      // Internal estimate for Paul only. Never added to the email fallback,
-      // because that email is composed in the client's own mail app.
-      const internal = {};
-      if (RC.onNetlify || RC.formEndpoint) {
-        const est = estimate();
-        internal.internal_estimate = `${gbp(est.lo)} to ${gbp(est.hi)}`;
-        internal.internal_breakdown = est.lines.map(([l, a, b]) => `${l}: ${gbp(a)} to ${gbp(b)}`).join("\n");
-      }
       const btn = form.querySelector("button[type=submit]");
       btn.disabled = true; btn.textContent = "Sending…";
       try {
@@ -458,7 +423,6 @@
           _subject: `${S.use ? USES[S.use].name : "Garden room"} design, ${m(S.w)} × ${m(S.d)}`,
           specification: spec,
           budget: S.budget ? BUDGETS[S.budget].name : "Not given",
-          ...internal,
           design_link: shareURL()
         });
         form.hidden = true;

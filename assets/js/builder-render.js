@@ -256,7 +256,7 @@ ${rot("clad-millboard", boards([mb, shade(mb, 0.06), shade(mb, -0.05), shade(mb,
       o += `<path d="M20 ${yb}H${VW - 20}" stroke="${LN.stroke}" stroke-width="1" opacity=".55"/>`;
     } else {
     o += `<rect width="${VW}" height="${VH}" fill="url(#sky)"/>`;
-    o += `<image href="assets/img/range-dark.png" x="60" y="150" width="880" height="230" opacity=".08" preserveAspectRatio="xMidYMax meet"/>`;
+    o += `<image href="${RC.root}assets/img/range-dark.png" x="60" y="150" width="880" height="230" opacity=".08" preserveAspectRatio="xMidYMax meet"/>`;
     o += `<g fill="#5d6d4a" opacity=".35"><ellipse cx="70" cy="420" rx="90" ry="110"/><ellipse cx="160" cy="445" rx="70" ry="80"/><ellipse cx="920" cy="410" rx="100" ry="120"/><ellipse cx="840" cy="450" rx="60" ry="70"/></g>`;
     o += `<rect y="470" width="${VW}" height="${VH - 470}" fill="url(#lawn)"/>`;
     o += `<ellipse cx="${x0 + (W + dx) / 2 + 20}" cy="${yb + 6}" rx="${(W + dx) * 0.62}" ry="${18 + dy * 0.2}" fill="url(#shadow)"/>`;

@@ -24,7 +24,7 @@ RC.submitEnquiry = async function (form, extra) {
   const lines = [];
   for (const [k, v] of fd.entries()) {
     if (v instanceof File) continue;
-    if (["subject", "bot-field", "form-name"].includes(k) || k.startsWith("internal_") || !String(v).trim()) continue;
+    if (["subject", "bot-field", "form-name"].includes(k) || !String(v).trim()) continue;
     lines.push(`${k}: ${v}`);
   }
   const files = fd.getAll("photos").filter((f) => f && f.size);

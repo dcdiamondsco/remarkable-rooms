@@ -1,10 +1,14 @@
 /* ==========================================================================
    REMARKABLE GARDEN ROOMS - SITE CONFIG
    Everything you are likely to want to change lives in this one file:
-   contact details, form delivery, images, and the builder price table.
+   contact details, form delivery and images.
+   Never put prices in here: anyone can read this file.
    ========================================================================== */
 
 window.RC = window.RC || {};
+
+/* The site's top folder, worked out from where this file sits, so pages in folders find their images and links. */
+RC.root = new URL("../../", document.currentScript.src).href;
 
 /* --------------------------------------------------------------------------
    1. CONTACT DETAILS
@@ -20,7 +24,7 @@ RC.contact = {
   baseLatLng: [51.866, -0.742],
   serviceRadiusMiles: 20,             // roughly a 30-minute drive
   serviceAreaText:
-    "Based in Wingrave, we cover Buckinghamshire, Oxfordshire and Berkshire, including Aylesbury, Winslow, Wendover, Princes Risborough, Thame, Oxford, Kidlington, Witney, Abingdon, Didcot, High Wycombe, Beaconsfield, Amersham, Chesham, Marlow, Maidenhead, Slough and Windsor, plus many more locations.",
+    "Based in Wingrave, we cover Buckinghamshire, Oxfordshire and east Berkshire, including Aylesbury, Winslow, Wendover, Princes Risborough, Thame, Oxford, Kidlington, Witney, Abingdon, Didcot, High Wycombe, Beaconsfield, Amersham, Chesham, Marlow, Maidenhead, Slough and Windsor, plus many more locations.",
   responseText: "We reply personally, usually within one working day.",
   hoursText: "Monday to Friday, 8am to 6pm",
   // label: which side of the dot the name sits on the map (left, right or below)
@@ -89,9 +93,9 @@ RC.consultation = {
    point `src` at them and set `own: true` to remove the label.
    Each image has a full size (`src`) and a small version (`sm`) for grids.
    -------------------------------------------------------------------------- */
-const C = (slug) => ({ src: `assets/img/concepts/${slug}.jpg`, sm: `assets/img/concepts/${slug}-sm.jpg` });
+const C = (slug) => ({ src: `${RC.root}assets/img/concepts/${slug}.jpg`, sm: `${RC.root}assets/img/concepts/${slug}-sm.jpg` });
 /* Hero slides also have a tall phone crop (`m`), so phones download ~100 KB per slide, not ~400 KB. */
-const H = (slug) => ({ ...C(slug), m: `assets/img/concepts/${slug}-m.jpg` });
+const H = (slug) => ({ ...C(slug), m: `${RC.root}assets/img/concepts/${slug}-m.jpg` });
 
 /* Home hero: one image, held. Design my room opens on the same photo before it turns into line art. */
 RC.hero = [
@@ -150,51 +154,3 @@ RC.uses = [
   { name: "Cinema & games",    use: "cinema",  line: "Dark, cosy and properly soundproofed.",               ...C("walnut-cedar-garden-cinema-den-2") },
   { name: "Hideaways",         use: null,      line: "Bookcases, desks and storage, made to fit.",          ...C("warm-british-garden-room-reading-nook") }
 ];
-
-/* --------------------------------------------------------------------------
-   4. BUILDER PRICE TABLE  (INTERNAL ONLY - PLACEHOLDER FIGURES, Paul to confirm)
-   These are never displayed on the site. When RC.formEndpoint is set, each
-   design sent to Paul includes an internal estimate:
-     size range + each selected option's range, rounded to the nearest £500.
-   Note: anything in this file can be read by a determined visitor viewing the
-   page source. For truly private pricing, move it to a server in version two.
-   All values in £, as [low, high].
-   Paul can edit any number here without touching other code.
-   -------------------------------------------------------------------------- */
-RC.pricing = {
-  rounding: 500,
-  base: {          // the room itself, from the size sliders
-    fixed: [12000, 15000],      // base, foundations, electrics connection, labour set-up
-    perM2: [1600, 2000],        // structure, insulation, roof, lining per m² of floor
-    per10cmHeight: [600, 1000]  // each 10cm over 2.5m overall height
-  },
-  uses: {          // electrics, ventilation or services typical of each use
-    office: [0, 0], gym: [800, 1500], bar: [2500, 4500], kitchen: [4500, 8000],
-    studio: [1200, 2500], music: [2500, 4500], guest: [2000, 4000],
-    workshop: [1200, 2500], playroom: [0, 500], cinema: [3000, 6000], sauna: [3500, 7000], other: [0, 0]
-  },
-  exterior: {
-    cedar: [0, 0], larch: [0, 500], reclaimed: [1500, 3000], charred: [2500, 4000],
-    shiplap: [500, 1200], millboard: [3000, 5500]
-  },
-  frames: { anthracite: [0, 0], black: [0, 0], white: [0, 0], bronze: [400, 800] },
-  // Doors and windows from the wall editor. fixed + perM (per metre of width) + perM2 (per m² of glass).
-  openings: {
-    door:    { fixed: [900, 1500] },
-    french:  { fixed: [1700, 2800] },
-    sliding: { perM: [1300, 2000] },
-    bifold:  { perM: [1500, 2300] },
-    window:  { fixed: [200, 350], perM2: [450, 750] },
-    panel:   { perM: [900, 1500] },
-    strip:   { perM: [450, 750] }
-  },
-  openingAllowance: [900, 1500],   // one standard door is included in the base price
-  flooring: {
-    oak: [1800, 3000], engineered: [0, 0], tile: [1500, 2800], rubber: [600, 1200]
-  },
-  modules: {
-    desk: [2200, 3800], bookcase: [2400, 4200], bar: [4500, 8500], kitchenette: [6000, 11000],
-    storage: [1800, 3200], wardrobes: [2800, 4800], gymstore: [1200, 2200],
-    pottery: [1800, 3200], acoustic: [2500, 5000]
-  }
-};

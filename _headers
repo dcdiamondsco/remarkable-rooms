@@ -1,0 +1,7 @@
+# Netlify: keep working files out of search results on the live site
+/plan/*
+  X-Robots-Tag: noindex
+/netlify/*
+  X-Robots-Tag: noindex
+/assets/js/config.js
+  X-Robots-Tag: noindex

@@ -24,7 +24,9 @@
     history.replaceState(null, "", active === "interiors" ? "#interiors" : location.pathname);
     draw();
   });
-  draw();
+  /* the exteriors are already in the page, so only redraw for a link straight to the interiors */
+  if (active === "interiors") draw();
+  else tabs.querySelector("button").classList.add("active");
 
   /* lightbox */
   const lb = document.getElementById("lightbox");
