@@ -1,18 +1,19 @@
 """Settings for tools/build.py. This is the file to edit when something about the site changes."""
 
 # --------------------------------------------------------------------------
-# THE ADDRESS. When the live domain is ready, change this one line (no slash at
-# the end), then run:  py tools/build.py
-# Every canonical, share tag, sitemap entry and piece of structured data follows.
+# THE ADDRESS AND THE LAUNCH SWITCH
+# While LIVE is False the site is a private preview: pages use the PREVIEW address
+# and ask search engines to stay away, so it can't compete with the one-page site.
+# To launch: change LIVE to True and run  py tools/build.py
+# Every canonical, share tag, sitemap entry and piece of structured data then uses DOMAIN.
+# No slash at the end of either address.
 # --------------------------------------------------------------------------
-DOMAIN = "https://dcdiamondsco.github.io/remarkable-rooms"
-
-# False keeps the full site out of Google and other search engines while only the one-page
-# site is public. Change it to True in the same release that puts the full site live.
 LIVE = False
+DOMAIN = "https://remarkablegardenrooms.co.uk"
+PREVIEW = "https://dcdiamondsco.github.io/remarkable-rooms"
 
 # Bump this when a CSS or JS file changes, so browsers fetch the new one.
-VERSION = "202612271000"
+VERSION = "202612271100"
 
 NAME = "Remarkable Garden Rooms"
 

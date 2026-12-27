@@ -34,7 +34,7 @@ py tools/build.py
 
 It stamps the menu, footer, share tags, structured data and image sizes into every page, and rewrites `sitemap.xml`, `robots.txt`, `llms.txt` and `_redirects`. It needs only Python. It warns about broken links, missing images, long titles and long dashes. Edit pages freely, except between `<!-- build:... -->` comments.
 
-- **Going live:** in `tools/site_settings.py`, set `DOMAIN` to the live address and `LIVE = True`, then run the build. Until then every page tells search engines to stay away.
+- **Going live:** in `tools/site_settings.py`, set `LIVE = True`, then run the build. Every page then uses the live address, remarkablegardenrooms.co.uk. Until then pages use the preview address and tell search engines to stay away.
 - **New page:** copy a similar folder, change the text, add a line to `PAGES` in `tools/site_settings.py`, run the build.
 - **Questions:** any `<details>` question on a page is added to its structured data automatically.
 - **Social profiles:** add the links to `PROFILES` in `tools/site_settings.py` once they exist.
@@ -47,7 +47,8 @@ Contact details, images and builder options are in **`assets/js/config.js`**:
 1. **Contact details**: phone, WhatsApp, email, service area, towns on the map, reply time.
 2. **Form delivery**: paste a Formspree endpoint into `RC.formEndpoint` so enquiries arrive in Paul's inbox with photos attached. While it's empty, forms open a pre-filled email instead.
 3. **Images**: hero slides, gallery items and room-use tiles. Run the build after changing contact details or images. The current images are design concepts. See **Adding real photos** below.
-4. **Builder price table**: placeholder figures as `[low, high]` in £ for each size, use, glazing, exterior, flooring and fitted module. Clients never see these figures.
+
+Prices are never kept in this repo, because it is public. The private price table is in the project's files.
 
 The builder's concept drawing is in `assets/js/builder-render.js`; it's drawn from the selected dimensions and options, so it can later be swapped for layered renders or a 3D view without touching the step flow in `assets/js/builder.js`.
 

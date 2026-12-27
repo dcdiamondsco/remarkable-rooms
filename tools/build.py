@@ -16,8 +16,10 @@ import struct
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from site_settings import (AI_CRAWLERS, CIRCLES, DOMAIN, LIVE, NAME, OLD_PAGES, PAGES, PROFILES, SHARE, TOWNS, VERSION)
+from site_settings import (AI_CRAWLERS, CIRCLES, DOMAIN, LIVE, NAME, OLD_PAGES, PAGES, PREVIEW, PROFILES, SHARE, TOWNS, VERSION)
 
+if not LIVE:
+    DOMAIN = PREVIEW
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = re.sub(r"^https?://[^/]+", "", DOMAIN) + "/"      # "/" on a domain of its own
 CHECK = "--check" in sys.argv
