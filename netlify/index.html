@@ -136,9 +136,10 @@
 
   <main>
   <section class="hero" id="top">
+    <!-- Phones get a smaller crop. If it ever fails to load, they fall back to the full photo. -->
     <picture>
-      <source media="(max-width: 700px) and (orientation: portrait)" srcset="img/cedar-studio-on-a-stone-terrace-m.jpg">
-      <img src="img/cedar-studio-on-a-stone-terrace.jpg" width="1536" height="1024" fetchpriority="high" alt="Cedar-clad garden room on a stone terrace">
+      <source media="(max-width: 700px) and (orientation: portrait)" srcset="img/hero-phone.jpg">
+      <img src="img/cedar-studio-on-a-stone-terrace.jpg" width="1536" height="1024" fetchpriority="high" onerror="this.onerror=null;this.parentNode.querySelector('source')?.remove()" alt="Cedar-clad garden room on a stone terrace">
     </picture>
     <div class="wrap">
       <span class="eyebrow">Bespoke rooms, designed around you</span>
