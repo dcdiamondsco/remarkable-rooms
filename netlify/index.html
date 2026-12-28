@@ -129,13 +129,6 @@
       .hero { min-height: 100vh; min-height: 100lvh; align-items: flex-start; padding: 165px 0 48px; }
       .hero .btn-row { margin-top: 60px; }
     }
-    .cookie-bar { position: fixed; z-index: 20; left: 16px; right: 16px; bottom: 16px; max-width: 760px; margin: 0 auto; display: flex; align-items: center; gap: 14px 28px; padding: 18px 22px; background: #fff; color: #141516; border: 1px solid #ddd6c8; box-shadow: 0 10px 40px rgba(0,0,0,.25); font-size: 15.5px; line-height: 1.5; }
-    .cookie-bar p { margin: 4px 0 0; }
-    .cookie-actions { display: flex; gap: 10px; flex: none; }
-    .cookie-actions button { font: 500 14px/1 var(--sans); padding: 14px 20px; background: #141516; color: #fff; border: 0; cursor: pointer; }
-    footer button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
-    .cookie-bar :focus-visible, footer button:focus-visible { outline: 3px solid #d9a27a; outline-offset: 2px; }
-    @media (max-width: 640px) { .cookie-bar { flex-direction: column; align-items: stretch; padding: 16px 18px; left: 10px; right: 10px; bottom: 10px; } .cookie-actions button { flex: 1; } }
   </style>
 </head>
 <body>
@@ -221,8 +214,7 @@
       <!-- COMPANY NUMBER: once Paul confirms it, add: Company registration number 00000000 <span aria-hidden="true">·</span> -->
       <a href="mailto:remarkablegardenrooms@gmail.com">remarkablegardenrooms@gmail.com</a> <span aria-hidden="true">·</span>
       <a href="tel:+447833925686">07833 925686</a> <span aria-hidden="true">·</span>
-      <a href="privacy/">Privacy</a> <span aria-hidden="true">·</span>
-      <button type="button" id="cookieSettings">Cookie settings</button></p>
+      <a href="privacy/">Privacy</a></p>
   </footer>
 
   <script>
@@ -248,56 +240,6 @@
         alert("Sorry, that didn't send. Please call or WhatsApp 07833 925686.");
       }
     });
-  </script>
-
-  <section class="cookie-bar" id="cookieBar" aria-labelledby="cookieTitle" hidden>
-    <div>
-      <strong id="cookieTitle">Can we use analytics cookies?</strong>
-      <p>They show us which pages people visit, so we can improve the site. The site works the same if you say no. <a href="privacy/">Privacy notice</a></p>
-    </div>
-    <div class="cookie-actions">
-      <button type="button" data-cookies="yes">Accept</button>
-      <button type="button" data-cookies="no">Reject</button>
-    </div>
-  </section>
-  <script>
-    // Google Tag Manager only loads after a visitor accepts. The choice is remembered for six months.
-    (function () {
-      var ID = "GTM-M9X3J3PC", KEY = "cookie-choice", bar = document.getElementById("cookieBar"), loaded = false;
-      function read() {
-        try { var c = JSON.parse(localStorage.getItem(KEY)); return c && Date.now() - c.at < 182 * 864e5 ? c.value : null; } catch (e) { return null; }
-      }
-      function load() {
-        if (loaded || !/(^|\.)remarkablegardenrooms\.co\.uk$/.test(location.hostname)) return;   // no visits counted from drafts
-        loaded = true;
-        window.dataLayer = window.dataLayer || [];
-        window.gtag = function () { dataLayer.push(arguments); };
-        gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
-        dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-        var s = document.createElement("script");
-        s.async = true; s.src = "https://www.googletagmanager.com/gtm.js?id=" + ID;
-        document.head.appendChild(s);
-      }
-      function clear() {
-        document.cookie.split(";").forEach(function (c) {
-          var n = c.split("=")[0].trim();
-          if (/^_g(a|id|at)/.test(n)) ["", "; domain=" + location.hostname, "; domain=." + location.hostname].forEach(function (d) {
-            document.cookie = n + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + d;
-          });
-        });
-      }
-      bar.addEventListener("click", function (e) {
-        var v = e.target.getAttribute("data-cookies"); if (!v) return;
-        try { localStorage.setItem(KEY, JSON.stringify({ value: v, at: Date.now() })); } catch (err) {}
-        bar.hidden = true;
-        if (v === "yes") return load();
-        clear();
-        if (loaded) location.reload();
-      });
-      document.getElementById("cookieSettings").addEventListener("click", function () { bar.hidden = false; bar.querySelector("button").focus(); });
-      var choice = read();
-      if (choice === "yes") load(); else if (choice !== "no") bar.hidden = false;
-    })();
   </script>
 </body>
 </html>
