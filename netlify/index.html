@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M9X3J3PC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Remarkable Garden Rooms | Bespoke garden rooms, Buckinghamshire</title>
@@ -21,8 +28,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" sizes="192x192" href="img/icon.png">
-  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="48x48" href="/img/icon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/img/icon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/img/icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HomeAndConstructionBusiness","@id":"https://remarkablegardenrooms.co.uk/#business","name":"Remarkable Garden Rooms","url":"https://remarkablegardenrooms.co.uk/","telephone":"+447833925686","email":"remarkablegardenrooms@gmail.com","image":"https://remarkablegardenrooms.co.uk/img/share.jpg","address":{"@type":"PostalAddress","addressLocality":"Wingrave","addressRegion":"Buckinghamshire","addressCountry":"GB"},"slogan":"Creating beautiful spaces","description":"Bespoke garden rooms, garden saunas and fitted joinery, designed and built by Paul Szulc. Based in Wingrave, Buckinghamshire.","logo":"https://remarkablegardenrooms.co.uk/img/mark-white.png","founder":{"@type":"Person","@id":"https://remarkablegardenrooms.co.uk/#paul","name":"Paul Szulc","jobTitle":"Founder and carpenter","worksFor":{"@id":"https://remarkablegardenrooms.co.uk/#business"}},"areaServed":[{"@type":"GeoCircle","name":"Wingrave and the surrounding area","geoMidpoint":{"@type":"GeoCoordinates","latitude":51.866,"longitude":-0.742},"geoRadius":16093},{"@type":"GeoCircle","name":"Oxford and the surrounding area","geoMidpoint":{"@type":"GeoCoordinates","latitude":51.752,"longitude":-1.258},"geoRadius":14484},{"@type":"GeoCircle","name":"Beaconsfield and the surrounding area","geoMidpoint":{"@type":"GeoCoordinates","latitude":51.611,"longitude":-0.643},"geoRadius":16093},{"@type":"Place","name":"Aylesbury"},{"@type":"Place","name":"Wingrave"},{"@type":"Place","name":"Winslow"},{"@type":"Place","name":"Wendover"},{"@type":"Place","name":"Princes Risborough"},{"@type":"Place","name":"Thame"},{"@type":"Place","name":"Oxford"},{"@type":"Place","name":"Kidlington"},{"@type":"Place","name":"Witney"},{"@type":"Place","name":"Abingdon"},{"@type":"Place","name":"Didcot"},{"@type":"Place","name":"High Wycombe"},{"@type":"Place","name":"Beaconsfield"},{"@type":"Place","name":"Amersham"},{"@type":"Place","name":"Chesham"},{"@type":"Place","name":"Marlow"},{"@type":"Place","name":"Maidenhead"},{"@type":"Place","name":"Slough"},{"@type":"Place","name":"Windsor"}],"knowsAbout":["Garden rooms","Garden offices","Garden saunas","Bespoke joinery","Shou sugi ban cladding","Millboard decking and cladding"]},{"@type":"WebSite","@id":"https://remarkablegardenrooms.co.uk/#website","url":"https://remarkablegardenrooms.co.uk/","name":"Remarkable Garden Rooms","inLanguage":"en-GB","publisher":{"@id":"https://remarkablegardenrooms.co.uk/#business"}},{"@type":"WebPage","@id":"https://remarkablegardenrooms.co.uk/#page","url":"https://remarkablegardenrooms.co.uk/","name":"Remarkable Garden Rooms | Bespoke garden rooms, Buckinghamshire","description":"Bespoke garden rooms, garden saunas and fitted joinery, designed and built in Wingrave, Buckinghamshire. Covering Bucks, Oxfordshire and Berkshire.","inLanguage":"en-GB","isPartOf":{"@id":"https://remarkablegardenrooms.co.uk/#website"},"about":{"@id":"https://remarkablegardenrooms.co.uk/#business"}}]}</script>
   <script>
     // The github.io copy is only a draft, so keep it out of search results.
@@ -64,7 +75,7 @@
     header nav a { color: var(--white); text-decoration: none; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; }
 
     .hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding: 170px 0 64px; color: var(--white); background: var(--charcoal); }
-    .hero > picture > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.32) 0%, rgba(0,0,0,.05) 24%, rgba(0,0,0,.6) 100%); }
     .hero .wrap { position: relative; z-index: 2; width: 100%; }
     .hero .eyebrow { margin-bottom: 20px; }
@@ -136,11 +147,7 @@
 
   <main>
   <section class="hero" id="top">
-    <!-- Phones get a smaller crop. If it ever fails to load, they fall back to the full photo. -->
-    <picture>
-      <source media="(max-width: 700px) and (orientation: portrait)" srcset="img/hero-phone.jpg">
-      <img src="img/cedar-studio-on-a-stone-terrace.jpg" width="1536" height="1024" fetchpriority="high" onerror="this.onerror=null;this.parentNode.querySelector('source')?.remove()" alt="Cedar-clad garden room on a stone terrace">
-    </picture>
+    <img src="img/cedar-studio-on-a-stone-terrace.jpg" width="1536" height="1024" fetchpriority="high" alt="Cedar-clad garden room on a stone terrace">
     <div class="wrap">
       <span class="eyebrow">Bespoke rooms, designed around you</span>
       <h1>Build the room your home is missing.</h1>
