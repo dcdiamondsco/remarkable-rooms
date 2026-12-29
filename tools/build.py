@@ -330,7 +330,27 @@ def region(text, name, content, page, needed=False):
     return pattern.sub(lambda m: f"{m.group(1)}\n  {content}\n{m.group(2)}", text, count=1)
 
 
+def label_tables(text):
+    """Copy each column heading onto its cells, so phones can show a table as stacked cards."""
+    def one(m):
+        table = m.group(0)
+        heads = [re.sub(r"<[^>]+>", "", h).strip() for h in re.findall(r'<th scope="col">(.*?)</th>', table, re.S)]
+        if not heads:
+            return table
+
+        def row(r):
+            n = iter(heads)
+
+            def cell(c):
+                label = next(n, "")
+                return f'<td data-label="{html.escape(html.unescape(label))}">' if label else "<td>"
+            return re.sub(r'<td(?: data-label="[^"]*")?>', cell, r.group(0))
+        return re.sub(r"<tr>.*?</tr>", row, table, flags=re.S)
+    return re.sub(r'<div class="table-scroll">.*?</table>', one, text, flags=re.S)
+
+
 def stamp(text, root, folder):
+    text = label_tables(text)
     text = re.sub(r'((?:src|href)="[^"]*assets/(?:css|js)/[\w-]+\.(?:css|js))(?:\?v=\d+)?"', rf'\1?v={VERSION}"', text)
     return stamp_sizes(text, folder)
 

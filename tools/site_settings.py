@@ -13,7 +13,7 @@ DOMAIN = "https://remarkablegardenrooms.co.uk"
 PREVIEW = "https://dcdiamondsco.github.io/remarkable-rooms"
 
 # Bump this when a CSS or JS file changes, so browsers fetch the new one.
-VERSION = "202612271100"
+VERSION = "202612291100"
 
 NAME = "Remarkable Garden Rooms"
 
